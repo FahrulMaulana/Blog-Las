@@ -12,6 +12,12 @@ const serviceHubs = [
   { name: "BSD CITY", route: "/jasa-las-bsd" },
   { name: "CIPUTAT", route: "/jasa-las-ciputat" },
   { name: "JAKARTA SELATAN", route: "/jasa-las-jakarta-selatan" },
+  { name: "SAWANGAN", route: "/jasa-las-sawangan" },
+  { name: "CINERE", route: "/jasa-las-cinere" },
+  { name: "PARUNG", route: "/jasa-las-parung" },
+  { name: "BOGOR", route: "/jasa-las-bogor" },
+  { name: "BEKASI", route: "/jasa-las-bekasi" },
+  { name: "TANGERANG", route: "/jasa-las-tangerang" },
 ];
 
 function DefaultFooter({ content }) {
@@ -253,7 +259,7 @@ function DefaultFooter({ content }) {
         <MKBox
           mt={6}
           mb={4}
-          px={{ xs: 2, md: 4 }}
+          px={{ xs: 2, md: 3 }}
           py={2.5}
           sx={{
             backgroundColor: "rgba(20, 21, 22, 0.22)",
@@ -261,43 +267,50 @@ function DefaultFooter({ content }) {
             border: "1px solid rgba(255,255,255,0.12)",
           }}
         >
-          <Grid container spacing={2} justifyContent="space-around" alignItems="center">
+          <MKBox
+            display="flex"
+            flexWrap="wrap"
+            justifyContent="center"
+            alignItems="center"
+            gap={{ xs: 1.5, md: 2.5 }}
+          >
             {serviceHubs.map((hub) => (
-              <Grid item xs={6} sm={4} md={2.4} key={hub.name} textAlign="center">
-                <MKBox
-                  component={Link}
-                  to={hub.route}
+              <MKBox
+                key={hub.name}
+                component={Link}
+                to={hub.route}
+                sx={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 0.5,
+                  px: 1.25,
+                  py: 0.65,
+                  borderRadius: "2.5px",
+                  color: "#ffffff",
+                  textDecoration: "none",
+                  transition: "background-color 200ms ease, transform 200ms ease",
+                  "&:hover": {
+                    backgroundColor: "rgba(255,255,255,0.14)",
+                    transform: "translateY(-1px)",
+                  },
+                }}
+              >
+                <LocationOnOutlinedIcon sx={{ fontSize: "1.05rem", color: "#ffffff" }} />
+                <MKTypography
+                  component="span"
                   sx={{
-                    display: "inline-flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    gap: 0.5,
+                    fontFamily: '"Space Grotesk", sans-serif',
+                    fontWeight: 700,
+                    fontSize: "0.74rem",
+                    letterSpacing: "0.1em",
                     color: "#ffffff",
-                    textDecoration: "none",
-                    transition: "transform 200ms ease, opacity 200ms ease",
-                    "&:hover": {
-                      transform: "translateY(-2px)",
-                      opacity: 0.9,
-                    },
                   }}
                 >
-                  <LocationOnOutlinedIcon sx={{ fontSize: "1.4rem", color: "#ffffff" }} />
-                  <MKTypography
-                    component="span"
-                    sx={{
-                      fontFamily: '"Space Grotesk", sans-serif',
-                      fontWeight: 700,
-                      fontSize: "0.75rem",
-                      letterSpacing: "0.12em",
-                      color: "#ffffff",
-                    }}
-                  >
-                    {hub.name}
-                  </MKTypography>
-                </MKBox>
-              </Grid>
+                  {hub.name}
+                </MKTypography>
+              </MKBox>
             ))}
-          </Grid>
+          </MKBox>
         </MKBox>
 
         {/* Bottom Copyright */}

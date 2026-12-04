@@ -165,6 +165,56 @@ const serviceAreas = [
   { name: "Tangerang Selatan" },
 ];
 
+const featuredArticles = [
+  {
+    slug: "/blog/harga-jasa-las-terbaru-2026",
+    category: "Estimasi Biaya",
+    title: "Estimasi Biaya Jasa Las: Satuan dan Spesifikasi",
+    excerpt: "Pahami perbedaan satuan m vs m² serta kisaran biaya kanopi, pagar, dan tralis.",
+    image: bgImage,
+  },
+  {
+    slug: "/blog/panduan-memilih-atap-kanopi-alderon-spandek-polycarbonate",
+    category: "Panduan Kanopi",
+    title: "Atap Kanopi: Alderon, Spandek, atau Polycarbonate?",
+    excerpt: "Perbandingan peredam panas, suara hujan, cahaya, serta rangka hollow vs baja ringan.",
+    image: kanopiIcon,
+  },
+  {
+    slug: "/blog/panduan-memilih-pagar-besi-hollow-galvanis-minimalis",
+    category: "Panduan Pagar",
+    title: "Pagar Besi Minimalis: Ukuran Hollow & Finishing",
+    excerpt: "Referensi ukuran profil 40×60, ketebalan ideal, keunggulan galvanis, dan cat anti karat.",
+    image: pagarIcon,
+  },
+  {
+    slug: "/blog/cara-menghitung-biaya-las-dan-persiapan-survei",
+    category: "Tips Survei",
+    title: "Cara Menghitung Luas Kanopi & Checklist Survei",
+    excerpt: "Simulasi rumus m² dan 5 data penting sebelum konsultasi bengkel las via WhatsApp.",
+    image: lasElektrodaIcon,
+  },
+];
+
+const homepageFaqs = [
+  {
+    q: "Area mana saja yang dilayani Bengkel Las Indian Jaya?",
+    a: "Workshop kami berada di Pondok Petir, Bojongsari, Kota Depok, dan melayani pemasangan serta perbaikan untuk wilayah Depok, Pamulang, BSD, Ciputat, Sawangan, Cinere, Jakarta Selatan, Parung, Bogor, Bekasi, dan Tangerang.",
+  },
+  {
+    q: "Layanan las apa saja yang bisa dikerjakan?",
+    a: "Kami mengerjakan pembuatan dan pemasangan kanopi (baja ringan, hollow, Alderon, spandek, polycarbonate), pagar besi minimalis dan sliding, tralis jendela & pintu, tangga & railing stainless steel, kusen aluminium, hingga jasa las panggilan untuk perbaikan.",
+  },
+  {
+    q: "Bagaimana cara menghitung estimasi biaya kanopi dan pagar?",
+    a: "Kanopi dihitung berdasarkan luas bidang dalam m² (panjang × lebar), sedangkan pagar umumnya dihitung dari panjang × tinggi (m²). Harga final dikonfirmasi setelah survei lokasi sesuai ketebalan besi, jenis atap, dan kondisi tumpuan.",
+  },
+  {
+    q: "Bagaimana cara menjadwalkan survei pengukuran lokasi?",
+    a: "Hubungi kami melalui WhatsApp atau telepon di 081212154019 dengan mengirimkan foto area, perkiraan ukuran awal, model yang diinginkan, serta alamat lokasi untuk menyepakati jadwal survei.",
+  },
+];
+
 function Presentation() {
   const homeRef = useRef(null);
   const layananRef = useRef(null);
@@ -260,6 +310,12 @@ function Presentation() {
           content="Jasa las profesional untuk kanopi, pagar, tralis, stainless. Free survey & pemasangan."
         />
         <meta property="og:image" content="https://indianjayalas.com/og-image.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+          property="og:image:alt"
+          content="Bengkel Las Indian Jaya Depok dan Tangerang Selatan"
+        />
 
         {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
@@ -273,6 +329,34 @@ function Presentation() {
           content="Jasa las profesional untuk kanopi, pagar, tralis, stainless."
         />
         <meta property="twitter:image" content="https://indianjayalas.com/og-image.jpg" />
+
+        {/* JSON-LD WebSite Schema */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "Indian Jaya Las",
+            alternateName: "Bengkel Las Indian Jaya",
+            url: "https://indianjayalas.com/",
+            inLanguage: "id-ID",
+          })}
+        </script>
+
+        {/* JSON-LD FAQPage Schema */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: homepageFaqs.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: item.a,
+              },
+            })),
+          })}
+        </script>
 
         {/* JSON-LD LocalBusiness Schema */}
         <script type="application/ld+json">
@@ -1142,6 +1226,251 @@ function Presentation() {
             <Testimonials />
           </Suspense>
         </div>
+
+        {/* ============================================================
+            SECTION 8B: PANDUAN & ARTIKEL LAS (r-o.com RO News Style)
+           ============================================================ */}
+        <MKBox
+          component="section"
+          py={{ xs: 7, md: 9 }}
+          sx={{
+            backgroundColor: "#ffffff",
+            borderTop: "1px solid #D6D9DE",
+          }}
+        >
+          <Container maxWidth="lg">
+            <MKBox
+              display="flex"
+              flexDirection={{ xs: "column", md: "row" }}
+              alignItems={{ xs: "flex-start", md: "center" }}
+              justifyContent="space-between"
+              gap={2}
+              pb={2.5}
+              mb={4}
+              sx={{ borderBottom: "2px solid #A41D39" }}
+            >
+              <MKBox>
+                <MKTypography
+                  sx={{
+                    fontFamily: '"Space Grotesk", sans-serif',
+                    fontWeight: 700,
+                    fontSize: "0.78rem",
+                    letterSpacing: "0.16em",
+                    textTransform: "uppercase",
+                    color: "#A41D39",
+                    mb: 0.75,
+                  }}
+                >
+                  Edukasi &amp; Spesifikasi Material
+                </MKTypography>
+                <MKTypography
+                  variant="h2"
+                  sx={{
+                    fontFamily: '"Barlow Condensed", sans-serif',
+                    fontWeight: 800,
+                    fontSize: { xs: "2.2rem", md: "3rem" },
+                    letterSpacing: "0.04em",
+                    textTransform: "uppercase",
+                    color: "#141516",
+                    lineHeight: 1,
+                  }}
+                >
+                  Panduan &amp; Artikel Las
+                </MKTypography>
+              </MKBox>
+              <MKBox
+                component={Link}
+                to="/blog"
+                sx={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 0.75,
+                  color: "#A41D39",
+                  fontFamily: '"Space Grotesk", sans-serif',
+                  fontWeight: 700,
+                  fontSize: "0.82rem",
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                  textDecoration: "none",
+                  "&:hover": { color: "#88142C" },
+                }}
+              >
+                <span>Semua Artikel</span>
+                <span aria-hidden="true">→</span>
+              </MKBox>
+            </MKBox>
+
+            <Grid container spacing={3}>
+              {featuredArticles.map((article) => (
+                <Grid item xs={12} sm={6} lg={3} key={article.slug}>
+                  <MKBox
+                    component={Link}
+                    to={article.slug}
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      height: "100%",
+                      backgroundColor: "#ffffff",
+                      border: "1px solid #D6D9DE",
+                      borderRadius: "2.5px",
+                      overflow: "hidden",
+                      textDecoration: "none",
+                      transition: "transform 220ms ease, box-shadow 220ms ease",
+                      "&:hover": {
+                        transform: "translateY(-4px)",
+                        boxShadow: "0 14px 28px rgba(20, 21, 22, 0.1)",
+                      },
+                    }}
+                  >
+                    <MKBox sx={{ borderRight: "4px solid #A41D39", overflow: "hidden" }}>
+                      <MKBox
+                        component="img"
+                        src={article.image}
+                        alt={article.title}
+                        width="320"
+                        height="180"
+                        loading="lazy"
+                        decoding="async"
+                        sx={{ width: "100%", height: 155, objectFit: "cover", display: "block" }}
+                      />
+                    </MKBox>
+                    <MKBox p={2.5} display="flex" flexDirection="column" flexGrow={1}>
+                      <MKTypography
+                        sx={{
+                          fontFamily: '"Space Grotesk", sans-serif',
+                          fontSize: "0.7rem",
+                          fontWeight: 700,
+                          letterSpacing: "0.12em",
+                          textTransform: "uppercase",
+                          color: "#A41D39",
+                          mb: 0.75,
+                        }}
+                      >
+                        {article.category}
+                      </MKTypography>
+                      <MKTypography
+                        variant="h5"
+                        mb={1}
+                        sx={{
+                          fontFamily: '"Space Grotesk", sans-serif',
+                          fontWeight: 700,
+                          fontSize: "1rem",
+                          lineHeight: 1.35,
+                          color: "#141516",
+                        }}
+                      >
+                        {article.title}
+                      </MKTypography>
+                      <MKTypography
+                        variant="body2"
+                        mb={2}
+                        sx={{ color: "#545860", fontSize: "0.86rem", lineHeight: 1.6, flexGrow: 1 }}
+                      >
+                        {article.excerpt}
+                      </MKTypography>
+                      <MKTypography
+                        component="span"
+                        sx={{
+                          fontFamily: '"Space Grotesk", sans-serif',
+                          fontWeight: 700,
+                          fontSize: "0.75rem",
+                          letterSpacing: "0.1em",
+                          textTransform: "uppercase",
+                          color: "#A41D39",
+                        }}
+                      >
+                        Baca Panduan →
+                      </MKTypography>
+                    </MKBox>
+                  </MKBox>
+                </Grid>
+              ))}
+            </Grid>
+          </Container>
+        </MKBox>
+
+        {/* ============================================================
+            SECTION 8C: PERTANYAAN UMUM (FAQ — Synced with FAQPage Schema)
+           ============================================================ */}
+        <MKBox
+          component="section"
+          id="faq"
+          py={{ xs: 7, md: 9 }}
+          sx={{
+            backgroundColor: "#ffffff",
+            borderTop: "1px solid #D6D9DE",
+          }}
+        >
+          <Container maxWidth="lg">
+            <MKBox
+              display="flex"
+              flexDirection={{ xs: "column", md: "row" }}
+              alignItems={{ xs: "flex-start", md: "center" }}
+              gap={{ xs: 1.5, md: 4 }}
+              mb={4}
+            >
+              <MKTypography
+                variant="h2"
+                sx={{
+                  fontFamily: '"Barlow Condensed", sans-serif',
+                  fontWeight: 800,
+                  fontSize: { xs: "2.2rem", md: "3rem" },
+                  letterSpacing: "0.04em",
+                  textTransform: "uppercase",
+                  color: "#141516",
+                  whiteSpace: { xs: "normal", md: "nowrap" },
+                  lineHeight: 1,
+                }}
+              >
+                Pertanyaan Umum (FAQ)
+              </MKTypography>
+              <MKBox
+                sx={{
+                  flexGrow: 1,
+                  width: { xs: "100%", md: "auto" },
+                  height: "2px",
+                  backgroundColor: "#A41D39",
+                }}
+              />
+            </MKBox>
+
+            <Grid container spacing={2.5}>
+              {homepageFaqs.map((item) => (
+                <Grid item xs={12} md={6} key={item.q}>
+                  <MKBox
+                    sx={{
+                      height: "100%",
+                      p: 3,
+                      backgroundColor: "#F7F8F9",
+                      border: "1px solid #D6D9DE",
+                      borderLeft: "4px solid #A41D39",
+                      borderRadius: "2.5px",
+                    }}
+                  >
+                    <MKTypography
+                      variant="h4"
+                      mb={1}
+                      sx={{
+                        fontFamily: '"Space Grotesk", sans-serif',
+                        fontWeight: 700,
+                        fontSize: "1rem",
+                        color: "#141516",
+                      }}
+                    >
+                      {item.q}
+                    </MKTypography>
+                    <MKTypography
+                      variant="body2"
+                      sx={{ color: "#494E57", fontSize: "0.9rem", lineHeight: 1.7 }}
+                    >
+                      {item.a}
+                    </MKTypography>
+                  </MKBox>
+                </Grid>
+              ))}
+            </Grid>
+          </Container>
+        </MKBox>
 
         {/* ============================================================
             SECTION 9: AREA LAYANAN & LOKASI WORKSHOP

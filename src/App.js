@@ -39,6 +39,9 @@ const LasStainless = lazy(() => import("pages/Services/LasStainless"));
 const LasPanggilan = lazy(() => import("pages/Services/LasPanggilan"));
 const BlogIndex = lazy(() => import("pages/Blog/BlogIndex"));
 const HargaJasaLasTerbaru2026 = lazy(() => import("pages/Blog/HargaJasaLasTerbaru2026"));
+const PanduanMemilihAtapKanopi = lazy(() => import("pages/Blog/PanduanMemilihAtapKanopi"));
+const PanduanPagarHollowMinimalis = lazy(() => import("pages/Blog/PanduanPagarHollowMinimalis"));
+const CaraMenghitungBiayaLas = lazy(() => import("pages/Blog/CaraMenghitungBiayaLas"));
 const LocationPage = lazy(() => import("pages/Locations/LocationPage"));
 
 // Material Kit 2 React routes
@@ -100,6 +103,18 @@ export default function App() {
               <Route
                 path="/blog/harga-jasa-las-terbaru-2026"
                 element={<HargaJasaLasTerbaru2026 />}
+              />
+              <Route
+                path="/blog/panduan-memilih-atap-kanopi-alderon-spandek-polycarbonate"
+                element={<PanduanMemilihAtapKanopi />}
+              />
+              <Route
+                path="/blog/panduan-memilih-pagar-besi-hollow-galvanis-minimalis"
+                element={<PanduanPagarHollowMinimalis />}
+              />
+              <Route
+                path="/blog/cara-menghitung-biaya-las-dan-persiapan-survei"
+                element={<CaraMenghitungBiayaLas />}
               />
               <Route
                 path="/:locationSlug"

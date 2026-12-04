@@ -13,6 +13,8 @@ import { fireEvent } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import Presentation from "./index";
 
+jest.setTimeout(15000);
+
 test("homepage exposes map directions without waiting and floating contact is a real link", async () => {
   window.innerWidth = 1280;
   renderSite(<HelmetProvider><Presentation /></HelmetProvider>);

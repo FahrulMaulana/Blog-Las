@@ -17,11 +17,11 @@ function testSitemap() {
     assert.ok(!xml.includes('<lastmod>'), 'Unknown content modification dates must be omitted, not replaced with build dates');
     assert.strictEqual(fs.readFileSync(path.join(fixture, 'public/sitemap.xml'), 'utf8'), xml);
     const doc = new JSDOM(xml, { contentType: 'text/xml' }).window.document;
-    assert.strictEqual(doc.querySelectorAll('url').length, 19);
+    assert.strictEqual(doc.querySelectorAll('url').length, 22);
     assert.strictEqual(doc.querySelector('loc').textContent, 'https://indianjayalas.com/');
     execFileSync(process.execPath, [script]);
     assert.strictEqual(fs.readFileSync(path.join(fixture, 'build/sitemap.xml'), 'utf8'), xml);
-    console.log('PASS sitemap: 19 URLs, no invented lastmod, matching public/build output, repeatable generation');
+    console.log('PASS sitemap: 22 URLs, no invented lastmod, matching public/build output, repeatable generation');
   } finally { fs.rmSync(fixture, { recursive: true, force: true }); }
 }
 function testHomepage() {

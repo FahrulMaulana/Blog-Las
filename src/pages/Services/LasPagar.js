@@ -47,6 +47,15 @@ function LasPagar() {
           content="Jasa las pagar profesional. Survei dan pemasangan sesuai kesepakatan. Area Depok, Pamulang, BSD."
         />
         <meta property="og:image" content="https://indianjayalas.com/pagar-preview.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:title" content="Jasa Las Pagar Besi Hollow & Minimalis Depok | Indian Jaya Las" />
+        <meta
+          property="twitter:description"
+          content="Jasa las pagar besi hollow minimalis dan sliding di Depok, Pamulang, BSD. Diskusikan ukuran dan jadwal survei."
+        />
+        <meta property="twitter:image" content="https://indianjayalas.com/pagar-preview.jpg" />
 
         <script type="application/ld+json">
           {JSON.stringify({

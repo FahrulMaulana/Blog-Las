@@ -37,22 +37,46 @@ function LasStainless() {
         />
         <link rel="canonical" href="https://indianjayalas.com/las-stainless" />
 
-        <meta property="og:title" content="Jasa Las Stainless Steel Depok" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Jasa Las Stainless Steel Depok - Pagar, Railing, Kanopi | Indian Jaya Las" />
         <meta
           property="og:description"
-          content="Jasa las stainless profesional. Diskusikan grade, ketebalan, dan finishing."
+          content="Jasa las stainless steel di Depok & Tangerang Selatan. Diskusikan grade 201/304, ketebalan pipa, dan finishing sesuai kebutuhan."
         />
         <meta property="og:url" content="https://indianjayalas.com/las-stainless" />
+        <meta property="og:image" content="https://indianjayalas.com/stainless-preview.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:title" content="Jasa Las Stainless Steel Depok | Indian Jaya Las" />
+        <meta
+          property="twitter:description"
+          content="Pembuatan pagar, railing tangga, dan balkon stainless steel dengan pilihan grade serta finishing."
+        />
+        <meta property="twitter:image" content="https://indianjayalas.com/stainless-preview.jpg" />
 
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Service",
             name: "Jasa Las Stainless Steel",
+            url: "https://indianjayalas.com/las-stainless",
+            description:
+              "Jasa pembuatan pagar, railing tangga, balkon, dan konstruksi stainless steel dengan pilihan grade 201 dan 304 di Depok dan Tangerang Selatan.",
+            areaServed: ["Depok", "Pamulang", "BSD", "Ciputat", "Serpong", "Sawangan", "Cinere"],
             provider: {
               "@type": "LocalBusiness",
               name: "Indian Jaya Las",
+              url: "https://indianjayalas.com",
               telephone: "081212154019",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "JL.BAMBU KUNING RT 006 RW 001 PONDOK PETIR",
+                addressLocality: "Bojongsari",
+                addressRegion: "Depok",
+                postalCode: "16516",
+                addressCountry: "ID",
+              },
             },
           })}
         </script>

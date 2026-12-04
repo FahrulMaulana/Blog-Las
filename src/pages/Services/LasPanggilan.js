@@ -37,12 +37,23 @@ function LasPanggilan() {
         />
         <link rel="canonical" href="https://indianjayalas.com/las-panggilan" />
 
-        <meta property="og:title" content="Jasa Las Panggilan Depok & Pamulang" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Jasa Las Panggilan Depok & Pamulang | Indian Jaya Las" />
         <meta
           property="og:description"
           content="Kirim foto kerusakan dan alamat untuk membahas kelayakan perbaikan, biaya, serta jadwal kunjungan."
         />
         <meta property="og:url" content="https://indianjayalas.com/las-panggilan" />
+        <meta property="og:image" content="https://indianjayalas.com/og-image.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:title" content="Jasa Las Panggilan Depok & Pamulang | Indian Jaya Las" />
+        <meta
+          property="twitter:description"
+          content="Layanan perbaikan pagar, engsel, kanopi, dan tralis ke lokasi di Depok dan Tangerang Selatan."
+        />
+        <meta property="twitter:image" content="https://indianjayalas.com/og-image.jpg" />
 
         <script type="application/ld+json">
           {JSON.stringify({

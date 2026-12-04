@@ -71,11 +71,29 @@ test("static deployment disables CRA's implicit SPA fallback and only rewrites p
   }
 });
 
-test("www host permanently redirects every path to non-www without overriding query parameters", () => {
+test("www and secondary hosts permanently redirect every path to canonical indianjayalas.com", () => {
   expect(config.redirects).toEqual([
     {
       source: "/:path*",
       has: [{ type: "host", value: "www.indianjayalas.com" }],
+      destination: "https://indianjayalas.com/:path*",
+      permanent: true,
+    },
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: "indiajaya.tech" }],
+      destination: "https://indianjayalas.com/:path*",
+      permanent: true,
+    },
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: "www.indiajaya.tech" }],
+      destination: "https://indianjayalas.com/:path*",
+      permanent: true,
+    },
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: "indianjaya.tech" }],
       destination: "https://indianjayalas.com/:path*",
       permanent: true,
     },

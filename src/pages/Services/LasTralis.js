@@ -37,22 +37,46 @@ function LasTralis() {
         />
         <link rel="canonical" href="https://indianjayalas.com/las-tralis" />
 
-        <meta property="og:title" content="Jasa Las Tralis Jendela & Pintu Depok" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Jasa Las Tralis Jendela & Pintu Depok | Indian Jaya Las" />
         <meta
           property="og:description"
-          content="Jasa las tralis profesional untuk keamanan rumah Anda"
+          content="Jasa las tralis jendela & pintu di Depok, Pamulang, BSD. Tralis minimalis, motif, dan custom sesuai bukaan serta dudukan."
         />
         <meta property="og:url" content="https://indianjayalas.com/las-tralis" />
+        <meta property="og:image" content="https://indianjayalas.com/tralis-preview.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:title" content="Jasa Las Tralis Jendela & Pintu Depok | Indian Jaya Las" />
+        <meta
+          property="twitter:description"
+          content="Jasa las tralis jendela & pintu di Depok, Pamulang, BSD. Diskusikan motif, ketebalan besi, dan jadwal survei."
+        />
+        <meta property="twitter:image" content="https://indianjayalas.com/tralis-preview.jpg" />
 
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Service",
             name: "Jasa Las Tralis",
+            url: "https://indianjayalas.com/las-tralis",
+            description:
+              "Jasa pembuatan dan pemasangan tralis jendela serta pintu pengaman di Depok dan Tangerang Selatan dengan motif dan ukuran custom.",
+            areaServed: ["Depok", "Pamulang", "BSD", "Ciputat", "Serpong", "Sawangan", "Cinere"],
             provider: {
               "@type": "LocalBusiness",
               name: "Indian Jaya Las",
+              url: "https://indianjayalas.com",
               telephone: "081212154019",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "JL.BAMBU KUNING RT 006 RW 001 PONDOK PETIR",
+                addressLocality: "Bojongsari",
+                addressRegion: "Depok",
+                postalCode: "16516",
+                addressCountry: "ID",
+              },
             },
           })}
         </script>

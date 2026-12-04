@@ -35,27 +35,48 @@ function HargaJasaLasTerbaru2026() {
         />
         <link rel="canonical" href="https://indianjayalas.com/blog/harga-jasa-las-terbaru-2026" />
 
+        <meta property="og:type" content="article" />
         <meta property="og:title" content="Estimasi Biaya Jasa Las: Satuan dan Spesifikasi" />
         <meta
           property="og:description"
           content="Kisaran anggaran awal, satuan pengukuran, serta faktor penawaran jasa las."
         />
         <meta property="og:url" content="https://indianjayalas.com/blog/harga-jasa-las-terbaru-2026" />
+        <meta property="og:image" content="https://indianjayalas.com/og-image.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:title" content="Estimasi Biaya Jasa Las: Satuan dan Spesifikasi" />
+        <meta
+          property="twitter:description"
+          content="Panduan estimasi anggaran kanopi dan pagar: satuan m dan m², spesifikasi material, dan faktor survei."
+        />
+        <meta property="twitter:image" content="https://indianjayalas.com/og-image.jpg" />
 
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "BlogPosting",
             headline: "Estimasi Biaya Jasa Las: Satuan dan Spesifikasi",
+            description:
+              "Panduan estimasi anggaran kanopi dan pagar: pahami satuan m dan m², spesifikasi material, finishing, serta data untuk penawaran setelah survei.",
+            image: "https://indianjayalas.com/og-image.jpg",
+            inLanguage: "id-ID",
+            mainEntityOfPage: {
+              "@type": "WebPage",
+              "@id": "https://indianjayalas.com/blog/harga-jasa-las-terbaru-2026",
+            },
             author: {
               "@type": "Organization",
               name: "Indian Jaya Las",
+              url: "https://indianjayalas.com",
             },
             datePublished: "2026-01-09",
-            dateModified: "2026-01-09",
+            dateModified: "2026-12-04",
             publisher: {
               "@type": "Organization",
               name: "Indian Jaya Las",
+              url: "https://indianjayalas.com",
               logo: {
                 "@type": "ImageObject",
                 url: "https://indianjayalas.com/logo.jpg",

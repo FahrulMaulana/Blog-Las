@@ -9,6 +9,24 @@
       "has": [{ "type": "host", "value": "www.indianjayalas.com" }],
       "destination": "https://indianjayalas.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "indiajaya.tech" }],
+      "destination": "https://indianjayalas.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.indiajaya.tech" }],
+      "destination": "https://indianjayalas.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "indianjaya.tech" }],
+      "destination": "https://indianjayalas.com/:path*",
+      "permanent": true
     }
   ],
   "installCommand": "npm ci --legacy-peer-deps",
@@ -20,6 +38,9 @@
     {"source": "/las-panggilan", "destination": "/las-panggilan/index.html"},
     {"source": "/blog", "destination": "/blog/index.html"},
     {"source": "/blog/harga-jasa-las-terbaru-2026", "destination": "/blog/harga-jasa-las-terbaru-2026/index.html"},
+    {"source": "/blog/panduan-memilih-atap-kanopi-alderon-spandek-polycarbonate", "destination": "/blog/panduan-memilih-atap-kanopi-alderon-spandek-polycarbonate/index.html"},
+    {"source": "/blog/panduan-memilih-pagar-besi-hollow-galvanis-minimalis", "destination": "/blog/panduan-memilih-pagar-besi-hollow-galvanis-minimalis/index.html"},
+    {"source": "/blog/cara-menghitung-biaya-las-dan-persiapan-survei", "destination": "/blog/cara-menghitung-biaya-las-dan-persiapan-survei/index.html"},
     {"source": "/jasa-las-depok", "destination": "/jasa-las-depok/index.html"},
     {"source": "/jasa-las-pamulang", "destination": "/jasa-las-pamulang/index.html"},
     {"source": "/jasa-las-bsd", "destination": "/jasa-las-bsd/index.html"},
