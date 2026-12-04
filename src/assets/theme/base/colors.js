@@ -21,12 +21,12 @@ Coded by www.creative-tim.com
 
 export default {
   background: {
-    default: "#f0f2f5",
+    default: "#ffffff",
   },
 
   text: {
-    main: "#495057", // WCAG AA compliant - contrast ratio 8.59:1 (was #7b809a with 3.77:1)
-    focus: "#495057",
+    main: "#494E57",
+    focus: "#141516",
   },
 
   transparent: {
@@ -39,102 +39,102 @@ export default {
   },
 
   black: {
-    light: "#000000",
+    light: "#141516",
     main: "#000000",
     focus: "#000000",
   },
 
   primary: {
-    main: "#e91e63",
-    focus: "#e91e63",
+    main: "#A41D39",
+    focus: "#88142C",
   },
 
   secondary: {
-    main: "#495057", // WCAG AA compliant - contrast ratio 8.59:1 (was #7b809a)
-    focus: "#343a40", // WCAG AA compliant - contrast ratio 11.63:1 (was #8f93a9)
+    main: "#545860",
+    focus: "#262A2B",
   },
 
   info: {
-    main: "#1A73E8",
-    focus: "#1662C4",
+    main: "#A41D39",
+    focus: "#88142C",
   },
 
   success: {
-    main: "#4CAF50",
-    focus: "#67bb6a",
+    main: "#1E7E4A",
+    focus: "#166238",
   },
 
   warning: {
-    main: "#fb8c00",
-    focus: "#fc9d26",
+    main: "#B45309",
+    focus: "#92400E",
   },
 
   error: {
-    main: "#F44335",
-    focus: "#f65f53",
+    main: "#C42032",
+    focus: "#9B0D28",
   },
 
   light: {
-    main: "#f0f2f5",
-    focus: "#f0f2f5",
+    main: "#F4F5F6",
+    focus: "#E8EAEE",
   },
 
   dark: {
-    main: "#344767",
-    focus: "#2c3c58",
+    main: "#141516",
+    focus: "#262A2B",
   },
 
   grey: {
-    100: "#f8f9fa",
-    200: "#f0f2f5",
-    300: "#dee2e6",
-    400: "#ced4da",
-    500: "#adb5bd",
-    600: "#6c757d",
-    700: "#495057",
-    800: "#343a40",
-    900: "#212529",
+    100: "#F7F8F9",
+    200: "#F0F2F4",
+    300: "#D6D9DE",
+    400: "#BCBCBC",
+    500: "#9197A0",
+    600: "#6C727D",
+    700: "#545860",
+    800: "#262A2B",
+    900: "#141516",
   },
 
   gradients: {
     primary: {
-      main: "#EC407A",
-      state: "#D81B60",
+      main: "#A41D39",
+      state: "#82132A",
     },
 
     secondary: {
-      main: "#747b8a",
-      state: "#495361",
+      main: "#545860",
+      state: "#262A2B",
     },
 
     info: {
-      main: "#49a3f1",
-      state: "#1A73E8",
+      main: "#A41D39",
+      state: "#82132A",
     },
 
     success: {
-      main: "#66BB6A",
-      state: "#43A047",
+      main: "#1E7E4A",
+      state: "#166238",
     },
 
     warning: {
-      main: "#FFA726",
-      state: "#FB8C00",
+      main: "#B45309",
+      state: "#92400E",
     },
 
     error: {
-      main: "#EF5350",
-      state: "#E53935",
+      main: "#C42032",
+      state: "#900324",
     },
 
     light: {
-      main: "#EBEFF4",
-      state: "#CED4DA",
+      main: "#F7F8F9",
+      state: "#E8EAEE",
     },
 
     dark: {
-      main: "#42424a",
-      state: "#191919",
+      main: "#1E2022",
+      state: "#141516",
     },
   },
 
@@ -243,14 +243,14 @@ export default {
   },
 
   coloredShadows: {
-    primary: "#e91e62",
-    secondary: "#110e0e",
-    info: "#00bbd4",
-    success: "#4caf4f",
-    warning: "#ff9900",
-    error: "#f44336",
-    light: "#adb5bd",
-    dark: "#404040",
+    primary: "#A41D39",
+    secondary: "#141516",
+    info: "#A41D39",
+    success: "#1E7E4A",
+    warning: "#B45309",
+    error: "#C42032",
+    light: "#BCBCBC",
+    dark: "#141516",
   },
 
   inputBorderColor: "#d2d6da",

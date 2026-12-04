@@ -68,3 +68,33 @@ test("footer navigation and workshop address lead to useful destinations", () =>
     expect(screen.getByRole("link", { name: label })).toHaveAttribute("href");
   }
 });
+
+test("hero video switches cleanly between monitor (16:9) and mobile (9:16) sources", () => {
+  const originalMatchMedia = window.matchMedia;
+  try {
+    window.matchMedia = jest.fn((query) => ({
+      matches: query === "(min-width: 768px)",
+      media: query,
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+    }));
+    const { container, unmount } = renderSite(<HelmetProvider><Presentation /></HelmetProvider>);
+    const desktopVideo = container.querySelector("video");
+    expect(desktopVideo).toHaveAttribute("src", "/videos/hero-desktop.mp4");
+    expect(desktopVideo).toHaveAttribute("data-video-mode", "desktop");
+    unmount();
+
+    window.matchMedia = jest.fn((query) => ({
+      matches: false,
+      media: query,
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+    }));
+    const mobileRender = renderSite(<HelmetProvider><Presentation /></HelmetProvider>);
+    const mobileVideo = mobileRender.container.querySelector("video");
+    expect(mobileVideo).toHaveAttribute("src", "/videos/hero-mobile.mp4");
+    expect(mobileVideo).toHaveAttribute("data-video-mode", "mobile");
+  } finally {
+    window.matchMedia = originalMatchMedia;
+  }
+});

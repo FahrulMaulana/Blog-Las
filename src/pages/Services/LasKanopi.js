@@ -127,14 +127,16 @@ function LasKanopi() {
       ]} />
 
       <MKBox
-        minHeight="50vh"
+        minHeight="48vh"
         width="100%"
         sx={{
-          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(${kanopiImage})`,
+          backgroundImage: `linear-gradient(135deg, rgba(20, 21, 22, 0.82) 0%, rgba(164, 29, 57, 0.48) 100%), url(${kanopiImage})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
+          borderBottom: "4px solid #A41D39",
           display: "grid",
           placeItems: "center",
+          py: 6,
         }}
       >
         <Container>
@@ -501,7 +503,7 @@ function LasKanopi() {
         </Container>
       </Card>
 
-      <MKBox pt={6} px={1} mt={6}>
+      <MKBox mt={6}>
         <DefaultFooter content={footerRoutes} />
       </MKBox>
 

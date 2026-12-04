@@ -1,51 +1,30 @@
 /* eslint-disable prettier/prettier */
-/*
-=========================================================
-* Material Kit 2 React - v2.1.0
-=========================================================
-
-* Product Page: https://www.creative-tim.com/product/material-kit-react
-* Copyright 2023 Creative Tim (https://www.creative-tim.com)
-
-Coded by www.creative-tim.com
-
-=========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-*/
-
-import React, { useRef, lazy, Suspense } from "react";
+import React, { useRef, useState, useEffect, lazy, Suspense } from "react";
+import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 
 // @mui material components
-import Card from "@mui/material/Card";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 
 // @mui icons
-import CallIcon from "@mui/icons-material/Call";
-import DesignServicesIcon from "@mui/icons-material/DesignServices";
-import ConstructionIcon from "@mui/icons-material/Construction";
-import CheckIcon from "@mui/icons-material/Check";
-import HandshakeIcon from "@mui/icons-material/Handshake";
-// import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
-import StarIcon from "@mui/icons-material/Star";
-import EngineeringIcon from "@mui/icons-material/Engineering";
-import LocalShippingIcon from "@mui/icons-material/LocalShipping";
+import PauseIcon from "@mui/icons-material/Pause";
+import PlayArrowIcon from "@mui/icons-material/PlayArrow";
+import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
+import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
+import AccessTimeOutlinedIcon from "@mui/icons-material/AccessTimeOutlined";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 // Material Kit 2 React components
 import MKBox from "components/MKBox";
 import MKTypography from "components/MKTypography";
 
-// Material Kit 2 React examples
+// Layout components
 import DefaultFooter from "examples/Footers/DefaultFooter";
 import DefaultNavbar from "examples/Navbars/DefaultNavbar";
-
-// Presentation page sections - Priority Load
-// import Counters from "pages/Presentation/sections/Counters";
 import Information from "pages/Presentation/sections/Information";
 
-// Lazy Load untuk sections yang tidak critical
+// Lazy Load untuk sections non-critical
 const DesignBlocks = lazy(() => import("pages/Presentation/sections/DesignBlocks"));
 const Download = lazy(() => import("pages/Presentation/sections/Download"));
 const Testimonials = lazy(() => import("pages/Presentation/sections/Testimonials"));
@@ -60,6 +39,131 @@ import kanopiIcon from "assets/images/kanopi11.webp";
 import pagarIcon from "assets/images/pagar/pagar1.webp";
 import teralisIcon from "assets/images/teralis/teralis.webp";
 import tanggaIcon from "assets/images/tangga/tangga1.webp";
+import kusenIcon from "assets/images/kusen/kusen3.webp";
+import lasElektrodaIcon from "assets/images/Las-Elektroda.webp";
+
+const heroSlides = [
+  {
+    key: "konstruksi",
+    label: "Konstruksi Besi",
+    lead: "Jasa las profesional untuk kanopi, pagar, tralis, dan stainless steel di Depok, Pamulang, BSD, Ciputat & sekitarnya.",
+    ctaLabel: "Chat WhatsApp Sekarang",
+    ctaHref:
+      "https://wa.me/6281212154019?text=Halo,%20saya%20ingin%20konsultasi%20tentang%20jasa%20las",
+    external: true,
+  },
+  {
+    key: "workshop",
+    label: "Workshop Presisi",
+    lead: "Dikerjakan langsung di workshop Pondok Petir, Bojongsari dengan ukuran terukur, pengelasan kuat, dan finishing rapi.",
+    ctaLabel: "Lihat Portofolio",
+    ctaHref: "#portfolio",
+    external: false,
+  },
+  {
+    key: "estimasi",
+    label: "Estimasi Jelas",
+    lead: "Pahami satuan meter lari dan m², ketebalan rangka hollow, baja ringan, hingga pilihan atap Alderon & spandek sebelum memesan.",
+    ctaLabel: "Panduan Harga 2026",
+    ctaTo: "/blog/harga-jasa-las-terbaru-2026",
+    external: false,
+  },
+];
+
+const stats = [
+  { number: "1.000+", label: "Proyek Selesai" },
+  { number: "15+", label: "Tahun Pengalaman" },
+  { number: "2.000+", label: "Pelanggan Dilayani" },
+  { number: "FREE", label: "Survey & Pemasangan" },
+];
+
+const servicesCatalog = [
+  {
+    title: "Las Kanopi",
+    specs: ["Kanopi Baja Ringan", "Rangka Besi Hollow", "Atap Alderon & Spandek", "Polycarbonate"],
+    link: "/las-kanopi",
+    image: kanopiIcon,
+  },
+  {
+    title: "Las Pagar",
+    specs: ["Pagar Minimalis", "Besi Hollow Galvanis", "Pagar Sliding & Lipat", "Besi Tempa Custom"],
+    link: "/las-pagar",
+    image: pagarIcon,
+  },
+  {
+    title: "Las Tralis",
+    specs: ["Tralis Jendela", "Pintu Pengaman", "Motif Minimalis & Klasik", "Custom Ukuran"],
+    link: "/las-tralis",
+    image: teralisIcon,
+  },
+  {
+    title: "Las Stainless",
+    specs: ["Railing Tangga", "Balkon Stainless", "Pagar Grade 201 / 304", "Finishing Kilap / Hairline"],
+    link: "/las-stainless",
+    image: tanggaIcon,
+  },
+  {
+    title: "Las Panggilan",
+    specs: ["Perbaikan Pagar & Engsel", "Renovasi Kanopi", "Las di Lokasi Proyek", "Depok & Tangsel"],
+    link: "/las-panggilan",
+    image: lasElektrodaIcon,
+  },
+  {
+    title: "Panduan Harga 2026",
+    specs: ["Estimasi per m & m²", "Perbandingan Material", "Checklist Sebelum Survei", "Blog & Artikel Las"],
+    link: "/blog/harga-jasa-las-terbaru-2026",
+    image: kusenIcon,
+  },
+];
+
+const processSteps = [
+  {
+    step: "01",
+    title: "Konsultasi & Survey",
+    description:
+      "Diskusikan kebutuhan lewat WhatsApp, lalu tim kami melakukan survei dan pengukuran langsung di lokasi.",
+  },
+  {
+    step: "02",
+    title: "Desain & Estimasi",
+    description:
+      "Kami menyusun gambar kerja, spesifikasi material, serta rincian estimasi biaya secara transparan.",
+  },
+  {
+    step: "03",
+    title: "Fabrikasi Workshop",
+    description:
+      "Pengerjaan pemotongan, perakitan, pengelasan, dan pengecatan dikerjakan tim berpengalaman di workshop.",
+  },
+  {
+    step: "04",
+    title: "Quality Check",
+    description:
+      "Pemeriksaan kekuatan sambungan las, presisi dimensi, dan kerapatan finishing sebelum pengiriman.",
+  },
+  {
+    step: "05",
+    title: "Instalasi & Serah Terima",
+    description:
+      "Pengiriman dan pemasangan di lokasi sampai terpasang kokoh dan diperiksa bersama pelanggan.",
+  },
+];
+
+const serviceAreas = [
+  // Explicit whitelist: names without an existing exact-match route stay text.
+  { name: "Depok", href: "/jasa-las-depok" },
+  { name: "Pamulang", href: "/jasa-las-pamulang" },
+  { name: "BSD", href: "/jasa-las-bsd" },
+  { name: "Ciputat", href: "/jasa-las-ciputat" },
+  { name: "Serpong" },
+  { name: "Bojongsari" },
+  { name: "Sawangan", href: "/jasa-las-sawangan" },
+  { name: "Cinere", href: "/jasa-las-cinere" },
+  { name: "Lenteng Agung" },
+  { name: "Jagakarsa" },
+  { name: "Jakarta Selatan", href: "/jasa-las-jakarta-selatan" },
+  { name: "Tangerang Selatan" },
+];
 
 function Presentation() {
   const homeRef = useRef(null);
@@ -71,20 +175,71 @@ function Presentation() {
   const testiRef = useRef(null);
   const kontakRef = useRef(null);
   const areaRef = useRef(null);
+  const videoRef = useRef(null);
+
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isDesktop, setIsDesktop] = useState(() => {
+    if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+      return window.matchMedia("(min-width: 768px)").matches;
+    }
+    return true;
+  });
+  const [isVideoPaused, setIsVideoPaused] = useState(() => {
+    if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return undefined;
+    const mq = window.matchMedia("(min-width: 768px)");
+    const updateViewport = (event) => setIsDesktop(event.matches);
+    setIsDesktop(mq.matches);
+    if (typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", updateViewport);
+      return () => mq.removeEventListener("change", updateViewport);
+    }
+    return undefined;
+  }, []);
+
+  const videoSrc = isDesktop ? "/videos/hero-desktop.mp4" : "/videos/hero-mobile.mp4";
+
+  const toggleVideoPlayback = () => {
+    setIsVideoPaused((prev) => {
+      const nextPaused = !prev;
+      const videoEl = videoRef.current;
+      if (videoEl) {
+        try {
+          if (nextPaused && typeof videoEl.pause === "function") {
+            videoEl.pause();
+          } else if (!nextPaused && typeof videoEl.play === "function") {
+            const playPromise = videoEl.play();
+            if (playPromise && typeof playPromise.catch === "function") {
+              playPromise.catch(() => {});
+            }
+          }
+        } catch (e) {
+          // Ignore media errors in non-video environments
+        }
+      }
+      return nextPaused;
+    });
+  };
+
   const handleScroll = (ref) => {
-    if (ref && ref.current) {
-      console.log("Scrolling to:", ref.current);
+    if (ref && ref.current && typeof ref.current.scrollIntoView === "function") {
       ref.current.scrollIntoView({ behavior: "smooth" });
-    } else {
-      console.error("Ref is null or undefined", ref);
     }
   };
+
+  const currentSlide = heroSlides[activeSlide];
 
   return (
     <>
       <Helmet>
         <title>
-          Bengkel Las Indian Jaya - Jasa Las Kanopi, Pagar, Tralis Depok & Tangerang Selatan
+          Bengkel Las Indian Jaya - Jasa Las Kanopi, Pagar, Tralis Depok &amp; Tangerang Selatan
         </title>
         <meta
           name="description"
@@ -185,561 +340,676 @@ function Presentation() {
       </Helmet>
 
       <DefaultNavbar
+        brand="Indian Jaya Las"
         routes={[
           { name: "Beranda", href: "#home", route: () => handleScroll(homeRef) },
-          { name: "Layanan", href: "#layanan", route: () => handleScroll(layananRef) },
           { name: "Tentang Kami", href: "#tentang-kami", route: () => handleScroll(tentangKamiRef) },
+          { name: "Layanan", href: "#layanan", route: () => handleScroll(layananRef) },
           { name: "Portfolio", href: "#portfolio", route: () => handleScroll(produkRef) },
           { name: "Proses Kerja", href: "#proses-kerja", route: () => handleScroll(prosesRef) },
-          { name: "Testimoni", href: "#testimoni", route: () => handleScroll(testiRef) },
+          { name: "Blog", route: "/blog" },
           { name: "Kontak", href: "#kontak", route: () => handleScroll(kontakRef) },
         ]}
         action={{
           type: "external",
           route: "https://wa.me/6281212154019",
           label: "Hubungi Kami",
-          color: "info",
+          color: "primary",
         }}
+        transparentOverHero
         sticky
       />
 
-      <MKBox component="main" id="main-content">
+      <MKBox component="main" id="main-content" sx={{ backgroundColor: "#ffffff", overflowX: "clip" }}>
+        {/* ============================================================
+            SECTION 1: FULL-BLEED DUAL-VIDEO ARCHITECTURAL HERO (r-o.com style)
+            Desktop (min-width: 768px): 16:9 Landscape Video (/videos/hero-desktop.mp4)
+            Mobile (< 768px): 9:16 Portrait Video (/videos/hero-mobile.mp4)
+           ============================================================ */}
+        <MKBox
+          ref={homeRef}
+          id="home"
+          component="section"
+          sx={{
+            position: "relative",
+            width: "100%",
+            minHeight: { xs: "92vh", md: "94vh" },
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            overflow: "hidden",
+            backgroundColor: "#141516",
+            pt: { xs: 16, md: 20 },
+            pb: { xs: 12, md: 16 },
+          }}
+        >
+          {/* Responsive Full-Bleed Background Video */}
+          <MKBox
+            component="video"
+            key={videoSrc}
+            ref={videoRef}
+            src={videoSrc}
+            poster={bgImage}
+            autoPlay={!isVideoPaused}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+            data-video-mode={isDesktop ? "desktop" : "mobile"}
+            sx={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center",
+              zIndex: 0,
+              pointerEvents: "none",
+            }}
+          />
 
-      {/* Hero Section - Modern Professional Design */}
-      <MKBox
-        ref={homeRef}
-        id="home"
-        minHeight={{ xs: "auto", md: "80vh" }}
-        width="100%"
-        sx={{
-          backgroundImage: `linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.5) 100%), url(${bgImage})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundAttachment: { xs: "scroll", md: "fixed" },
-          display: "flex",
-          alignItems: "center",
-          position: "relative",
-          overflow: "hidden",
-          pt: { xs: 12, md: 14 },
-          pb: { xs: 6, md: 8 },
-          "&::before": {
-            content: '""',
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background: "linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.3) 100%)",
-          },
-        }}
-      >
-        <Container sx={{ position: "relative", zIndex: 2 }}>
-          <Grid container spacing={{ xs: 3, md: 4 }} alignItems="center">
-            <Grid item xs={12} lg={7}>
-              {/* Badge */}
-              {/* <MKBox
-                display="inline-block"
-                bgColor="#2196F3"
-                color="white"
-                borderRadius="xl"
-                px={{ xs: 2, md: 3 }}
-                py={1}
-                mb={{ xs: 2, md: 3 }}
+          {/* Cinematic Architectural Scrim Overlay */}
+          <MKBox
+            aria-hidden="true"
+            sx={{
+              position: "absolute",
+              inset: 0,
+              zIndex: 1,
+              background:
+                "linear-gradient(180deg, rgba(16,17,19,0.74) 0%, rgba(16,17,19,0.46) 44%, rgba(16,17,19,0.82) 100%)",
+            }}
+          />
+
+          {/* Subtle Crimson Forge Glow Accent */}
+          <MKBox
+            aria-hidden="true"
+            sx={{
+              position: "absolute",
+              inset: 0,
+              zIndex: 1,
+              background:
+                "radial-gradient(circle at 50% 35%, rgba(164, 29, 57, 0.16) 0%, transparent 62%)",
+              pointerEvents: "none",
+            }}
+          />
+
+          {/* Hero Foreground Content */}
+          <Container maxWidth="lg" sx={{ position: "relative", zIndex: 2 }}>
+            <MKBox sx={{ maxWidth: 860, mx: "auto", textAlign: "center" }}>
+              {/* Top Eyebrow */}
+              <MKTypography
                 sx={{
-                  animation: "fadeInDown 1s ease-out",
-                  "@keyframes fadeInDown": {
-                    "0%": { opacity: 0, transform: "translateY(-20px)" },
-                    "100%": { opacity: 1, transform: "translateY(0)" },
-                  },
+                  fontFamily: '"Space Grotesk", sans-serif',
+                  fontWeight: 700,
+                  fontSize: { xs: "0.72rem", md: "0.82rem" },
+                  letterSpacing: "0.22em",
+                  textTransform: "uppercase",
+                  color: "rgba(255,255,255,0.86)",
+                  mb: 2,
                 }}
               >
-                <MKTypography variant="button" color="white" fontWeight="bold" sx={{ fontSize: { xs: "0.75rem", md: "0.875rem" } }}>
-                  Terpercaya Sejak 2015 | 1000+ Project Selesai
-                </MKTypography>
-              </MKBox> */}
+                Workshop Depok · Tangerang Selatan · Jabodetabek
+              </MKTypography>
 
-              {/* Main Heading */}
+              {/* Hero Display H1 */}
               <MKTypography
                 variant="h1"
                 color="white"
-                mb={2}
+                mb={3}
                 sx={{
-                  fontSize: { xs: "2rem", sm: "2.5rem", md: "3.5rem" },
+                  fontFamily: '"Barlow Condensed", "Arial Narrow", sans-serif',
                   fontWeight: 800,
-                  lineHeight: 1.2,
-                  textShadow: "2px 4px 8px rgba(0,0,0,0.3)",
-                  willChange: "auto",
+                  fontSize: { xs: "2.85rem", sm: "3.85rem", md: "5rem" },
+                  lineHeight: 1.02,
+                  letterSpacing: "0.04em",
+                  textTransform: "uppercase",
+                  textShadow: "0 4px 24px rgba(0,0,0,0.45)",
                 }}
               >
-                Bengkel Las Profesional <br />
-                <MKBox component="span" sx={{ color: "#2196F3" }}>
+                Bengkel Las Profesional{" "}
+                <MKBox
+                  component="span"
+                  sx={{
+                    color: "#ffffff",
+                    display: "inline-block",
+                    borderBottom: "4px solid #A41D39",
+                    pb: 0.25,
+                  }}
+                >
                   Indian Jaya
                 </MKBox>
               </MKTypography>
 
-              {/* Subheading */}
-              <MKTypography
-                variant="body1"
-                color="white"
-                fontWeight="regular"
-                mb={{ xs: 2, md: 3 }}
-                sx={{
-                  opacity: 0.95,
-                  lineHeight: 1.6,
-                  fontSize: { xs: "1rem", sm: "1.25rem", md: "1.5rem" },
-                }}
+              {/* r-o.com Horizontal Split Lead Copy + CTA Buttons */}
+              <MKBox
+                display="flex"
+                flexDirection={{ xs: "column", md: "row" }}
+                alignItems="center"
+                justifyContent="center"
+                gap={{ xs: 3, md: 4 }}
+                mt={3.5}
+                mb={{ xs: 5, md: 6 }}
               >
-                Jasa Las Kanopi, Pagar, Tralis & Stainless di Depok, Pamulang, BSD & Sekitarnya
-              </MKTypography>
+                <MKTypography
+                  variant="body1"
+                  sx={{
+                    color: "rgba(255,255,255,0.92)",
+                    maxWidth: 460,
+                    textAlign: { xs: "center", md: "left" },
+                    fontSize: { xs: "0.98rem", md: "1.08rem" },
+                    lineHeight: 1.65,
+                    textShadow: "0 1px 10px rgba(0,0,0,0.45)",
+                  }}
+                >
+                  {currentSlide.lead}
+                </MKTypography>
 
-              {/* Features List */}
-              <Grid container spacing={2} mb={{ xs: 3, md: 4 }}>
-                {[
-                  "✓ Free Survey & Konsultasi",
-                  "✓ Free Pemasangan",
-                  "✓ Free Ongkir Jabodetabek",
-                  "✓ Garansi Kualitas",
-                ].map((feature, index) => (
-                  <Grid item xs={6} key={index}>
-                    <MKTypography
-                      variant="body1"
-                      color="white"
-                      fontWeight="medium"
+                <MKBox
+                  display="flex"
+                  flexDirection={{ xs: "column", sm: "row" }}
+                  gap={1.5}
+                  flexShrink={0}
+                >
+                  {currentSlide.ctaTo ? (
+                    <MKBox
+                      component={Link}
+                      to={currentSlide.ctaTo}
                       sx={{
-                        fontSize: { xs: "0.875rem", md: "1rem" },
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: 1.25,
+                        px: 3.5,
+                        py: 1.65,
+                        backgroundColor: "#ffffff",
+                        color: "#A41D39",
+                        borderRadius: "2.5px",
+                        fontFamily: '"Space Grotesk", sans-serif',
+                        fontWeight: 700,
+                        fontSize: "0.82rem",
+                        letterSpacing: "0.14em",
+                        textTransform: "uppercase",
+                        textDecoration: "none",
+                        transition: "transform 200ms ease, background-color 200ms ease",
+                        "&:hover": {
+                          backgroundColor: "#f4f5f6",
+                          transform: "translateY(-2px)",
+                        },
                       }}
                     >
-                      {feature}
+                      <span>{currentSlide.ctaLabel}</span>
+                      <span aria-hidden="true">→</span>
+                    </MKBox>
+                  ) : (
+                    <MKBox
+                      component="a"
+                      href={currentSlide.ctaHref}
+                      target={currentSlide.external ? "_blank" : undefined}
+                      rel={currentSlide.external ? "noopener noreferrer" : undefined}
+                      onClick={(e) => {
+                        if (!currentSlide.external && currentSlide.ctaHref === "#portfolio") {
+                          e.preventDefault();
+                          handleScroll(produkRef);
+                        }
+                      }}
+                      sx={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: 1.25,
+                        px: 3.5,
+                        py: 1.65,
+                        backgroundColor: "#ffffff",
+                        color: "#A41D39",
+                        borderRadius: "2.5px",
+                        fontFamily: '"Space Grotesk", sans-serif',
+                        fontWeight: 700,
+                        fontSize: "0.82rem",
+                        letterSpacing: "0.14em",
+                        textTransform: "uppercase",
+                        textDecoration: "none",
+                        transition: "transform 200ms ease, background-color 200ms ease",
+                        "&:hover": {
+                          backgroundColor: "#f4f5f6",
+                          transform: "translateY(-2px)",
+                        },
+                      }}
+                    >
+                      <span>{currentSlide.ctaLabel}</span>
+                      <span aria-hidden="true">→</span>
+                    </MKBox>
+                  )}
+
+                  <MKBox
+                    component="a"
+                    href="tel:081212154019"
+                    sx={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      px: 3,
+                      py: 1.65,
+                      backgroundColor: "rgba(20, 21, 22, 0.45)",
+                      backdropFilter: "blur(8px)",
+                      border: "1px solid rgba(255,255,255,0.45)",
+                      color: "#ffffff",
+                      borderRadius: "2.5px",
+                      fontFamily: '"Space Grotesk", sans-serif',
+                      fontWeight: 700,
+                      fontSize: "0.82rem",
+                      letterSpacing: "0.14em",
+                      textTransform: "uppercase",
+                      textDecoration: "none",
+                      transition: "background-color 200ms ease, border-color 200ms ease",
+                      "&:hover": {
+                        backgroundColor: "rgba(255,255,255,0.14)",
+                        borderColor: "#ffffff",
+                      },
+                    }}
+                  >
+                    Telepon Langsung
+                  </MKBox>
+                </MKBox>
+              </MKBox>
+
+              {/* r-o.com Signature Glass Pill Slide Pager */}
+              <MKBox
+                role="tablist"
+                aria-label="Sorotan layanan Indian Jaya Las"
+                sx={{
+                  maxWidth: 560,
+                  mx: "auto",
+                  p: 0.6,
+                  borderRadius: "999px",
+                  border: "1px solid rgba(255,255,255,0.45)",
+                  background:
+                    "linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.06) 100%)",
+                  backdropFilter: "blur(10px)",
+                  display: "grid",
+                  gridTemplateColumns: "repeat(3, 1fr)",
+                  gap: 0.5,
+                }}
+              >
+                {heroSlides.map((slide, idx) => {
+                  const active = idx === activeSlide;
+                  return (
+                    <MKBox
+                      key={slide.key}
+                      component="button"
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setActiveSlide(idx)}
+                      sx={{
+                        cursor: "pointer",
+                        border: 0,
+                        borderRadius: "999px",
+                        py: 0.85,
+                        px: { xs: 1, sm: 2 },
+                        fontFamily: '"Barlow Condensed", "Space Grotesk", sans-serif',
+                        fontWeight: 700,
+                        fontSize: { xs: "0.78rem", sm: "0.92rem" },
+                        letterSpacing: "0.08em",
+                        textTransform: "uppercase",
+                        color: "#ffffff",
+                        background: active
+                          ? "linear-gradient(90deg, #A41D39 0%, #C42032 100%)"
+                          : "transparent",
+                        transition: "background 220ms ease",
+                        "&:hover": {
+                          background: active
+                            ? "linear-gradient(90deg, #A41D39 0%, #C42032 100%)"
+                            : "rgba(255,255,255,0.12)",
+                        },
+                      }}
+                    >
+                      {slide.label}
+                    </MKBox>
+                  );
+                })}
+              </MKBox>
+            </MKBox>
+          </Container>
+
+          {/* Subtle Video Play/Pause Control */}
+          <MKBox
+            component="button"
+            type="button"
+            onClick={toggleVideoPlayback}
+            aria-label={isVideoPaused ? "Putar video latar" : "Jeda video latar"}
+            title={isVideoPaused ? "Putar video" : "Jeda video"}
+            sx={{
+              position: "absolute",
+              right: { xs: 16, md: 32 },
+              bottom: { xs: 68, md: 96 },
+              zIndex: 3,
+              width: 40,
+              height: 40,
+              borderRadius: "50%",
+              border: "1px solid rgba(255,255,255,0.4)",
+              backgroundColor: "rgba(20, 21, 22, 0.52)",
+              backdropFilter: "blur(6px)",
+              color: "#ffffff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              cursor: "pointer",
+              transition: "background-color 200ms ease, border-color 200ms ease",
+              "&:hover": {
+                backgroundColor: "#A41D39",
+                borderColor: "#A41D39",
+              },
+            }}
+          >
+            {isVideoPaused ? (
+              <PlayArrowIcon sx={{ fontSize: "1.2rem" }} />
+            ) : (
+              <PauseIcon sx={{ fontSize: "1.2rem" }} />
+            )}
+          </MKBox>
+
+          {/* Signature Bottom Polygonal Chevron Cutout SVG (r-o.com motif) */}
+          <MKBox
+            aria-hidden="true"
+            sx={{
+              position: "absolute",
+              bottom: -1,
+              left: 0,
+              right: 0,
+              zIndex: 2,
+              lineHeight: 0,
+              pointerEvents: "none",
+            }}
+          >
+            <svg
+              viewBox="0 0 1600 92"
+              preserveAspectRatio="none"
+              style={{ width: "100%", height: "clamp(36px, 5vw, 76px)", display: "block" }}
+            >
+              <polygon points="0,0 800,82 1600,0 1600,92 0,92" fill="#ffffff" />
+            </svg>
+          </MKBox>
+        </MKBox>
+
+        {/* ============================================================
+            SECTION 2: ARCHITECTURAL STATS STRIP (r-o.com #section-2)
+           ============================================================ */}
+        <MKBox
+          component="section"
+          aria-label="Statistik Indian Jaya Las"
+          sx={{
+            backgroundColor: "#ffffff",
+            pt: { xs: 3, md: 4 },
+            pb: { xs: 4, md: 5 },
+          }}
+        >
+          <Container maxWidth="lg">
+            <MKBox sx={{ borderBottom: "1px solid #BCBCBC", pb: { xs: 4, md: 5 } }}>
+              <Grid container spacing={{ xs: 3, md: 2 }}>
+                {stats.map((stat) => (
+                  <Grid item xs={6} md={3} key={stat.label} textAlign="center">
+                    <MKTypography
+                      sx={{
+                        fontFamily: '"Space Grotesk", sans-serif',
+                        fontWeight: 700,
+                        fontSize: { xs: "2rem", md: "2.6rem" },
+                        lineHeight: 1.05,
+                        color: "#A41D39",
+                        mb: 0.75,
+                      }}
+                    >
+                      {stat.number}
+                    </MKTypography>
+                    <MKTypography
+                      sx={{
+                        fontFamily: '"Plus Jakarta Sans", sans-serif',
+                        fontWeight: 600,
+                        fontSize: { xs: "0.78rem", md: "0.86rem" },
+                        letterSpacing: "0.04em",
+                        color: "#545860",
+                      }}
+                    >
+                      {stat.label}
                     </MKTypography>
                   </Grid>
                 ))}
               </Grid>
+            </MKBox>
+          </Container>
+        </MKBox>
 
-              {/* CTA Buttons */}
-              <MKBox
-                display="flex"
-                flexDirection={{ xs: "column", sm: "row" }}
-                gap={2}
-              >
-                <MKBox
-                  component="a"
-                  href="https://wa.me/6281212154019?text=Halo, saya ingin konsultasi tentang jasa las"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  sx={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    px: { xs: 3, md: 4 },
-                    py: { xs: 1.5, md: 2 },
-                    borderRadius: "xl",
-                    background: "linear-gradient(135deg, #2196F3 0%, #1976D2 100%)",
-                    color: "#ffffff",
-                    fontWeight: "bold",
-                    fontSize: { xs: "0.95rem", md: "1.1rem" },
-                    textDecoration: "none",
-                    transition: "all 0.3s",
-                    boxShadow: "0 4px 15px rgba(33, 150, 243, 0.4)",
-                    textShadow: "0 1px 2px rgba(0,0,0,0.1)",
-                    "&:hover": {
-                      transform: "translateY(-3px)",
-                      boxShadow: "0 6px 20px rgba(33, 150, 243, 0.6)",
-                    },
-                  }}
-                >
-                  <MKBox component="span" mr={1}>
-                    💬
-                  </MKBox>
-                  Chat WhatsApp Sekarang
-                </MKBox>
-
-                <MKBox
-                  component="a"
-                  href="tel:081212154019"
-                  sx={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    px: { xs: 3, md: 4 },
-                    py: { xs: 1.5, md: 2 },
-                    borderRadius: "xl",
-                    background: "rgba(255,255,255,0.1)",
-                    backdropFilter: "blur(10px)",
-                    border: "2px solid rgba(255,255,255,0.3)",
-                    color: "#ffffff",
-                    fontWeight: "bold",
-                    fontSize: { xs: "0.95rem", md: "1.1rem" },
-                    textDecoration: "none",
-                    transition: "all 0.3s",
-                    textShadow: "0 1px 2px rgba(0,0,0,0.2)",
-                    "&:hover": {
-                      background: "rgba(255,255,255,0.2)",
-                      transform: "translateY(-3px)",
-                    },
-                  }}
-                >
-                  <MKBox component="span" mr={1}>
-                    📞
-                  </MKBox>
-                  Telepon Langsung
-                </MKBox>
+        {/* ============================================================
+            SECTION 3: TENTANG KAMI (r-o.com Hexagonal Mission Split)
+           ============================================================ */}
+        <div ref={tentangKamiRef} id="tentang-kami">
+          <Suspense
+            fallback={
+              <MKBox py={6} textAlign="center">
+                <MKTypography variant="body2">Loading...</MKTypography>
               </MKBox>
-            </Grid>
+            }
+          >
+            <BuiltByDevelopers />
+          </Suspense>
+        </div>
 
-            {/* Right Side - Stats Cards */}
-            <Grid item xs={12} lg={5}>
-              <Grid container spacing={{ xs: 2, md: 2 }}>
-                {[
-                  {
-                    icon: (
-                      <ConstructionIcon
-                        sx={{ fontSize: { xs: "3rem", md: "4rem" }, color: "white" }}
-                      />
-                    ),
-                    number: "1000+",
-                    label: "Project Selesai",
-                    gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-                  },
-                  {
-                    icon: (
-                      <StarIcon sx={{ fontSize: { xs: "3rem", md: "4rem" }, color: "white" }} />
-                    ),
-                    number: "4.9/5",
-                    label: "Rating Pelanggan",
-                    gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
-                  },
-                  {
-                    icon: (
-                      <EngineeringIcon
-                        sx={{ fontSize: { xs: "3rem", md: "4rem" }, color: "white" }}
-                      />
-                    ),
-                    number: "10+",
-                    label: "Tahun Pengalaman",
-                    gradient: "linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)",
-                  },
-                  {
-                    icon: (
-                      <LocalShippingIcon
-                        sx={{ fontSize: { xs: "3rem", md: "4rem" }, color: "white" }}
-                      />
-                    ),
-                    number: "FREE",
-                    label: "Ongkir & Survey",
-                    gradient: "linear-gradient(135deg, #3a7bd5 0%, #00d2ff 100%)",
-                  },
-                ].map((stat, index) => (
-                  <Grid item xs={6} key={index}>
-                    <MKBox
-                      borderRadius="2xl"
-                      p={{ xs: 2.5, md: 4 }}
-                      textAlign="center"
-                      sx={{
-                        position: "relative",
-                        backdropFilter: "blur(20px) saturate(180%)",
-                        background: "rgba(255, 255, 255, 0.15)",
-                        border: "1px solid rgba(255, 255, 255, 0.3)",
-                        boxShadow: "0 8px 32px rgba(0, 0, 0, 0.2)",
-                        transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
-                        animation: `fadeInRight 1s ease-out ${0.6 + index * 0.1}s backwards`,
-                        overflow: "hidden",
-                        minHeight: { xs: "160px", md: "200px" },
-                        "&::before": {
-                          content: '""',
-                          position: "absolute",
-                          top: 0,
-                          left: 0,
-                          right: 0,
-                          bottom: 0,
-                          background: stat.gradient,
-                          opacity: 0,
-                          transition: "opacity 0.4s ease",
-                          zIndex: 0,
-                        },
-                        "&:hover": {
-                          transform: "translateY(-8px) scale(1.02)",
-                          boxShadow: "0 16px 48px rgba(0, 0, 0, 0.3)",
-                          background: "rgba(255, 255, 255, 0.25)",
-                          border: "1px solid rgba(255, 255, 255, 0.5)",
-                          "&::before": {
-                            opacity: 0.1,
-                          },
-                        },
-                        "@keyframes fadeInRight": {
-                          "0%": { opacity: 0, transform: "translateX(30px)" },
-                          "100%": { opacity: 1, transform: "translateX(0)" },
-                        },
-                      }}
-                    >
-                      <MKBox sx={{ position: "relative", zIndex: 1 }}>
-                        {/* Icon with Glow Effect */}
-                        <MKBox
-                          sx={{
-                            mb: { xs: 1.5, md: 2 },
-                            color: "rgba(255,255,255,0.95)",
-                            transform: { xs: "scale(1.5)", md: "scale(2)" },
-                            filter: "drop-shadow(0 4px 8px rgba(0,0,0,0.2))",
-                            willChange: "transform, filter",
-                            transition: "all 0.3s",
-                            ".MuiBox-root:hover &": {
-                              transform: {
-                                xs: "scale(1.7) rotate(5deg)",
-                                md: "scale(2.3) rotate(5deg)",
-                              },
-                              filter: "drop-shadow(0 6px 12px rgba(0,0,0,0.3))",
-                            },
-                          }}
-                        >
-                          {stat.icon}
-                        </MKBox>
+        {/* ============================================================
+            SECTION 4: KEUNGGULAN KAMI (r-o.com Our Values)
+           ============================================================ */}
+        <MKBox ref={benefitRef} id="benefit">
+          <Information />
+        </MKBox>
 
-                        {/* Number */}
-                        <MKTypography
-                          variant="h2"
-                          fontWeight="bold"
-                          sx={{
-                            color: "rgba(255,255,255,0.95)",
-                            textShadow: "0 2px 10px rgba(0,0,0,0.3)",
-                            mb: { xs: 0.5, md: 1 },
-                            letterSpacing: "-0.5px",
-                            fontSize: { xs: "1.75rem", md: "3rem" },
-                          }}
-                        >
-                          {stat.number}
-                        </MKTypography>
-
-                        {/* Label */}
-                        <MKTypography
-                          variant="body1"
-                          sx={{
-                            color: "rgba(255,255,255,0.95)",
-                            textShadow: "0 1px 3px rgba(0,0,0,0.2)",
-                            fontWeight: "medium",
-                            fontSize: { xs: "0.75rem", md: "1rem" },
-                          }}
-                        >
-                          {stat.label}
-                        </MKTypography>
-                      </MKBox>
-
-                      {/* Decorative Corner Element */}
-                      <MKBox
-                        sx={{
-                          position: "absolute",
-                          top: -20,
-                          right: -20,
-                          width: "80px",
-                          height: "80px",
-                          borderRadius: "50%",
-                          background: "rgba(255,255,255,0.1)",
-                          filter: "blur(20px)",
-                          zIndex: 0,
-                        }}
-                      />
-                    </MKBox>
-                  </Grid>
-                ))}
-              </Grid>
-            </Grid>
-          </Grid>
-        </Container>
-
-        {/* Decorative Elements */}
+        {/* ============================================================
+            SECTION 5: LAYANAN LAS KAMI (r-o.com Who We Serve 3x2 Tiles)
+           ============================================================ */}
         <MKBox
+          ref={layananRef}
+          id="layanan"
+          component="section"
+          py={{ xs: 7, md: 10 }}
           sx={{
-            position: "absolute",
-            bottom: 0,
-            left: 0,
-            right: 0,
-            height: "100px",
-            background: "linear-gradient(180deg, transparent 0%, #1b1c1dff 100%)",
+            backgroundColor: "#ffffff",
+            borderTop: "2px solid #A41D39",
           }}
-        />
-      </MKBox>
-
-      {/* Layanan Kami Section */}
-      <MKBox
-        ref={layananRef}
-        id="layanan"
-        component="section"
-        py={8}
-        pb={15}
-        sx={{
-          backgroundColor: "#f8f9fa",
-        }}
-      >
-        <Container>
-          <Grid container spacing={3} mb={6}>
-            <Grid item xs={12} textAlign="center">
-              <MKTypography variant="h2" mb={2} fontWeight="bold">
-                Layanan Las Kami
-              </MKTypography>
-              <MKTypography variant="body1" color="text" mb={4}>
-                Kami menyediakan berbagai jasa las berkualitas tinggi untuk kebutuhan rumah dan
-                komersial Anda
-              </MKTypography>
-            </Grid>
-          </Grid>
-
-          <Grid container spacing={4}>
-            {[
-              {
-                title: "Las Kanopi",
-                description:
-                  "Kanopi besi hollow, baja ringan, dan stainless dengan berbagai desain modern dan klasik",
-                link: "/las-kanopi",
-                icon: kanopiIcon,
-                color: "#667eea",
-              },
-              {
-                title: "Las Pagar",
-                description:
-                  "Pagar minimalis, klasik, dan modern dengan material berkualitas dan desain custom",
-                link: "/las-pagar",
-                icon: pagarIcon,
-                color: "#4facfe",
-              },
-              {
-                title: "Las Tralis",
-                description:
-                  "Tralis jendela dan pintu dengan berbagai motif untuk keamanan rumah Anda",
-                link: "/las-tralis",
-                icon: teralisIcon,
-                color: "#1e3c72",
-              },
-              {
-                title: "Las Stainless",
-                description:
-                  "Tangga stainless, railing, dan ornamen dengan finishing premium dan tahan lama",
-                link: "/las-stainless",
-                icon: tanggaIcon,
-                color: "#3a7bd5",
-              },
-            ].map((service, index) => (
-              <Grid item xs={12} md={6} lg={3} key={index}>
-                <MKBox
-                  component="a"
-                  href={service.link}
+        >
+          <Container maxWidth="lg">
+            <MKBox
+              display="flex"
+              flexDirection={{ xs: "column", md: "row" }}
+              alignItems={{ xs: "flex-start", md: "flex-end" }}
+              justifyContent="space-between"
+              gap={2}
+              mb={4.5}
+            >
+              <MKBox>
+                <MKTypography
                   sx={{
-                    display: "block",
-                    textDecoration: "none",
-                    height: "100%",
+                    fontFamily: '"Space Grotesk", sans-serif',
+                    fontWeight: 700,
+                    fontSize: "0.78rem",
+                    letterSpacing: "0.16em",
+                    textTransform: "uppercase",
+                    color: "#A41D39",
+                    mb: 0.75,
                   }}
                 >
+                  Kapabilitas Fabrikasi
+                </MKTypography>
+                <MKTypography
+                  variant="h2"
+                  sx={{
+                    fontFamily: '"Barlow Condensed", sans-serif',
+                    fontWeight: 800,
+                    fontSize: { xs: "2.35rem", md: "3.2rem" },
+                    letterSpacing: "0.04em",
+                    textTransform: "uppercase",
+                    color: "#141516",
+                    lineHeight: 1,
+                  }}
+                >
+                  Layanan Las Kami
+                </MKTypography>
+              </MKBox>
+              <MKTypography
+                variant="body1"
+                sx={{ color: "#545860", fontSize: "0.96rem", maxWidth: 440 }}
+              >
+                Mengerjakan kebutuhan konstruksi logam untuk hunian, ruko, cluster perumahan, dan
+                area komersial.
+              </MKTypography>
+            </MKBox>
+
+            {/* 3x2 Full-Bleed Architectural Photo Grid (r-o.com signature) */}
+            <Grid container spacing={1.25}>
+              {servicesCatalog.map((service) => (
+                <Grid item xs={12} sm={6} lg={4} key={service.title}>
                   <MKBox
-                    borderRadius="xl"
-                    p={4}
-                    textAlign="center"
+                    component={Link}
+                    to={service.link}
                     sx={{
-                      height: "100%",
-                      background: "white",
-                      boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
-                      transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                      display: "block",
                       position: "relative",
+                      aspectRatio: { xs: "4 / 3", md: "1 / 1" },
                       overflow: "hidden",
-                      "&::before": {
-                        content: '""',
-                        position: "absolute",
-                        top: 0,
-                        left: 0,
-                        right: 0,
-                        height: "4px",
-                        background: `linear-gradient(90deg, ${service.color}, ${service.color}dd)`,
-                        transform: "scaleX(0)",
-                        transition: "transform 0.3s ease",
+                      borderRadius: "2.5px",
+                      backgroundColor: "#141516",
+                      textDecoration: "none",
+                      "&:hover img": {
+                        transform: "scale(1.06)",
                       },
-                      "&:hover": {
-                        transform: "translateY(-10px)",
-                        boxShadow: "0 12px 40px rgba(0,0,0,0.15)",
-                        "&::before": {
-                          transform: "scaleX(1)",
-                        },
+                      "&:hover .tile-bar": {
+                        transform: "scaleX(1)",
+                      },
+                      "&:hover .tile-arrow": {
+                        transform: "translateX(4px)",
                       },
                     }}
                   >
                     <MKBox
+                      component="img"
+                      src={service.image}
+                      alt={service.title}
+                      width="420"
+                      height="420"
+                      loading="lazy"
+                      decoding="async"
                       sx={{
+                        position: "absolute",
+                        inset: 0,
                         width: "100%",
-                        height: "150px",
-                        mb: 2,
-                        borderRadius: "lg",
-                        overflow: "hidden",
-                        transition: "transform 0.3s ease",
-                        "a:hover &": {
-                          transform: "scale(1.05)",
-                        },
+                        height: "100%",
+                        objectFit: "cover",
+                        transition: "transform 520ms cubic-bezier(0.22, 1, 0.36, 1)",
                       }}
-                    >
-                      <img
-                        src={service.icon}
-                        alt={service.title}
-                        width="325"
-                        height="150"
-                        loading="lazy"
-                        decoding="async"
-                        style={{
-                          width: "100%",
-                          height: "100%",
-                          objectFit: "cover",
-                        }}
-                      />
-                    </MKBox>
-                    <MKTypography variant="h3" fontWeight="bold" mb={2} color="dark">
-                      {service.title}
-                    </MKTypography>
-                    <MKTypography variant="body2" color="text" mb={3}>
-                      {service.description}
-                    </MKTypography>
-                    <MKTypography
-                      variant="button"
-                      fontWeight="bold"
+                    />
+
+                    {/* Dark Architectural Overlay */}
+                    <MKBox
+                      aria-hidden="true"
                       sx={{
-                        color: service.color,
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 1,
+                        position: "absolute",
+                        inset: 0,
+                        background:
+                          "linear-gradient(180deg, rgba(16,17,19,0.78) 0%, rgba(16,17,19,0.34) 55%, rgba(16,17,19,0.76) 100%)",
+                      }}
+                    />
+
+                    {/* Top-Left Overlaid Typography (r-o.com tile layout) */}
+                    <MKBox
+                      sx={{
+                        position: "relative",
+                        zIndex: 2,
+                        height: "100%",
+                        p: { xs: 2.75, md: 3.25 },
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "space-between",
                       }}
                     >
-                      Lihat Detail →
-                    </MKTypography>
+                      <MKBox>
+                        <MKTypography
+                          variant="h3"
+                          color="white"
+                          mb={1.5}
+                          sx={{
+                            fontFamily: '"Space Grotesk", sans-serif',
+                            fontWeight: 700,
+                            fontSize: { xs: "1.25rem", md: "1.4rem" },
+                            letterSpacing: "0.08em",
+                            textTransform: "uppercase",
+                            lineHeight: 1.15,
+                          }}
+                        >
+                          {service.title}
+                        </MKTypography>
+                        <MKBox component="ul" p={0} m={0} sx={{ listStyle: "none" }}>
+                          {service.specs.map((spec) => (
+                            <MKBox
+                              component="li"
+                              key={spec}
+                              sx={{
+                                color: "rgba(255,255,255,0.88)",
+                                fontFamily: '"Plus Jakarta Sans", sans-serif',
+                                fontSize: "0.86rem",
+                                lineHeight: 1.65,
+                              }}
+                            >
+                              {spec}
+                            </MKBox>
+                          ))}
+                        </MKBox>
+                      </MKBox>
+
+                      <MKBox
+                        display="inline-flex"
+                        alignItems="center"
+                        gap={0.75}
+                        sx={{
+                          color: "#ffffff",
+                          fontFamily: '"Space Grotesk", sans-serif',
+                          fontWeight: 700,
+                          fontSize: "0.75rem",
+                          letterSpacing: "0.12em",
+                          textTransform: "uppercase",
+                        }}
+                      >
+                        <span>Lihat Detail</span>
+                        <ArrowForwardIcon
+                          className="tile-arrow"
+                          sx={{ fontSize: "1rem", transition: "transform 220ms ease" }}
+                        />
+                      </MKBox>
+                    </MKBox>
+
+                    {/* Crimson Bottom Hover Accent Bar */}
+                    <MKBox
+                      className="tile-bar"
+                      aria-hidden="true"
+                      sx={{
+                        position: "absolute",
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        height: "4px",
+                        backgroundColor: "#A41D39",
+                        zIndex: 3,
+                        transform: "scaleX(0)",
+                        transformOrigin: "left",
+                        transition: "transform 260ms ease",
+                      }}
+                    />
                   </MKBox>
-                </MKBox>
-              </Grid>
-            ))}
-          </Grid>
-        </Container>
-      </MKBox>
-
-      {/* Information Section - Full Width */}
-      <MKBox ref={benefitRef} id="benefit">
-        <Information />
-      </MKBox>
-
-      <Card
-        sx={{
-          p: 2,
-          mx: { xs: 2, lg: 3 },
-          mt: 4,
-          mb: 4,
-          backgroundColor: ({ palette: { white }, functions: { rgba } }) => rgba(white.main, 0.8),
-          backdropFilter: "saturate(200%) blur(30px)",
-          boxShadow: ({ boxShadows: { xxl } }) => xxl,
-        }}
-      >
-        <div ref={tentangKamiRef} id="tentang-kami">
-          <Container sx={{ mt: 6 }}>
-            <Suspense
-              fallback={
-                <MKBox py={6} textAlign="center">
-                  <MKTypography variant="body2">Loading...</MKTypography>
-                </MKBox>
-              }
-            >
-              <BuiltByDevelopers />
-            </Suspense>
+                </Grid>
+              ))}
+            </Grid>
           </Container>
-        </div>
+        </MKBox>
 
+        {/* ============================================================
+            SECTION 6: PORTOFOLIO PROYEK (DesignBlocks)
+           ============================================================ */}
         <div ref={produkRef} id="portfolio">
           <Suspense
             fallback={
@@ -752,168 +1022,115 @@ function Presentation() {
           </Suspense>
         </div>
 
-        {/* Proses Kerja Section */}
-        <Container
+        {/* ============================================================
+            SECTION 7: PROSES KERJA (5-Step Architectural Sequence)
+           ============================================================ */}
+        <MKBox
           ref={prosesRef}
           id="proses-kerja"
+          component="section"
+          py={{ xs: 7, md: 10 }}
           sx={{
-            mt: 8,
-            mb: 8,
+            backgroundColor: "#F7F8F9",
+            borderTop: "1px solid #D6D9DE",
+            borderBottom: "1px solid #D6D9DE",
           }}
         >
-          <Grid container spacing={3} mb={6}>
-            <Grid item xs={12} textAlign="center">
-              <MKTypography variant="h2" mb={2} fontWeight="bold">
+          <Container maxWidth="lg">
+            <MKBox
+              display="flex"
+              flexDirection={{ xs: "column", md: "row" }}
+              alignItems={{ xs: "flex-start", md: "center" }}
+              gap={{ xs: 1.5, md: 4 }}
+              mb={2.5}
+            >
+              <MKTypography
+                variant="h2"
+                sx={{
+                  fontFamily: '"Barlow Condensed", sans-serif',
+                  fontWeight: 800,
+                  fontSize: { xs: "2.2rem", md: "3rem" },
+                  letterSpacing: "0.04em",
+                  textTransform: "uppercase",
+                  color: "#141516",
+                  whiteSpace: { xs: "normal", md: "nowrap" },
+                  lineHeight: 1,
+                }}
+              >
                 Proses Kerja Kami
               </MKTypography>
-              <MKTypography variant="body1" color="text" mb={4}>
-                Kami memastikan setiap project dikerjakan dengan profesional dan tepat waktu
-              </MKTypography>
-            </Grid>
-          </Grid>
-
-          <Grid container spacing={4}>
-            {[
-              {
-                step: "01",
-                title: "Konsultasi & Survey",
-                description:
-                  "Tim kami akan datang untuk survey lokasi dan konsultasi kebutuhan Anda secara GRATIS",
-                icon: <CallIcon />,
-                color: "#2196F3",
-              },
-              {
-                step: "02",
-                title: "Desain & Estimasi",
-                description:
-                  "Kami memberikan desain dan estimasi biaya yang transparan sesuai budget Anda",
-                icon: <DesignServicesIcon />,
-                color: "#4CAF50",
-              },
-              {
-                step: "03",
-                title: "Pengerjaan",
-                description:
-                  "Pengerjaan dilakukan oleh tukang las berpengalaman dengan material berkualitas",
-                icon: <EngineeringIcon />,
-                color: "#FF9800",
-              },
-              {
-                step: "04",
-                title: "Quality Check",
-                description: "Pengecekan kualitas dan finishing untuk memastikan hasil maksimal",
-                icon: <CheckIcon />,
-                color: "#9C27B0",
-              },
-              {
-                step: "05",
-                title: "Serah Terima",
-                description:
-                  "Project selesai dengan garansi dan layanan after-sales yang memuaskan",
-                icon: <HandshakeIcon />,
-                color: "#F44336",
-              },
-            ].map((process, index) => (
-              <Grid item xs={12} md={6} lg={2.4} key={index}>
-                <MKBox
-                  borderRadius="xl"
-                  p={3}
-                  textAlign="center"
-                  sx={{
-                    height: "100%",
-                    background: "white",
-                    border: "2px solid #f0f0f0",
-                    position: "relative",
-                    "&:hover": {
-                      transform: "translateY(-5px) scale(1.02)",
-                      borderColor: process.color,
-                      boxShadow: `0 8px 30px ${process.color}40`,
-                    },
-                  }}
-                >
-                  {/* Step Number */}
-                  <MKBox
-                    sx={{
-                      position: "absolute",
-                      top: -15,
-                      left: "50%",
-                      transform: "translateX(-50%)",
-                      width: "50px",
-                      height: "50px",
-                      borderRadius: "50%",
-                      background: `linear-gradient(135deg, ${process.color}, ${process.color}dd)`,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      color: "white",
-                      fontWeight: "bold",
-                      fontSize: "1.2rem",
-                      boxShadow: `0 4px 15px ${process.color}60`,
-                    }}
-                  >
-                    {process.step}
-                  </MKBox>
-
-                  <MKBox
-                    sx={{
-                      fontSize: "3rem",
-                      mt: 3,
-                      mb: 2,
-                    }}
-                  >
-                    {process.icon}
-                  </MKBox>
-
-                  <MKTypography variant="body1" fontWeight="bold" mb={1.5} color="dark">
-                    {process.title}
-                  </MKTypography>
-
-                  <MKTypography variant="body2" color="text">
-                    {process.description}
-                  </MKTypography>
-                </MKBox>
-              </Grid>
-            ))}
-          </Grid>
-
-          {/* CTA After Process */}
-          <MKBox textAlign="center" mt={6}>
-            <MKTypography variant="h3" mb={3} fontWeight="medium">
-              Siap Memulai Project Anda?
-            </MKTypography>
-            <MKBox
-              component="a"
-              href="https://wa.me/6281212154019?text=Halo, saya ingin konsultasi tentang jasa las"
-              target="_blank"
-              rel="noopener noreferrer"
-              sx={{
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                px: 5,
-                py: 2.5,
-                borderRadius: "xl",
-                background: "linear-gradient(135deg, #2196F3 0%, #1976D2 100%)",
-                color: "#ffffff",
-                fontWeight: "bold",
-                fontSize: "1.1rem",
-                textDecoration: "none",
-                transition: "all 0.3s",
-                boxShadow: "0 4px 15px rgba(33, 150, 243, 0.4)",
-                "&:hover": {
-                  transform: "translateY(-3px)",
-                  boxShadow: "0 6px 25px rgba(33, 150, 243, 0.6)",
-                },
-              }}
-            >
-              <MKBox component="span" mr={1}>
-                💬
-              </MKBox>
-              Konsultasi Gratis Sekarang
+              <MKBox
+                sx={{
+                  flexGrow: 1,
+                  width: { xs: "100%", md: "auto" },
+                  height: "2px",
+                  backgroundColor: "#A41D39",
+                }}
+              />
             </MKBox>
-          </MKBox>
-        </Container>
 
+            <MKTypography variant="body1" mb={5} sx={{ color: "#545860", maxWidth: 660 }}>
+              Alur kerja terstruktur untuk memastikan spesifikasi material, ukuran, dan jadwal
+              pemasangan sesuai kesepakatan.
+            </MKTypography>
+
+            <Grid container spacing={2.5}>
+              {processSteps.map((item) => (
+                <Grid item xs={12} sm={6} lg={2.4} key={item.step}>
+                  <MKBox
+                    sx={{
+                      height: "100%",
+                      backgroundColor: "#ffffff",
+                      border: "1px solid #D6D9DE",
+                      borderTop: "3px solid #A41D39",
+                      borderRadius: "2.5px",
+                      p: 3,
+                      display: "flex",
+                      flexDirection: "column",
+                    }}
+                  >
+                    <MKTypography
+                      sx={{
+                        fontFamily: '"Barlow Condensed", sans-serif',
+                        fontWeight: 800,
+                        fontSize: "2.1rem",
+                        lineHeight: 1,
+                        color: "#A41D39",
+                        mb: 1.5,
+                      }}
+                    >
+                      {item.step}
+                    </MKTypography>
+                    <MKTypography
+                      variant="h4"
+                      mb={1}
+                      sx={{
+                        fontFamily: '"Space Grotesk", sans-serif',
+                        fontWeight: 700,
+                        fontSize: "0.98rem",
+                        letterSpacing: "0.04em",
+                        textTransform: "uppercase",
+                        color: "#141516",
+                      }}
+                    >
+                      {item.title}
+                    </MKTypography>
+                    <MKTypography
+                      variant="body2"
+                      sx={{ color: "#545860", fontSize: "0.88rem", lineHeight: 1.65 }}
+                    >
+                      {item.description}
+                    </MKTypography>
+                  </MKBox>
+                </Grid>
+              ))}
+            </Grid>
+          </Container>
+        </MKBox>
+
+        {/* ============================================================
+            SECTION 8: TESTIMONI PELANGGAN
+           ============================================================ */}
         <div ref={testiRef} id="testimoni">
           <Suspense
             fallback={
@@ -926,6 +1143,228 @@ function Presentation() {
           </Suspense>
         </div>
 
+        {/* ============================================================
+            SECTION 9: AREA LAYANAN & LOKASI WORKSHOP
+           ============================================================ */}
+        <MKBox
+          ref={areaRef}
+          id="area-layanan"
+          component="section"
+          py={{ xs: 7, md: 9 }}
+          sx={{
+            backgroundColor: "#F7F8F9",
+            borderTop: "1px solid #D6D9DE",
+          }}
+        >
+          <Container maxWidth="lg">
+            <MKBox
+              display="flex"
+              flexDirection={{ xs: "column", md: "row" }}
+              alignItems={{ xs: "flex-start", md: "center" }}
+              gap={{ xs: 1.5, md: 4 }}
+              mb={5}
+            >
+              <MKTypography
+                variant="h2"
+                sx={{
+                  fontFamily: '"Barlow Condensed", sans-serif',
+                  fontWeight: 800,
+                  fontSize: { xs: "2.2rem", md: "3rem" },
+                  letterSpacing: "0.04em",
+                  textTransform: "uppercase",
+                  color: "#141516",
+                  whiteSpace: { xs: "normal", md: "nowrap" },
+                  lineHeight: 1,
+                }}
+              >
+                Area Layanan Kami
+              </MKTypography>
+              <MKBox
+                sx={{
+                  flexGrow: 1,
+                  width: { xs: "100%", md: "auto" },
+                  height: "2px",
+                  backgroundColor: "#A41D39",
+                }}
+              />
+            </MKBox>
+
+            <Grid container spacing={4}>
+              {/* Left: Wilayah Layanan (7 exact-match links + 5 unlinked names) */}
+              <Grid item xs={12} md={6}>
+                <MKTypography
+                  variant="h3"
+                  mb={1}
+                  sx={{
+                    fontFamily: '"Space Grotesk", sans-serif',
+                    fontWeight: 700,
+                    fontSize: "1.1rem",
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
+                    color: "#141516",
+                  }}
+                >
+                  Wilayah Layanan
+                </MKTypography>
+                <MKTypography variant="body2" mb={3} sx={{ color: "#545860" }}>
+                  Melayani seluruh wilayah Depok, Tangerang Selatan, dan Jakarta Selatan dari
+                  workshop utama Pondok Petir.
+                </MKTypography>
+
+                <Grid container spacing={1.5}>
+                  {serviceAreas.map((area) => (
+                    <Grid item xs={6} sm={4} key={area.name}>
+                      <MKBox
+                        component={area.href ? "a" : "div"}
+                        href={area.href}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          minHeight: 48,
+                          px: 1.5,
+                          py: 1.25,
+                          backgroundColor: "#ffffff",
+                          border: "1px solid #D6D9DE",
+                          borderRadius: "2.5px",
+                          textDecoration: "none",
+                          color: area.href ? "#141516" : "#545860",
+                          transition: "all 180ms ease",
+                          ...(area.href
+                            ? {
+                                "&:hover": {
+                                  backgroundColor: "#A41D39",
+                                  borderColor: "#A41D39",
+                                  color: "#ffffff",
+                                },
+                              }
+                            : {}),
+                        }}
+                      >
+                        <MKTypography
+                          component="span"
+                          sx={{
+                            fontFamily: '"Space Grotesk", sans-serif',
+                            fontWeight: 700,
+                            fontSize: "0.82rem",
+                            letterSpacing: "0.04em",
+                            color: "inherit",
+                            textAlign: "center",
+                          }}
+                        >
+                          {area.name}
+                        </MKTypography>
+                      </MKBox>
+                    </Grid>
+                  ))}
+                </Grid>
+              </Grid>
+
+              {/* Right: Lokasi Bengkel */}
+              <Grid item xs={12} md={6}>
+                <MKTypography
+                  variant="h3"
+                  mb={2.5}
+                  sx={{
+                    fontFamily: '"Space Grotesk", sans-serif',
+                    fontWeight: 700,
+                    fontSize: "1.1rem",
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
+                    color: "#141516",
+                  }}
+                >
+                  Lokasi Bengkel
+                </MKTypography>
+
+                <MKBox
+                  sx={{
+                    backgroundColor: "#ffffff",
+                    border: "1px solid #D6D9DE",
+                    borderTop: "3px solid #A41D39",
+                    borderRadius: "2.5px",
+                    p: 3.5,
+                  }}
+                >
+                  <MKBox
+                    component="a"
+                    href="https://www.google.com/maps/search/?api=1&query=JL.Bambu%20Kuning%20RT%20006%20RW%20001%20Pondok%20Petir%20Bojongsari%20Kota%20Depok"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Buka alamat bengkel di Google Maps"
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      minHeight: 130,
+                      p: 2.5,
+                      mb: 3,
+                      borderRadius: "2.5px",
+                      backgroundColor: "#141516",
+                      color: "#ffffff",
+                      textAlign: "center",
+                      textDecoration: "none",
+                      transition: "background-color 200ms ease",
+                      "&:hover": {
+                        backgroundColor: "#A41D39",
+                      },
+                    }}
+                  >
+                    <PlaceOutlinedIcon sx={{ fontSize: "2rem", mb: 0.75, color: "#ffffff" }} />
+                    <MKTypography
+                      sx={{
+                        fontFamily: '"Space Grotesk", sans-serif',
+                        fontWeight: 700,
+                        fontSize: "0.9rem",
+                        letterSpacing: "0.08em",
+                        textTransform: "uppercase",
+                        color: "#ffffff",
+                      }}
+                    >
+                      Buka alamat bengkel di Google Maps →
+                    </MKTypography>
+                    <MKTypography sx={{ fontSize: "0.8rem", color: "rgba(255,255,255,0.8)", mt: 0.5 }}>
+                      Cari alamat dan petunjuk arah ke workshop. Peta dibuka di tab baru.
+                    </MKTypography>
+                  </MKBox>
+
+                  <MKBox display="flex" flexDirection="column" gap={1.5}>
+                    <MKBox display="flex" gap={1.25} alignItems="flex-start">
+                      <PlaceOutlinedIcon sx={{ color: "#A41D39", fontSize: "1.2rem", mt: 0.25 }} />
+                      <MKTypography variant="body2" sx={{ color: "#3F444D" }}>
+                        <strong>Alamat:</strong> JL.BAMBU KUNING RT 006 RW 001 PONDOK PETIR
+                        BOJONGSARI KOTA DEPOK
+                      </MKTypography>
+                    </MKBox>
+                    <MKBox display="flex" gap={1.25} alignItems="center">
+                      <PhoneOutlinedIcon sx={{ color: "#A41D39", fontSize: "1.2rem" }} />
+                      <MKTypography variant="body2" sx={{ color: "#3F444D" }}>
+                        <strong>Telepon:</strong>{" "}
+                        <a
+                          href="tel:081212154019"
+                          style={{ color: "#A41D39", fontWeight: 700, textDecoration: "none" }}
+                        >
+                          081212154019
+                        </a>
+                      </MKTypography>
+                    </MKBox>
+                    <MKBox display="flex" gap={1.25} alignItems="center">
+                      <AccessTimeOutlinedIcon sx={{ color: "#A41D39", fontSize: "1.2rem" }} />
+                      <MKTypography variant="body2" sx={{ color: "#3F444D" }}>
+                        <strong>Jam Buka:</strong> Senin - Sabtu: 08.00 - 17.00 WIB
+                      </MKTypography>
+                    </MKBox>
+                  </MKBox>
+                </MKBox>
+              </Grid>
+            </Grid>
+          </Container>
+        </MKBox>
+
+        {/* ============================================================
+            SECTION 10: CTA BAND (Download)
+           ============================================================ */}
         <div ref={kontakRef} id="kontak">
           <Suspense
             fallback={
@@ -938,150 +1377,41 @@ function Presentation() {
           </Suspense>
         </div>
 
-        {/* Area Layanan Section */}
-        <Container
-          ref={areaRef}
-          id="area-layanan"
+        {/* ============================================================
+            FOOTER (Deep Crimson r-o.com Style)
+           ============================================================ */}
+        <DefaultFooter content={footerRoutes} />
+
+        {/* Floating WhatsApp Button (preserves exact SEO/UX test contract) */}
+        <MKBox
+          component="a"
+          href="https://wa.me/6281212154019"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat WhatsApp Indian Jaya"
+          display="block"
+          position="fixed"
+          bottom={{ xs: "24px", lg: "32px" }}
+          right={{ xs: "20px", lg: "32px" }}
+          zIndex="1000"
           sx={{
-            mt: 8,
-            mb: 6,
+            cursor: "pointer",
+            borderRadius: "50%",
+            boxShadow: "0 10px 26px rgba(20, 21, 22, 0.3)",
+            transition: "transform 220ms ease",
+            "&:hover": { transform: "scale(1.06)" },
           }}
         >
-          <Grid container spacing={3}>
-            <Grid item xs={12} textAlign="center" mb={4}>
-              <MKTypography variant="h2" mb={2}>
-                Area Layanan Kami
-              </MKTypography>
-              <MKTypography variant="body1" color="text">
-                Melayani seluruh wilayah Depok, Tangerang Selatan, dan Jakarta Selatan
-              </MKTypography>
-            </Grid>
-
-            <Grid item xs={12} md={6}>
-              <MKBox>
-                <MKTypography variant="h3" mb={3}>
-                  Wilayah Layanan
-                </MKTypography>
-                <Grid container spacing={2}>
-                  {[
-                    // Explicit whitelist: names without an existing exact-match route stay text.
-                    { name: "Depok", href: "/jasa-las-depok" },
-                    { name: "Pamulang", href: "/jasa-las-pamulang" },
-                    { name: "BSD", href: "/jasa-las-bsd" },
-                    { name: "Ciputat", href: "/jasa-las-ciputat" },
-                    { name: "Serpong" },
-                    { name: "Bojongsari" },
-                    { name: "Sawangan", href: "/jasa-las-sawangan" },
-                    { name: "Cinere", href: "/jasa-las-cinere" },
-                    { name: "Lenteng Agung" },
-                    { name: "Jagakarsa" },
-                    { name: "Jakarta Selatan", href: "/jasa-las-jakarta-selatan" },
-                    { name: "Tangerang Selatan" },
-                  ].map((area) => (
-                    <Grid item xs={6} md={4} key={area.name}>
-                      <MKBox
-                        component={area.href ? "a" : "div"}
-                        href={area.href}
-                        bgColor="grey-100"
-                        borderRadius="md"
-                        p={1.5}
-                        textAlign="center"
-                        sx={{
-                          display: "block",
-                          textDecoration: "none",
-                          color: "inherit",
-                          "&:hover": {
-                            backgroundColor: "info.main",
-                            color: "white",
-                            transform: "translateY(-3px) scale(1)",
-                            boxShadow: "0 4px 8px rgba(0,0,0,0.2)",
-                          },
-                        }}
-                      >
-                        <MKTypography variant="body2" fontWeight="bold">
-                          {area.name}
-                        </MKTypography>
-                      </MKBox>
-                    </Grid>
-                  ))}
-                </Grid>
-              </MKBox>
-            </Grid>
-
-            <Grid item xs={12} md={6}>
-              <MKBox>
-                <MKTypography variant="h3" mb={3}>
-                  Lokasi Bengkel
-                </MKTypography>
-                <MKBox
-                  component="a"
-                  href="https://www.google.com/maps/search/?api=1&query=JL.Bambu%20Kuning%20RT%20006%20RW%20001%20Pondok%20Petir%20Bojongsari%20Kota%20Depok"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Buka alamat bengkel di Google Maps"
-                  sx={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", minHeight: 180, p: 3, borderRadius: "lg", backgroundColor: "#f0f4f8", textAlign: "center" }}
-                >
-                  <MKTypography variant="body1" fontWeight="bold" color="info">
-                    Buka alamat bengkel di Google Maps
-                  </MKTypography>
-                  <MKTypography variant="body2" color="text" mt={1}>
-                    Cari alamat dan petunjuk arah ke bengkel. Peta dibuka di tab baru.
-                  </MKTypography>
-                </MKBox>
-                <MKTypography variant="body2" color="text" mt={2}>
-                  <strong>Alamat:</strong> JL.BAMBU KUNING RT 006 RW 001 PONDOK PETIR BOJONGSARI
-                  KOTA DEPOK
-                  <br />
-                  <strong>Telepon:</strong>{" "}
-                  <a href="tel:081212154019" style={{ color: "inherit" }}>
-                    081212154019
-                  </a>
-                  <br />
-                  <strong>Jam Buka:</strong> Senin - Sabtu: 08.00 - 17.00 WIB
-                </MKTypography>
-              </MKBox>
-            </Grid>
-          </Grid>
-        </Container>
-        {/* 
-        <div ref={kontakRef}>
-          <Suspense fallback={<MKBox py={6} textAlign="center"><MKTypography variant="body2">Loading...</MKTypography></MKBox>}>
-            <Download />
-          </Suspense>
-        </div> */}
-      </Card>
-
-      <MKBox pt={6} px={1} mt={6}>
-        <DefaultFooter content={footerRoutes} />
-      </MKBox>
-
-      <MKBox
-        component="a"
-        href="https://wa.me/6281212154019"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat WhatsApp Indian Jaya"
-        display="block"
-        position="fixed"
-        bottom={{ xs: "35px", lg: "40px" }}
-        right={{ xs: "25px", lg: "50px" }}
-        zIndex="1000"
-        sx={{
-          cursor: "pointer",
-          boxShadow: "0px 4px 6px rgba(0, 0, 0, 0.)",
-          borderRadius: "50%",
-        }}
-      >
-        <img
-          src="/wa.webp"
-          alt="WhatsApp Logo"
-          width="60"
-          height="60"
-          style={{ width: "60px", height: "60px" }}
-          loading="lazy"
-          decoding="async"
-        />
-      </MKBox>
+          <img
+            src="/wa.webp"
+            alt="WhatsApp Logo"
+            width="60"
+            height="60"
+            style={{ width: "60px", height: "60px", display: "block" }}
+            loading="lazy"
+            decoding="async"
+          />
+        </MKBox>
       </MKBox>
     </>
   );

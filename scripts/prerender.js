@@ -15,7 +15,7 @@ const root = path.resolve(__dirname, '../build');
     const pathname = new URL(req.url, 'http://localhost').pathname;
     const file = path.join(root, pathname);
     if (fs.existsSync(file) && fs.statSync(file).isFile() && !file.endsWith('.html')) {
-      res.setHeader('Content-Type', file.endsWith('.js') ? 'application/javascript' : file.endsWith('.css') ? 'text/css' : 'application/octet-stream');
+      res.setHeader('Content-Type', file.endsWith('.js') ? 'application/javascript' : file.endsWith('.css') ? 'text/css' : file.endsWith('.mp4') ? 'video/mp4' : 'application/octet-stream');
       fs.createReadStream(file).pipe(res);
     } else { res.setHeader('Content-Type', 'text/html'); res.end(shell); }
   });
@@ -26,7 +26,7 @@ const root = path.resolve(__dirname, '../build');
     const page = await browser.newPage();
     const origin = `http://127.0.0.1:${server.address().port}`;
     await page.setRequestInterception(true);
-    page.on('request', req => req.url().startsWith(origin) || req.url().startsWith('data:') ? req.continue() : req.abort());
+    page.on('request', req => (req.url().startsWith(origin) || req.url().startsWith('data:')) && req.resourceType() !== 'media' && !req.url().endsWith('.mp4') ? req.continue() : req.abort());
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
     for (const url of urls) {

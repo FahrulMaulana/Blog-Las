@@ -83,14 +83,16 @@ function HargaJasaLasTerbaru2026() {
       <MKBox component="main" id="main-content">
 
       <MKBox
-        minHeight="40vh"
+        minHeight="42vh"
         width="100%"
         sx={{
-          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url(${bgImage})`,
+          backgroundImage: `linear-gradient(135deg, rgba(20, 21, 22, 0.86) 0%, rgba(164, 29, 57, 0.55) 100%), url(${bgImage})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
+          borderBottom: "4px solid #A41D39",
           display: "grid",
           placeItems: "center",
+          py: 6,
         }}
       >
         <Container>
@@ -392,7 +394,7 @@ function HargaJasaLasTerbaru2026() {
         </Container>
       </Card>
 
-      <MKBox pt={6} px={1} mt={6}>
+      <MKBox mt={6}>
         <DefaultFooter content={footerRoutes} />
       </MKBox>
       </MKBox>

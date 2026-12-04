@@ -1,102 +1,193 @@
-/*
-=========================================================
-* Material Kit 2 React - v2.1.0
-=========================================================
-
-* Product Page: https://www.creative-tim.com/product/material-kit-react
-* Copyright 2023 Creative Tim (https://www.creative-tim.com)
-
-Coded by www.creative-tim.com
-
- =========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-*/
-
-// react-router-dom components
 import { Link } from "react-router-dom";
-
-// prop-types is a library for typechecking of props.
 import PropTypes from "prop-types";
-
-// @mui material components
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
-
-// Material Kit 2 React components
+import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import MKBox from "components/MKBox";
 import MKTypography from "components/MKTypography";
+
+const serviceHubs = [
+  { name: "DEPOK", route: "/jasa-las-depok" },
+  { name: "PAMULANG", route: "/jasa-las-pamulang" },
+  { name: "BSD CITY", route: "/jasa-las-bsd" },
+  { name: "CIPUTAT", route: "/jasa-las-ciputat" },
+  { name: "JAKARTA SELATAN", route: "/jasa-las-jakarta-selatan" },
+];
 
 function DefaultFooter({ content }) {
   const { brand, socials, menus, copyright } = content;
   const validSocials = (socials || []).filter((social) => Boolean(social.link));
 
   return (
-    <MKBox component="footer">
-      <Container>
-        <Grid container spacing={3}>
-          <Grid item xs={12} md={3} sx={{ ml: "auto", mb: 3 }}>
-            <MKBox>
-              <Link to={brand.route} aria-label={`Kembali ke ${brand.name} beranda`}>
+    <MKBox
+      component="footer"
+      sx={{
+        backgroundColor: "#A41D39",
+        color: "#ffffff",
+        position: "relative",
+        overflow: "hidden",
+      }}
+    >
+      {/* Top Angular Steel Accent Strip */}
+      <MKBox
+        sx={{
+          height: "6px",
+          background: "linear-gradient(90deg, #141516 0%, #82132A 40%, #C42032 100%)",
+        }}
+      />
+
+      <Container maxWidth="lg" sx={{ pt: { xs: 6, md: 8 }, pb: { xs: 4, md: 5 } }}>
+        {/* Footer Top CTA Bar (r-o.com style) */}
+        <MKBox
+          display="flex"
+          flexDirection={{ xs: "column", md: "row" }}
+          alignItems={{ xs: "flex-start", md: "center" }}
+          justifyContent="space-between"
+          gap={3}
+          pb={4}
+          mb={5}
+          sx={{ borderBottom: "1px solid rgba(255, 255, 255, 0.24)" }}
+        >
+          <MKBox display="flex" alignItems="center" gap={1.5}>
+            <Link to={brand.route} aria-label={`Kembali ke ${brand.name} beranda`}>
+              <MKBox
+                sx={{
+                  width: 44,
+                  height: 44,
+                  backgroundColor: "#ffffff",
+                  clipPath: "polygon(50% 0%, 100% 22%, 100% 78%, 50% 100%, 0% 78%, 0% 22%)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
                 <MKBox
                   component="img"
                   src={brand.image}
                   alt={brand.name}
-                  maxWidth="2rem"
-                  width="32"
-                  height="32"
+                  width="26"
+                  height="26"
                   loading="lazy"
                   decoding="async"
-                  mb={2}
+                  sx={{ width: 26, height: 26, objectFit: "contain" }}
                 />
-              </Link>
-              <MKTypography variant="body1" fontWeight="bold">
+              </MKBox>
+            </Link>
+            <MKBox>
+              <MKTypography
+                variant="h5"
+                color="white"
+                sx={{
+                  fontFamily: '"Barlow Condensed", sans-serif',
+                  fontWeight: 800,
+                  fontSize: "1.55rem",
+                  letterSpacing: "0.06em",
+                  textTransform: "uppercase",
+                  lineHeight: 1,
+                }}
+              >
                 {brand.name}
               </MKTypography>
+              <MKTypography
+                variant="caption"
+                sx={{
+                  color: "rgba(255,255,255,0.82)",
+                  fontFamily: '"Space Grotesk", sans-serif',
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                  fontSize: "0.68rem",
+                }}
+              >
+                Workshop Pondok Petir · Depok
+              </MKTypography>
             </MKBox>
-            <MKBox display="flex" alignItems="center" mt={3}>
-              {validSocials.map(({ icon, link, label }, key) => (
-                <MKTypography
-                  key={link || key}
-                  component="a"
-                  href={link}
-                  target="_blank"
-                  rel="noreferrer"
-                  variant="h5"
-                  color="dark"
-                  opacity={0.8}
-                  aria-label={label || "Social link"}
-                  title={label || "Social link"}
-                  mr={key === validSocials.length - 1 ? 0 : 2.5}
-                >
-                  {icon}
-                </MKTypography>
-              ))}
-            </MKBox>
-          </Grid>
+          </MKBox>
+
+          <MKTypography
+            sx={{
+              fontFamily: '"Barlow Condensed", sans-serif',
+              fontWeight: 700,
+              fontSize: { xs: "1.35rem", md: "1.7rem" },
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              color: "#ffffff",
+            }}
+          >
+            KONSTRUKSI BESI PRESISI UNTUK SETIAP PROYEK.
+          </MKTypography>
+
+          <MKBox
+            component="a"
+            href="https://wa.me/6281212154019?text=Halo,%20saya%20ingin%20konsultasi%20jasa%20las"
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 1,
+              px: 3,
+              py: 1.35,
+              backgroundColor: "#ffffff",
+              color: "#A41D39",
+              borderRadius: "2.5px",
+              fontFamily: '"Space Grotesk", sans-serif',
+              fontWeight: 700,
+              fontSize: "0.78rem",
+              letterSpacing: "0.12em",
+              textTransform: "uppercase",
+              textDecoration: "none",
+              whiteSpace: "nowrap",
+              transition: "transform 200ms ease, background-color 200ms ease",
+              "&:hover": {
+                backgroundColor: "#f4f5f6",
+                transform: "translateY(-2px)",
+              },
+            }}
+          >
+            <span>Hubungi Kami</span>
+            <span aria-hidden="true">→</span>
+          </MKBox>
+        </MKBox>
+
+        {/* Main Sitemap Grid */}
+        <Grid container spacing={4}>
           {menus.map(({ name: title, items }) => (
-            <Grid key={title} item xs={6} md={2} sx={{ mb: 3 }}>
+            <Grid key={title} item xs={6} md={3}>
               <MKTypography
                 display="block"
-                variant="button"
-                fontWeight="bold"
-                textTransform="capitalize"
-                mb={1}
+                mb={1.75}
+                sx={{
+                  fontFamily: '"Space Grotesk", sans-serif',
+                  fontWeight: 700,
+                  fontSize: "0.8rem",
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                  color: "#ffffff",
+                }}
               >
-                {title}
+                {title.replace(/:$/, "").trim()}
               </MKTypography>
               <MKBox component="ul" p={0} m={0} sx={{ listStyle: "none" }}>
                 {items.map(({ name, route, href }) => (
-                  <MKBox key={name} component="li" p={0} m={0} lineHeight={1.25}>
+                  <MKBox key={name} component="li" p={0} mb={1} lineHeight={1.5}>
                     {href ? (
                       <MKTypography
                         component="a"
                         href={href}
                         target={href.startsWith("/") ? undefined : "_blank"}
                         rel={href.startsWith("/") ? undefined : "noopener noreferrer"}
-                        variant="button"
-                        fontWeight="regular"
-                        textTransform="capitalize"
+                        sx={{
+                          fontFamily: '"Plus Jakarta Sans", sans-serif',
+                          fontSize: "0.9rem",
+                          fontWeight: 400,
+                          color: "rgba(255,255,255,0.88)",
+                          textDecoration: "none",
+                          transition: "color 180ms ease",
+                          "&:hover": {
+                            color: "#ffffff",
+                            textDecoration: "underline",
+                          },
+                        }}
                       >
                         {name}
                       </MKTypography>
@@ -104,18 +195,29 @@ function DefaultFooter({ content }) {
                       <MKTypography
                         component={Link}
                         to={route}
-                        variant="button"
-                        fontWeight="regular"
-                        textTransform="capitalize"
+                        sx={{
+                          fontFamily: '"Plus Jakarta Sans", sans-serif',
+                          fontSize: "0.9rem",
+                          fontWeight: 400,
+                          color: "rgba(255,255,255,0.88)",
+                          textDecoration: "none",
+                          transition: "color 180ms ease",
+                          "&:hover": {
+                            color: "#ffffff",
+                            textDecoration: "underline",
+                          },
+                        }}
                       >
                         {name}
                       </MKTypography>
                     ) : (
                       <MKTypography
                         component="span"
-                        variant="button"
-                        fontWeight="regular"
-                        textTransform="capitalize"
+                        sx={{
+                          fontFamily: '"Plus Jakarta Sans", sans-serif',
+                          fontSize: "0.9rem",
+                          color: "rgba(255,255,255,0.88)",
+                        }}
                       >
                         {name}
                       </MKTypography>
@@ -125,16 +227,100 @@ function DefaultFooter({ content }) {
               </MKBox>
             </Grid>
           ))}
-          <Grid item xs={12} sx={{ textAlign: "center", my: 3 }}>
-            {copyright}
-          </Grid>
         </Grid>
+
+        {validSocials.length > 0 && (
+          <MKBox display="flex" alignItems="center" gap={2} mt={3}>
+            {validSocials.map(({ icon, link, label }, key) => (
+              <MKTypography
+                key={link || key}
+                component="a"
+                href={link}
+                target="_blank"
+                rel="noreferrer"
+                variant="h5"
+                color="white"
+                aria-label={label || "Social link"}
+                title={label || "Social link"}
+              >
+                {icon}
+              </MKTypography>
+            ))}
+          </MKBox>
+        )}
+
+        {/* Inset Service Hubs Bar (Inspired by r-o.com Regional Offices Strip) */}
+        <MKBox
+          mt={6}
+          mb={4}
+          px={{ xs: 2, md: 4 }}
+          py={2.5}
+          sx={{
+            backgroundColor: "rgba(20, 21, 22, 0.22)",
+            borderRadius: "4px",
+            border: "1px solid rgba(255,255,255,0.12)",
+          }}
+        >
+          <Grid container spacing={2} justifyContent="space-around" alignItems="center">
+            {serviceHubs.map((hub) => (
+              <Grid item xs={6} sm={4} md={2.4} key={hub.name} textAlign="center">
+                <MKBox
+                  component={Link}
+                  to={hub.route}
+                  sx={{
+                    display: "inline-flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: 0.5,
+                    color: "#ffffff",
+                    textDecoration: "none",
+                    transition: "transform 200ms ease, opacity 200ms ease",
+                    "&:hover": {
+                      transform: "translateY(-2px)",
+                      opacity: 0.9,
+                    },
+                  }}
+                >
+                  <LocationOnOutlinedIcon sx={{ fontSize: "1.4rem", color: "#ffffff" }} />
+                  <MKTypography
+                    component="span"
+                    sx={{
+                      fontFamily: '"Space Grotesk", sans-serif',
+                      fontWeight: 700,
+                      fontSize: "0.75rem",
+                      letterSpacing: "0.12em",
+                      color: "#ffffff",
+                    }}
+                  >
+                    {hub.name}
+                  </MKTypography>
+                </MKBox>
+              </Grid>
+            ))}
+          </Grid>
+        </MKBox>
+
+        {/* Bottom Copyright */}
+        <MKBox
+          textAlign="center"
+          pt={2}
+          sx={{
+            borderTop: "1px solid rgba(255,255,255,0.16)",
+            "&, & *": {
+              color: "rgba(255,255,255,0.88) !important",
+              fontSize: "0.82rem !important",
+              textTransform: "none !important",
+              letterSpacing: "0.02em !important",
+            },
+          }}
+        >
+          {copyright}
+        </MKBox>
       </Container>
     </MKBox>
   );
 }
 
-// Typechecking props for the DefaultFooter
 DefaultFooter.propTypes = {
   content: PropTypes.objectOf(PropTypes.oneOfType([PropTypes.object, PropTypes.array])).isRequired,
 };

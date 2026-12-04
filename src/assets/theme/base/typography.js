@@ -28,10 +28,11 @@ import pxToRem from "assets/theme/functions/pxToRem";
 const { dark } = colors;
 
 const baseProperties = {
-  fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
-  fontFamily2: '"Roboto Slab", sans-serif',
-  fontWeightLighter: 100,
-  fontWeightLight: 300,
+  fontFamily: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+  fontFamily2: '"Barlow Condensed", "Arial Narrow", "Impact", sans-serif',
+  fontFamilyLabel: '"Space Grotesk", "Plus Jakarta Sans", sans-serif',
+  fontWeightLighter: 300,
+  fontWeightLight: 400,
   fontWeightRegular: 400,
   fontWeightMedium: 600,
   fontWeightBold: 700,
@@ -47,14 +48,14 @@ const baseProperties = {
 
 const baseHeadingProperties = {
   color: dark.main,
-  fontWeight: baseProperties.fontWeightBold,
+  fontWeight: 800,
 };
 
 const baseDisplayProperties = {
-  fontFamily: baseProperties.fontFamily,
+  fontFamily: baseProperties.fontFamily2,
   color: dark.main,
-  fontWeight: baseProperties.fontWeightLight,
-  lineHeight: 1.2,
+  fontWeight: 800,
+  lineHeight: 1.08,
 };
 
 const typography = {
@@ -67,79 +68,89 @@ const typography = {
 
   h1: {
     fontFamily: baseProperties.fontFamily2,
-    fontSize: pxToRem(48),
-    lineHeight: 1.25,
+    fontSize: pxToRem(54),
+    lineHeight: 1.06,
+    letterSpacing: "0.03em",
+    textTransform: "uppercase",
     ...baseHeadingProperties,
   },
 
   h2: {
     fontFamily: baseProperties.fontFamily2,
-    fontSize: pxToRem(36),
-    lineHeight: 1.3,
+    fontSize: pxToRem(40),
+    lineHeight: 1.12,
+    letterSpacing: "0.03em",
+    textTransform: "uppercase",
     ...baseHeadingProperties,
   },
 
   h3: {
-    fontFamily: baseProperties.fontFamily2,
-    fontSize: pxToRem(30),
-    lineHeight: 1.375,
+    fontFamily: baseProperties.fontFamilyLabel,
+    fontSize: pxToRem(24),
+    lineHeight: 1.25,
+    letterSpacing: "0.02em",
     ...baseHeadingProperties,
+    fontWeight: 700,
   },
 
   h4: {
-    fontFamily: baseProperties.fontFamily,
-    fontSize: pxToRem(24),
-    lineHeight: 1.375,
+    fontFamily: baseProperties.fontFamilyLabel,
+    fontSize: pxToRem(20),
+    lineHeight: 1.3,
     ...baseHeadingProperties,
+    fontWeight: 700,
   },
 
   h5: {
-    fontFamily: baseProperties.fontFamily,
-    fontSize: pxToRem(20),
-    lineHeight: 1.375,
+    fontFamily: baseProperties.fontFamilyLabel,
+    fontSize: pxToRem(18),
+    lineHeight: 1.35,
     ...baseHeadingProperties,
+    fontWeight: 700,
   },
 
   h6: {
-    fontFamily: baseProperties.fontFamily,
-    fontSize: pxToRem(16),
-    lineHeight: 1.625,
+    fontFamily: baseProperties.fontFamilyLabel,
+    fontSize: pxToRem(15),
+    lineHeight: 1.5,
     ...baseHeadingProperties,
+    fontWeight: 600,
   },
 
   subtitle1: {
     fontFamily: baseProperties.fontFamily,
-    fontSize: baseProperties.fontSizeXL,
-    fontWeight: baseProperties.fontWeightLight,
-    lineHeight: 1.625,
+    fontSize: baseProperties.fontSizeLG,
+    fontWeight: baseProperties.fontWeightRegular,
+    lineHeight: 1.65,
   },
 
   subtitle2: {
     fontFamily: baseProperties.fontFamily,
     fontSize: baseProperties.fontSizeMD,
-    fontWeight: baseProperties.fontWeightLight,
+    fontWeight: baseProperties.fontWeightRegular,
     lineHeight: 1.6,
   },
 
   body1: {
     fontFamily: baseProperties.fontFamily,
-    fontSize: baseProperties.fontSizeXL,
+    fontSize: pxToRem(16),
     fontWeight: baseProperties.fontWeightRegular,
-    lineHeight: 1.625,
+    lineHeight: 1.7,
   },
 
   body2: {
     fontFamily: baseProperties.fontFamily,
-    fontSize: baseProperties.fontSizeMD,
-    fontWeight: baseProperties.fontWeightRegular, // Changed from fontWeightLight for better readability
-    lineHeight: 1.6,
+    fontSize: pxToRem(14.5),
+    fontWeight: baseProperties.fontWeightRegular,
+    lineHeight: 1.65,
   },
 
   button: {
-    fontFamily: baseProperties.fontFamily,
-    fontSize: baseProperties.fontSizeSM,
-    fontWeight: baseProperties.fontWeightLight,
+    fontFamily: baseProperties.fontFamilyLabel,
+    fontSize: pxToRem(13),
+    fontWeight: 700,
     lineHeight: 1.5,
+    letterSpacing: "0.08em",
     textTransform: "uppercase",
   },
 

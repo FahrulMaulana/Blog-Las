@@ -188,12 +188,14 @@ function LocationPage() {
 
       {/* Hero */}
       <MKBox
-        minHeight="40vh"
+        minHeight="44vh"
         width="100%"
         sx={{
-          backgroundColor: "#1A73E8",
+          background: "linear-gradient(135deg, #141516 0%, #262A2B 58%, #6B1125 100%)",
+          borderBottom: "4px solid #A41D39",
           display: "grid",
           placeItems: "center",
+          py: 6,
         }}
       >
         <Container>
@@ -306,7 +308,7 @@ function LocationPage() {
         </Container>
       </Card>
 
-      <MKBox pt={6} px={1} mt={6}>
+      <MKBox mt={6}>
         <DefaultFooter content={footerRoutes} />
       </MKBox>
 

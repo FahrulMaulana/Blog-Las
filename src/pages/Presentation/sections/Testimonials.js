@@ -1,241 +1,205 @@
-/*
-=========================================================
-* Material Kit 2 React - v2.1.0
-=========================================================
-
-* Product Page: https://www.creative-tim.com/product/material-kit-react
-* Copyright 2023 Creative Tim (https://www.creative-tim.com)
-
-Coded by www.creative-tim.com
-
- =========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-*/
-
-import { useRef } from "react";
-
-// @mui material components
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
-import Icon from "@mui/material/Icon";
-
-// Material Kit 2 React components
+import StarIcon from "@mui/icons-material/Star";
 import MKBox from "components/MKBox";
 import MKTypography from "components/MKTypography";
 
-function Information() {
-  const sectionRef = useRef(null);
+const testimonials = [
+  {
+    name: "Ujang Suryana",
+    initials: "US",
+    role: "Pemilik Rumah",
+    project: "Pagar Besi Minimalis",
+    date: "1 minggu yang lalu",
+    review:
+      "Bengkel Las Indian Jaya selalu memberikan hasil yang memuaskan. Saya sering memesan berbagai produk las dari mereka, dan setiap kali hasilnya selalu bagus. Terakhir, saya memesan pagar dan sangat puas dengan kekokohan serta desainnya. Harganya juga terjangkau untuk kualitas yang diberikan. Sangat merekomendasikan bengkel ini!",
+    rating: 5,
+  },
+  {
+    name: "Bagus Subakir",
+    initials: "BS",
+    role: "Kontraktor",
+    project: "Teralis Jendela & Pintu",
+    date: "1 bulan yang lalu",
+    review:
+      "Sudah lebih dari 15 tahun Bengkel Las Indian Jaya ada di sekitar sini, dan saya sudah sering memesan berbagai produk las dari mereka. Teralis yang saya pesan terakhir ini sangat kuat dan desainnya elegan. Harganya juga terjangkau untuk kualitas yang diberikan. Saya tidak ragu merekomendasikan mereka ke teman-teman saya!",
+    rating: 5,
+  },
+  {
+    name: "Rahmat Hidayat",
+    initials: "RH",
+    role: "Pengusaha",
+    project: "Kanopi Garasi",
+    date: "1 minggu yang lalu",
+    review:
+      "Layanan dari Indian Jaya benar-benar luar biasa! Saya membuat kanopi untuk garasi, dan hasilnya lebih dari ekspektasi. Timnya sangat profesional, ramah, dan detail dalam pekerjaannya. Saya sudah menjadi pelanggan setia selama bertahun-tahun, dan mereka selalu konsisten memberikan hasil terbaik. Terima kasih, Indian Jaya!",
+    rating: 5,
+  },
+  {
+    name: "Agus Setiawan",
+    initials: "AS",
+    role: "Developer Property",
+    project: "Pagar Proyek Perumahan",
+    date: "3 minggu yang lalu",
+    review:
+      "Saya sangat puas dengan hasil kerja Bengkel Las Indian Jaya. Saya memesan pagar untuk rumah, dan hasilnya sangat rapi serta kokoh. Proses pengerjaannya juga cepat, dan mereka sangat komunikatif dalam menyesuaikan desain sesuai keinginan saya. Lokasinya strategis di Pondok Petir, jadi mudah diakses. Highly recommended!",
+    rating: 5,
+  },
+];
 
-  const testimonials = [
-    {
-      name: "Ujang Suryana",
-      role: "Pemilik Rumah",
-      date: "1 minggu yang lalu",
-      review:
-        "Bengkel Las Indian Jaya selalu memberikan hasil yang memuaskan. Saya sering memesan berbagai produk las dari mereka, dan setiap kali hasilnya selalu bagus. Terakhir, saya memesan pagar dan sangat puas dengan kekokohan serta desainnya. Harganya juga terjangkau untuk kualitas yang diberikan. Sangat merekomendasikan bengkel ini!",
-      rating: 5,
-      avatar: "👨",
-      color: "#2196F3",
-    },
-    {
-      name: "Bagus Subakir",
-      role: "Kontraktor",
-      date: "1 bulan yang lalu",
-      review:
-        "Sudah lebih dari 15 tahun Bengkel Las Indian Jaya ada di sekitar sini, dan saya sudah sering memesan berbagai produk las dari mereka. Teralis yang saya pesan terakhir ini sangat kuat dan desainnya elegan. Harganya juga terjangkau untuk kualitas yang diberikan. Saya tidak ragu merekomendasikan mereka ke teman-teman saya!",
-      rating: 5,
-      avatar: "👨‍💼",
-      color: "#4CAF50",
-    },
-    {
-      name: "Rahmat Hidayat",
-      role: "Pengusaha",
-      date: "1 minggu yang lalu",
-      review:
-        "Layanan dari Indian Jaya benar-benar luar biasa! Saya membuat kanopi untuk garasi, dan hasilnya lebih dari ekspektasi. Timnya sangat profesional, ramah, dan detail dalam pekerjaannya. Saya sudah menjadi pelanggan setia selama bertahun-tahun, dan mereka selalu konsisten memberikan hasil terbaik. Terima kasih, Indian Jaya!",
-      rating: 5,
-      avatar: "👔",
-      color: "#FF9800",
-    },
-    {
-      name: "Agus Setiawan",
-      role: "Developer Property",
-      date: "3 minggu yang lalu",
-      review:
-        "Saya sangat puas dengan hasil kerja Bengkel Las Indian Jaya. Saya memesan pagar untuk rumah, dan hasilnya sangat rapi serta kokoh. Proses pengerjaannya juga cepat, dan mereka sangat komunikatif dalam menyesuaikan desain sesuai keinginan saya. Lokasinya strategis di Pondok Petir, jadi mudah diakses. Highly recommended!",
-      rating: 5,
-      avatar: "🏗️",
-      color: "#9C27B0",
-    },
-  ];
-
+function Testimonials() {
   return (
     <MKBox
-      ref={sectionRef}
       component="section"
-      py={10}
-      sx={{
-        background: "linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%)",
-      }}
+      py={{ xs: 7, md: 10 }}
+      sx={{ backgroundColor: "#ffffff" }}
     >
-      <Container>
-        {/* Header Section */}
-        <Grid
-          container
-          item
-          xs={12}
-          lg={8}
-          justifyContent="center"
-          sx={{
-            mx: "auto",
-            textAlign: "center",
-            mb: 8,
-          }}
+      <Container maxWidth="lg">
+        {/* r-o.com Editorial Header */}
+        <MKBox
+          display="flex"
+          flexDirection={{ xs: "column", md: "row" }}
+          alignItems={{ xs: "flex-start", md: "center" }}
+          gap={{ xs: 1.5, md: 4 }}
+          mb={2.5}
         >
-          {/* <MKBox
-            display="inline-block"
-            bgColor="info"
-            color="white"
-            borderRadius="lg"
-            px={2}
-            py={0.5}
-            mb={2}
-            sx={{ opacity: 0.9 }}
+          <MKTypography
+            variant="h2"
+            sx={{
+              fontFamily: '"Barlow Condensed", sans-serif',
+              fontWeight: 800,
+              fontSize: { xs: "2.2rem", md: "3rem" },
+              letterSpacing: "0.04em",
+              textTransform: "uppercase",
+              color: "#141516",
+              whiteSpace: { xs: "normal", md: "nowrap" },
+              lineHeight: 1,
+            }}
           >
-            <MKTypography variant="button" color="white" fontWeight="bold">
-              asdTESTIMONI
-            </MKTypography>
-          </MKBox> */}
-
-          <MKTypography variant="h2" fontWeight="bold" mb={1}>
             Apa Kata Mereka?
           </MKTypography>
+          <MKBox
+            sx={{
+              flexGrow: 1,
+              width: { xs: "100%", md: "auto" },
+              height: "2px",
+              backgroundColor: "#A41D39",
+            }}
+          />
+        </MKBox>
 
-          {/* <MKTypography variant="h4" mb={2}>
-            Telah Dipercaya Oleh{" "}
-            <MKTypography
-              component="span"
-              variant="h4"
-              sx={{
-                background: "linear-gradient(135deg, #2196F3 0%, #1976D2 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                fontWeight: "bold",
-              }}
-            >
-              2.000+ Customer
-            </MKTypography>
-          </MKTypography> */}
+        <MKTypography
+          variant="body1"
+          mb={5}
+          sx={{ color: "#545860", maxWidth: 680, fontSize: "0.98rem" }}
+        >
+          Selama pengalaman lebih dari 15 tahun kami telah mengerjakan berbagai macam proyek
+          residensial maupun komersial dan melayani lebih dari 2.000 pelanggan.
+        </MKTypography>
 
-          <MKTypography variant="body1" color="text">
-            Selama pengalaman 15 tahun ini kami telah mengerjakan berbagai macam project dan
-            melayani lebih dari 2000+ customer dengan hasil yang memuaskan.
-          </MKTypography>
-        </Grid>
-
-        {/* Testimonials Grid */}
         <Grid container spacing={3}>
-          {testimonials.map((testimonial, index) => (
-            <Grid item xs={12} md={6} key={index}>
+          {testimonials.map((item) => (
+            <Grid item xs={12} md={6} key={item.name}>
               <MKBox
-                borderRadius="2xl"
-                p={4}
                 sx={{
-                  background: "white",
-                  boxShadow: "0 4px 30px rgba(0,0,0,0.08)",
-                  position: "relative",
-                  overflow: "hidden",
                   height: "100%",
+                  backgroundColor: "#ffffff",
+                  border: "1px solid #D6D9DE",
+                  borderLeft: "4px solid #A41D39",
+                  borderRadius: "2.5px",
+                  p: { xs: 3, md: 4 },
                   display: "flex",
                   flexDirection: "column",
-                  "&::before": {
-                    content: '""',
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: "4px",
-                    background: `linear-gradient(90deg, ${testimonial.color}, ${testimonial.color}dd)`,
-                  },
+                  transition: "transform 220ms ease, box-shadow 220ms ease",
                   "&:hover": {
-                    transform: "translateY(-8px)",
-                    boxShadow: "0 12px 50px rgba(0,0,0,0.12)",
+                    transform: "translateY(-3px)",
+                    boxShadow: "0 14px 32px rgba(20, 21, 22, 0.08)",
                   },
                 }}
               >
-                {/* Quote Icon */}
                 <MKBox
-                  sx={{
-                    position: "absolute",
-                    top: 20,
-                    right: 20,
-                    fontSize: "4rem",
-                    color: testimonial.color,
-                    opacity: 0.1,
-                    fontWeight: "bold",
-                  }}
+                  display="flex"
+                  justifyContent="space-between"
+                  alignItems="center"
+                  mb={2}
                 >
-                  &quot;
+                  <MKTypography
+                    sx={{
+                      fontFamily: '"Space Grotesk", sans-serif',
+                      fontSize: "0.72rem",
+                      fontWeight: 700,
+                      letterSpacing: "0.12em",
+                      textTransform: "uppercase",
+                      color: "#A41D39",
+                    }}
+                  >
+                    {item.project}
+                  </MKTypography>
+                  <MKBox display="flex" gap={0.25} aria-label={`${item.rating} dari 5 bintang`}>
+                    {[...Array(item.rating)].map((_, i) => (
+                      <StarIcon key={i} sx={{ color: "#D97706", fontSize: "1.05rem" }} />
+                    ))}
+                  </MKBox>
                 </MKBox>
 
-                {/* Rating Stars */}
-                <MKBox display="flex" gap={0.5} mb={2}>
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Icon key={i} sx={{ color: "#FFD700", fontSize: "1.5rem" }}>
-                      star
-                    </Icon>
-                  ))}
-                </MKBox>
-
-                {/* Review Text */}
                 <MKTypography
-                  variant="body1"
-                  color="text"
+                  variant="body2"
                   mb={3}
                   sx={{
+                    color: "#3F444D",
+                    fontSize: "0.94rem",
                     lineHeight: 1.8,
-                    fontStyle: "italic",
                     flex: 1,
                   }}
                 >
-                  &quot;{testimonial.review}&quot;
+                  &ldquo;{item.review}&rdquo;
                 </MKTypography>
 
-                {/* Reviewer Info */}
-                <MKBox display="flex" alignItems="center" gap={2}>
-                  {/* Avatar */}
+                <MKBox
+                  display="flex"
+                  alignItems="center"
+                  gap={2}
+                  pt={2}
+                  sx={{ borderTop: "1px solid #ECEEF1" }}
+                >
                   <MKBox
                     sx={{
-                      width: "60px",
-                      height: "60px",
-                      borderRadius: "50%",
-                      background: `linear-gradient(135deg, ${testimonial.color}, ${testimonial.color}dd)`,
+                      width: 44,
+                      height: 44,
+                      borderRadius: "2.5px",
+                      backgroundColor: "#141516",
+                      color: "#ffffff",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      fontSize: "2rem",
-                      boxShadow: `0 4px 15px ${testimonial.color}40`,
+                      fontFamily: '"Space Grotesk", sans-serif',
+                      fontWeight: 700,
+                      fontSize: "0.85rem",
+                      letterSpacing: "0.08em",
+                      flexShrink: 0,
                     }}
                   >
-                    {testimonial.avatar}
+                    {item.initials}
                   </MKBox>
-
-                  {/* Name and Date */}
                   <MKBox>
-                    <MKTypography variant="body1" fontWeight="bold" mb={0.5}>
-                      {testimonial.name}
+                    <MKTypography
+                      sx={{
+                        fontFamily: '"Space Grotesk", sans-serif',
+                        fontWeight: 700,
+                        fontSize: "0.95rem",
+                        color: "#141516",
+                        lineHeight: 1.2,
+                      }}
+                    >
+                      {item.name}
                     </MKTypography>
                     <MKTypography
-                      variant="button"
-                      color={testimonial.color}
-                      fontWeight="medium"
-                      display="block"
+                      sx={{
+                        fontSize: "0.8rem",
+                        color: "#545860",
+                      }}
                     >
-                      {testimonial.role}
-                    </MKTypography>
-                    <MKTypography variant="caption" color="text">
-                      {testimonial.date}
+                      {item.role} · {item.date}
                     </MKTypography>
                   </MKBox>
                 </MKBox>
@@ -243,103 +207,9 @@ function Information() {
             </Grid>
           ))}
         </Grid>
-
-        {/* Trust Badges */}
-        {/* <MKBox mt={8} textAlign="center">
-          <Grid container spacing={4} justifyContent="center">
-            <Grid item xs={6} md={3}>
-              <MKBox
-                p={3}
-                borderRadius="xl"
-                sx={{
-                  background: "white",
-                  boxShadow: "0 4px 20px rgba(0,0,0,0.06)",
-                  transition: "all 0.3s",
-                  "&:hover": {
-                    transform: "translateY(-5px)",
-                    boxShadow: "0 8px 30px rgba(0,0,0,0.1)",
-                  },
-                }}
-              >
-                <MKTypography variant="h2" fontWeight="bold" color="info" mb={1}>
-                  15+
-                </MKTypography>
-                <MKTypography variant="body2" color="text" fontWeight="medium">
-                  Tahun Pengalaman
-                </MKTypography>
-              </MKBox>
-            </Grid>
-            <Grid item xs={6} md={3}>
-              <MKBox
-                p={3}
-                borderRadius="xl"
-                sx={{
-                  background: "white",
-                  boxShadow: "0 4px 20px rgba(0,0,0,0.06)",
-                  transition: "all 0.3s",
-                  "&:hover": {
-                    transform: "translateY(-5px)",
-                    boxShadow: "0 8px 30px rgba(0,0,0,0.1)",
-                  },
-                }}
-              >
-                <MKTypography variant="h2" fontWeight="bold" color="success" mb={1}>
-                  2000+
-                </MKTypography>
-                <MKTypography variant="body2" color="text" fontWeight="medium">
-                  Pelanggan Puas
-                </MKTypography>
-              </MKBox>
-            </Grid>
-            <Grid item xs={6} md={3}>
-              <MKBox
-                p={3}
-                borderRadius="xl"
-                sx={{
-                  background: "white",
-                  boxShadow: "0 4px 20px rgba(0,0,0,0.06)",
-                  transition: "all 0.3s",
-                  "&:hover": {
-                    transform: "translateY(-5px)",
-                    boxShadow: "0 8px 30px rgba(0,0,0,0.1)",
-                  },
-                }}
-              >
-                <MKTypography variant="h2" fontWeight="bold" color="warning" mb={1}>
-                  4.9
-                </MKTypography>
-                <MKTypography variant="body2" color="text" fontWeight="medium">
-                  Rating Google
-                </MKTypography>
-              </MKBox>
-            </Grid>
-            <Grid item xs={6} md={3}>
-              <MKBox
-                p={3}
-                borderRadius="xl"
-                sx={{
-                  background: "white",
-                  boxShadow: "0 4px 20px rgba(0,0,0,0.06)",
-                  transition: "all 0.3s",
-                  "&:hover": {
-                    transform: "translateY(-5px)",
-                    boxShadow: "0 8px 30px rgba(0,0,0,0.1)",
-                  },
-                }}
-              >
-                <MKTypography variant="h2" fontWeight="bold" color="error" mb={1}>
-                  100%
-                </MKTypography>
-                <MKTypography variant="body2" color="text" fontWeight="medium">
-                  Garansi Kualitas
-                </MKTypography>
-              </MKBox>
-            </Grid>
-          </Grid>
-        </MKBox> */}
       </Container>
     </MKBox>
   );
 }
 
-export default Information;
+export default Testimonials;

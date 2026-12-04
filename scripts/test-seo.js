@@ -12,7 +12,7 @@ const routes = [...fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8').match
     let file = path.join(root, pathname);
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
     if (!fs.existsSync(file)) file = path.join(root, 'index.html');
-    res.setHeader('Content-Type', file.endsWith('.js') ? 'application/javascript' : file.endsWith('.css') ? 'text/css' : file.endsWith('.html') ? 'text/html' : 'application/octet-stream');
+    res.setHeader('Content-Type', file.endsWith('.js') ? 'application/javascript' : file.endsWith('.css') ? 'text/css' : file.endsWith('.html') ? 'text/html' : file.endsWith('.mp4') ? 'video/mp4' : 'application/octet-stream');
     fs.createReadStream(file).pipe(res);
   });
   await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -22,7 +22,7 @@ const routes = [...fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8').match
     const page = await browser.newPage();
     const origin = `http://127.0.0.1:${server.address().port}`;
     await page.setRequestInterception(true);
-    page.on('request', req => req.url().startsWith(origin) || req.url().startsWith('data:') ? req.continue() : req.abort());
+    page.on('request', req => (req.url().startsWith(origin) || req.url().startsWith('data:')) && req.resourceType() !== 'media' && !req.url().endsWith('.mp4') ? req.continue() : req.abort());
     // If app JavaScript fails to load, snapshots must remain readable.
     const staticPage = await browser.newPage();
     await staticPage.setRequestInterception(true);

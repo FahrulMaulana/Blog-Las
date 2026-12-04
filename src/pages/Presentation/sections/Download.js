@@ -1,90 +1,149 @@
 /* eslint-disable prettier/prettier */
-/*
-=========================================================
-* Material Kit 2 React - v2.1.0
-=========================================================
-
-* Product Page: https://www.creative-tim.com/product/material-kit-react
-* Copyright 2023 Creative Tim (https://www.creative-tim.com)
-
-Coded by www.creative-tim.comasdasd
-
- =========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-*/
-
-// @mui material components
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
-
-// Material Kit 2 React components
 import MKBox from "components/MKBox";
-import MKButton from "components/MKButton";
 import MKTypography from "components/MKTypography";
-
-// Images
-import bgImage from "assets/images/shapes/waves-white.svg";
 
 function Download() {
   return (
-    <MKBox component="section" py={{ xs: 0, sm: 12 }}>
+    <MKBox
+      component="section"
+      py={{ xs: 7, md: 9 }}
+      sx={{
+        backgroundColor: "#141516",
+        color: "#ffffff",
+        position: "relative",
+        overflow: "hidden",
+        borderTop: "4px solid #A41D39",
+      }}
+    >
+      {/* Subtle Architectural Blueprint Grid Lines */}
       <MKBox
-        variant="gradient"
-        bgColor="dark"
-        position="relative"
-        borderRadius="xl"
-        sx={{ overflow: "hidden" }}
-      >
-        <MKBox
-          component="img"
-          src={bgImage}
-          alt="pattern-lines"
-          position="absolute"
-          top={0}
-          left={0}
-          width="1200"
-          height="600"
-          loading="lazy"
-          decoding="async"
-          zIndex={1}
-          opacity={0.2}
-          sx={{ width: "100%", height: "auto" }}
-        />
-        <Container sx={{ position: "relative", zIndex: 2, py: 12 }}>
-          <Grid container item xs={12} md={10} justifyContent="center" mx="auto" textAlign="center">
-            <MKTypography variant="h3" color="white" mb={2} sx={{ lineHeight: 1.5 }}>
-              Segera Hubungi Kami dan Dapatkan Konsultasi Gratis
-            </MKTypography>
-            {/* <MKTypography variant="h3" color="white" mb={3} sx={{ lineHeight: 1.5 }}>
-      di <MKBox component="span" sx={{ fontWeight: "bold" }}>INDIAN JAYA LAS</MKBox>
-    </MKTypography> */}
-            <MKButton
-              variant="gradient"
-              color="info"
-              size="large"
-              component="a"
-              href="https://wa.me/6281212154019?text=Halo, saya ingin konsultasi tentang jasa las"
-              target="_blank"
-              rel="noopener noreferrer"
+        aria-hidden="true"
+        sx={{
+          position: "absolute",
+          inset: 0,
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+          pointerEvents: "none",
+        }}
+      />
+
+      <Container maxWidth="lg" sx={{ position: "relative", zIndex: 2 }}>
+        <Grid container spacing={4} alignItems="center" justifyContent="space-between">
+          <Grid item xs={12} md={7}>
+            <MKTypography
               sx={{
-                mb: 2,
-                mt: 2,
-                px: 5,
-                py: 1.5,
-                fontSize: "1.1rem",
-                fontWeight: "bold",
-                boxShadow: "0 4px 20px rgba(20, 98, 199, 0.4)",
-                "&:hover": {
-                  boxShadow: "0 6px 30px rgba(90, 136, 236, 0.6)",
-                },
+                fontFamily: '"Space Grotesk", sans-serif',
+                fontWeight: 700,
+                fontSize: "0.78rem",
+                letterSpacing: "0.16em",
+                textTransform: "uppercase",
+                color: "#E34A66",
+                mb: 1.5,
               }}
             >
-              Konsultasi Sekarang ⊕
-            </MKButton>
+              Mulai Konsultasi Proyek Anda
+            </MKTypography>
+            <MKTypography
+              variant="h2"
+              mb={1.5}
+              sx={{
+                fontFamily: '"Barlow Condensed", sans-serif',
+                fontWeight: 800,
+                fontSize: { xs: "2.25rem", md: "3.1rem" },
+                lineHeight: 1.06,
+                letterSpacing: "0.03em",
+                textTransform: "uppercase",
+                color: "#ffffff",
+              }}
+            >
+              Segera Hubungi Kami &amp; Jadwalkan Survei Lokasi
+            </MKTypography>
+            <MKTypography
+              variant="body1"
+              sx={{
+                color: "rgba(255,255,255,0.78)",
+                fontSize: "0.98rem",
+                maxWidth: 580,
+              }}
+            >
+              Kirim perkiraan ukuran, foto area, serta model kanopi, pagar, tralis, atau railing
+              yang Anda butuhkan untuk mendapatkan estimasi transparan dari workshop kami.
+            </MKTypography>
           </Grid>
-        </Container>
-      </MKBox>
+
+          <Grid item xs={12} md={5}>
+            <MKBox
+              display="flex"
+              flexDirection={{ xs: "column", sm: "row" }}
+              justifyContent={{ md: "flex-end" }}
+              gap={2}
+            >
+              <MKBox
+                component="a"
+                href="https://wa.me/6281212154019?text=Halo,%20saya%20ingin%20konsultasi%20tentang%20jasa%20las"
+                target="_blank"
+                rel="noopener noreferrer"
+                sx={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 1,
+                  px: 3.5,
+                  py: 1.75,
+                  backgroundColor: "#A41D39",
+                  color: "#ffffff",
+                  borderRadius: "2.5px",
+                  fontFamily: '"Space Grotesk", sans-serif',
+                  fontWeight: 700,
+                  fontSize: "0.82rem",
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  textDecoration: "none",
+                  transition: "background-color 200ms ease, transform 200ms ease",
+                  "&:hover": {
+                    backgroundColor: "#C42032",
+                    transform: "translateY(-2px)",
+                  },
+                }}
+              >
+                <span>Konsultasi WhatsApp</span>
+                <span aria-hidden="true">→</span>
+              </MKBox>
+
+              <MKBox
+                component="a"
+                href="tel:081212154019"
+                sx={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  px: 3,
+                  py: 1.75,
+                  border: "1px solid rgba(255,255,255,0.35)",
+                  color: "#ffffff",
+                  borderRadius: "2.5px",
+                  fontFamily: '"Space Grotesk", sans-serif',
+                  fontWeight: 700,
+                  fontSize: "0.82rem",
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  textDecoration: "none",
+                  transition: "background-color 200ms ease, border-color 200ms ease",
+                  "&:hover": {
+                    backgroundColor: "rgba(255,255,255,0.08)",
+                    borderColor: "#ffffff",
+                  },
+                }}
+              >
+                0812-1215-4019
+              </MKBox>
+            </MKBox>
+          </Grid>
+        </Grid>
+      </Container>
     </MKBox>
   );
 }

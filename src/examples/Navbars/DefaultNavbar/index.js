@@ -1,69 +1,49 @@
 /* eslint-disable no-param-reassign */
-/**
-=========================================================
-* Material Kit 2 React - v2.1.0
-=========================================================
-
-* Product Page: https://www.creative-tim.com/product/material-kit-react
-* Copyright 2023 Creative Tim (https://www.creative-tim.com)
-
-Coded by www.creative-tim.com
-
- =========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-*/
-
-import { Fragment, useEffect, useState } from "react";
-
-// react-router components
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-
-// prop-types is a library for typechecking of props.
 import PropTypes from "prop-types";
-
-// @mui material components
 import Container from "@mui/material/Container";
-import Divider from "@mui/material/Divider";
-import Grid from "@mui/material/Grid";
-import Grow from "@mui/material/Grow";
-import Icon from "@mui/material/Icon";
-import MuiLink from "@mui/material/Link";
-import Popper from "@mui/material/Popper";
-
-// Material Kit 2 React components
+import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
 import MKBox from "components/MKBox";
-import MKButton from "components/MKButton";
 import MKTypography from "components/MKTypography";
-
-// Material Kit 2 React example components
 import DefaultNavbarDropdown from "examples/Navbars/DefaultNavbar/DefaultNavbarDropdown";
 import DefaultNavbarMobile from "examples/Navbars/DefaultNavbar/DefaultNavbarMobile";
-
-// Material Kit 2 React base styles
 import breakpoints from "assets/theme/base/breakpoints";
 
-function DefaultNavbar({ brand, routes, transparent, light, action, sticky, relative, center }) {
-  const [dropdown, setDropdown] = useState("");
-  const [dropdownEl, setDropdownEl] = useState("");
-  const [dropdownName, setDropdownName] = useState("");
-  const [nestedDropdown, setNestedDropdown] = useState("");
-  const [nestedDropdownEl, setNestedDropdownEl] = useState("");
-  const [nestedDropdownName, setNestedDropdownName] = useState("");
-  const [arrowRef, setArrowRef] = useState(null);
+function DefaultNavbar({
+  brand,
+  routes,
+  transparent,
+  light,
+  action,
+  sticky,
+  relative,
+  transparentOverHero,
+}) {
   const [mobileNavbar, setMobileNavbar] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const openMobileNavbar = () => setMobileNavbar((open) => !open);
 
   useEffect(() => {
-    // CSS controls visibility; only reset menu state when crossing the breakpoint.
-    // No startup viewport read or state update is needed.
     if (!window.matchMedia) return undefined;
     const desktop = window.matchMedia(`(min-width: ${breakpoints.values.lg}px)`);
     const closeMobileNavbar = () => setMobileNavbar(false);
     desktop.addEventListener("change", closeMobileNavbar);
     return () => desktop.removeEventListener("change", closeMobileNavbar);
   }, []);
+
+  useEffect(() => {
+    if (!transparentOverHero) return undefined;
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [transparentOverHero]);
+
+  const isOverlayMode = Boolean(transparentOverHero && !scrolled && !mobileNavbar);
+  const useLightText = Boolean(light || transparent || isOverlayMode);
 
   const renderNavbarItems = routes.map(({ name, icon, route, href, collapse }) => {
     const resolvedHref = href || "";
@@ -80,476 +60,257 @@ function DefaultNavbar({ brand, routes, transparent, light, action, sticky, rela
         onClick={() => {
           if (typeof route === "function") route();
         }}
-        onMouseEnter={({ currentTarget }) => {
-          if (collapse) {
-            setDropdown(currentTarget);
-            setDropdownEl(currentTarget);
-            setDropdownName(name);
-          }
-        }}
-        onMouseLeave={() => collapse && setDropdown(null)}
-        light={light}
+        light={useLightText}
       />
     );
   });
 
-  // Render the routes on the dropdown menu
-  const renderRoutes = routes.map(({ name, collapse, columns, rowsPerColumn }) => {
-    let template;
+  return (
+    <MKBox
+      component="header"
+      sx={{
+        position: transparentOverHero ? "fixed" : sticky ? "sticky" : relative ? "relative" : "sticky",
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 1100,
+        transition: "background-color 260ms ease, box-shadow 260ms ease, border-color 260ms ease",
+      }}
+    >
+      {/* Top Architectural Crimson Announcement Strip (r-o.com style) */}
+      <MKBox
+        sx={{
+          backgroundColor: "#A41D39",
+          color: "#ffffff",
+          textAlign: "center",
+          py: 0.65,
+          px: 2,
+          display: scrolled && transparentOverHero ? "none" : "block",
+        }}
+      >
+        <MKBox
+          component="a"
+          href="https://wa.me/6281212154019?text=Halo,%20saya%20ingin%20konsultasi%20dan%20jadwalkan%20survei%20jasa%20las"
+          target="_blank"
+          rel="noopener noreferrer"
+          sx={{
+            color: "#ffffff",
+            textDecoration: "none",
+            fontFamily: '"Barlow Condensed", "Space Grotesk", sans-serif',
+            fontWeight: 700,
+            fontSize: { xs: "0.75rem", sm: "0.85rem" },
+            letterSpacing: "0.1em",
+            textTransform: "uppercase",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 0.75,
+            "&:hover": { opacity: 0.9 },
+          }}
+        >
+          <span>
+            <MKBox component="span" display={{ xs: "none", sm: "inline" }}>
+              MELAYANI DEPOK, TANGSEL &amp; JABODETABEK ·{" "}
+            </MKBox>
+            KONSULTASI BENGKEL LAS · 0812-1215-4019
+          </span>
+          <span aria-hidden="true">→</span>
+        </MKBox>
+      </MKBox>
 
-    // Render the dropdown menu that should be display as columns
-    if (collapse && columns && name === dropdownName) {
-      const calculateColumns = collapse.reduce((resultArray, item, index) => {
-        const chunkIndex = Math.floor(index / rowsPerColumn);
-
-        if (!resultArray[chunkIndex]) {
-          resultArray[chunkIndex] = [];
-        }
-
-        resultArray[chunkIndex].push(item);
-
-        return resultArray;
-      }, []);
-
-      template = (
-        <Grid key={name} container spacing={3} py={1} px={1.5}>
-          {calculateColumns.map((cols, key) => {
-            const gridKey = `grid-${key}`;
-            const dividerKey = `divider-${key}`;
-
-            return (
-              <Grid key={gridKey} item xs={12 / columns} sx={{ position: "relative" }}>
-                {cols.map((col, index) => (
-                  <Fragment key={col.name}>
-                    <MKTypography
-                      display="block"
-                      variant="button"
-                      fontWeight="bold"
-                      textTransform="capitalize"
-                      py={1}
-                      px={0.5}
-                      mt={index !== 0 ? 2 : 0}
-                    >
-                      {col.name}
-                    </MKTypography>
-                    {col.collapse.map((item) => (
-                      <MKTypography
-                        key={item.name}
-                        component={item.route ? Link : MuiLink}
-                        to={item.route ? item.route : ""}
-                        href={item.href ? item.href : (e) => e.preventDefault()}
-                        target={item.href ? "_blank" : ""}
-                        rel={item.href ? "noreferrer" : "noreferrer"}
-                        minWidth="11.25rem"
-                        display="block"
-                        variant="button"
-                        color="text"
-                        textTransform="capitalize"
-                        fontWeight="regular"
-                        py={0.625}
-                        px={2}
-                        sx={({ palette: { grey, dark }, borders: { borderRadius } }) => ({
-                          borderRadius: borderRadius.md,
-                          cursor: "pointer",
-                          transition: "all 300ms linear",
-
-                          "&:hover": {
-                            backgroundColor: grey[200],
-                            color: dark.main,
-                          },
-                        })}
-                      >
-                        {item.name}
-                      </MKTypography>
-                    ))}
-                  </Fragment>
-                ))}
-                {key !== 0 && (
-                  <Divider
-                    key={dividerKey}
-                    orientation="vertical"
-                    sx={{
-                      position: "absolute",
-                      top: "50%",
-                      left: "-4px",
-                      transform: "translateY(-45%)",
-                      height: "90%",
-                    }}
-                  />
-                )}
-              </Grid>
-            );
-          })}
-        </Grid>
-      );
-
-      // Render the dropdown menu that should be display as list items
-    } else if (collapse && name === dropdownName) {
-      template = collapse.map((item) => {
-        const linkComponent = {
-          component: MuiLink,
-          href: item.href,
-          target: "_blank",
-          rel: "noreferrer",
-        };
-
-        const routeComponent = {
-          component: Link,
-          to: item.route,
-        };
-
-        return (
-          <MKTypography
-            key={item.name}
-            {...(item.route ? routeComponent : linkComponent)}
+      {/* Main Navigation Bar */}
+      <MKBox
+        sx={{
+          backgroundColor: isOverlayMode ? "rgba(20, 21, 22, 0.28)" : "#ffffff",
+          backdropFilter: isOverlayMode ? "blur(6px)" : "none",
+          borderTop: isOverlayMode ? "none" : "3px solid #A41D39",
+          borderBottom: isOverlayMode
+            ? "1px solid rgba(255,255,255,0.16)"
+            : "1px solid #D6D9DE",
+          boxShadow: isOverlayMode ? "none" : "0 8px 24px rgba(20, 21, 22, 0.06)",
+          transition: "all 260ms ease",
+        }}
+      >
+        <Container maxWidth="xl">
+          <MKBox
             display="flex"
             justifyContent="space-between"
             alignItems="center"
-            variant="button"
-            textTransform="capitalize"
-            minWidth={item.description ? "14rem" : "12rem"}
-            color={item.description ? "dark" : "text"}
-            fontWeight={item.description ? "bold" : "regular"}
-            py={item.description ? 1 : 0.625}
-            px={2}
-            sx={({ palette: { grey, dark }, borders: { borderRadius } }) => ({
-              borderRadius: borderRadius.md,
-              cursor: "pointer",
-              transition: "all 300ms linear",
-
-              "&:hover": {
-                backgroundColor: grey[200],
-                color: dark.main,
-
-                "& *": {
-                  color: dark.main,
-                },
-              },
-            })}
-            onMouseEnter={({ currentTarget }) => {
-              if (item.dropdown) {
-                setNestedDropdown(currentTarget);
-                setNestedDropdownEl(currentTarget);
-                setNestedDropdownName(item.name);
-              }
-            }}
-            onMouseLeave={() => {
-              if (item.dropdown) {
-                setNestedDropdown(null);
-              }
-            }}
+            py={{ xs: 1.15, lg: 1.4 }}
           >
-            {item.description ? (
-              <MKBox>
-                {item.name}
-                <MKTypography
-                  display="block"
-                  variant="button"
-                  color="text"
-                  fontWeight="regular"
-                  sx={{ transition: "all 300ms linear" }}
+            {/* Brand Shield Emblem + Wordmark */}
+            <MKBox
+              component={Link}
+              to="/"
+              aria-label="Kembali ke beranda"
+              sx={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 1.25,
+                textDecoration: "none",
+              }}
+            >
+              <MKBox
+                sx={{
+                  width: 38,
+                  height: 38,
+                  backgroundColor: "#A41D39",
+                  clipPath: "polygon(50% 0%, 100% 22%, 100% 78%, 50% 100%, 0% 78%, 0% 22%)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
+                  p: "2px",
+                }}
+              >
+                <MKBox
+                  sx={{
+                    width: "100%",
+                    height: "100%",
+                    backgroundColor: "#ffffff",
+                    clipPath: "polygon(50% 0%, 100% 22%, 100% 78%, 50% 100%, 0% 78%, 0% 22%)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
                 >
-                  {item.description}
+                  <MKBox
+                    component="img"
+                    src="/pngwing.webp"
+                    alt="Logo Indian Jaya Las"
+                    width="24"
+                    height="24"
+                    sx={{ width: 24, height: 24, objectFit: "contain" }}
+                  />
+                </MKBox>
+              </MKBox>
+              <MKBox>
+                <MKTypography
+                  component="span"
+                  display="block"
+                  sx={{
+                    fontFamily: '"Barlow Condensed", sans-serif',
+                    fontWeight: 800,
+                    fontSize: { xs: "1.25rem", md: "1.45rem" },
+                    letterSpacing: "0.06em",
+                    lineHeight: 1,
+                    textTransform: "uppercase",
+                    color: useLightText ? "#ffffff" : "#141516",
+                  }}
+                >
+                  {brand}
+                </MKTypography>
+                <MKTypography
+                  component="span"
+                  display={{ xs: "none", sm: "block" }}
+                  sx={{
+                    fontFamily: '"Space Grotesk", sans-serif',
+                    fontSize: "0.62rem",
+                    fontWeight: 600,
+                    letterSpacing: "0.14em",
+                    textTransform: "uppercase",
+                    color: useLightText ? "rgba(255,255,255,0.75)" : "#545860",
+                    mt: 0.25,
+                  }}
+                >
+                  Bengkel Las &amp; Konstruksi Besi
                 </MKTypography>
               </MKBox>
-            ) : (
-              item.name
-            )}
-            {item.collapse && (
-              <Icon
-                fontSize="small"
-                sx={{ fontWeight: "normal", verticalAlign: "middle", mr: -0.5 }}
+            </MKBox>
+
+            {/* Desktop Navigation Links */}
+            <MKBox
+              component="nav"
+              aria-label="Navigasi utama"
+              display={{ xs: "none", lg: "flex" }}
+              alignItems="center"
+              mx="auto"
+            >
+              {renderNavbarItems}
+            </MKBox>
+
+            {/* Action CTA + Mobile Toggle */}
+            <MKBox display="flex" alignItems="center" gap={1}>
+              {action && (
+                <MKBox
+                  component={action.type === "internal" ? Link : "a"}
+                  {...(action.type === "internal"
+                    ? { to: action.route }
+                    : { href: action.route, target: "_blank", rel: "noopener noreferrer" })}
+                  sx={{
+                    display: { xs: "none", sm: "inline-flex" },
+                    alignItems: "center",
+                    gap: 0.75,
+                    px: 2.25,
+                    py: 1,
+                    borderRadius: "2.5px",
+                    fontFamily: '"Space Grotesk", sans-serif',
+                    fontWeight: 700,
+                    fontSize: "0.75rem",
+                    letterSpacing: "0.1em",
+                    textTransform: "uppercase",
+                    textDecoration: "none",
+                    transition: "all 200ms ease",
+                    backgroundColor: isOverlayMode ? "#ffffff" : "#A41D39",
+                    color: isOverlayMode ? "#A41D39" : "#ffffff",
+                    "&:hover": {
+                      backgroundColor: isOverlayMode ? "#f4f5f6" : "#88142C",
+                      transform: "translateY(-1px)",
+                    },
+                  }}
+                >
+                  <span>{action.label}</span>
+                  <span aria-hidden="true">→</span>
+                </MKBox>
+              )}
+
+              <MKBox
+                component="button"
+                type="button"
+                aria-label={mobileNavbar ? "Tutup menu navigasi" : "Buka menu navigasi"}
+                aria-expanded={mobileNavbar}
+                aria-controls="mobile-navigation"
+                display={{ xs: "inline-flex", lg: "none" }}
+                alignItems="center"
+                justifyContent="center"
+                sx={{
+                  cursor: "pointer",
+                  border: isOverlayMode
+                    ? "1px solid rgba(255,255,255,0.35)"
+                    : "1px solid #D6D9DE",
+                  borderRadius: "2.5px",
+                  background: isOverlayMode ? "rgba(255,255,255,0.08)" : "#ffffff",
+                  color: useLightText ? "#ffffff" : "#A41D39",
+                  minWidth: 44,
+                  minHeight: 44,
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") setMobileNavbar(false);
+                }}
+                onClick={openMobileNavbar}
               >
-                keyboard_arrow_right
-              </Icon>
-            )}
-          </MKTypography>
-        );
-      });
-    }
-
-    return template;
-  });
-
-  // Routes dropdown menu
-  const dropdownMenu = (
-    <Popper
-      anchorEl={dropdown}
-      popperRef={null}
-      open={Boolean(dropdown)}
-      placement="top-start"
-      transition
-      style={{ zIndex: 10 }}
-      modifiers={[
-        {
-          name: "arrow",
-          enabled: true,
-          options: {
-            element: arrowRef,
-          },
-        },
-      ]}
-      onMouseEnter={() => setDropdown(dropdownEl)}
-      onMouseLeave={() => {
-        if (!nestedDropdown) {
-          setDropdown(null);
-          setDropdownName("");
-        }
-      }}
-    >
-      {({ TransitionProps }) => (
-        <Grow
-          {...TransitionProps}
-          sx={{
-            transformOrigin: "left top",
-            background: ({ palette: { white } }) => white.main,
-          }}
-        >
-          <MKBox borderRadius="lg">
-            <MKTypography variant="h1" color="white">
-              <Icon ref={setArrowRef} sx={{ mt: -3 }}>
-                arrow_drop_up
-              </Icon>
-            </MKTypography>
-            <MKBox shadow="lg" borderRadius="lg" p={2} mt={2}>
-              {renderRoutes}
+                {mobileNavbar ? (
+                  <CloseIcon fontSize="medium" />
+                ) : (
+                  <MenuIcon fontSize="medium" />
+                )}
+              </MKBox>
             </MKBox>
           </MKBox>
-        </Grow>
-      )}
-    </Popper>
-  );
+        </Container>
 
-  // Render routes that are nested inside the dropdown menu routes
-  const renderNestedRoutes = routes.map(({ collapse, columns }) =>
-    collapse && !columns
-      ? collapse.map(({ name: parentName, collapse: nestedCollapse }) => {
-          let template;
-
-          if (parentName === nestedDropdownName) {
-            template =
-              nestedCollapse &&
-              nestedCollapse.map((item) => {
-                const linkComponent = {
-                  component: MuiLink,
-                  href: item.href,
-                  target: "_blank",
-                  rel: "noreferrer",
-                };
-
-                const routeComponent = {
-                  component: Link,
-                  to: item.route,
-                };
-
-                return (
-                  <MKTypography
-                    key={item.name}
-                    {...(item.route ? routeComponent : linkComponent)}
-                    display="flex"
-                    justifyContent="space-between"
-                    alignItems="center"
-                    variant="button"
-                    textTransform="capitalize"
-                    minWidth={item.description ? "14rem" : "12rem"}
-                    color={item.description ? "dark" : "text"}
-                    fontWeight={item.description ? "bold" : "regular"}
-                    py={item.description ? 1 : 0.625}
-                    px={2}
-                    sx={({ palette: { grey, dark }, borders: { borderRadius } }) => ({
-                      borderRadius: borderRadius.md,
-                      cursor: "pointer",
-                      transition: "all 300ms linear",
-
-                      "&:hover": {
-                        backgroundColor: grey[200],
-                        color: dark.main,
-
-                        "& *": {
-                          color: dark.main,
-                        },
-                      },
-                    })}
-                  >
-                    {item.description ? (
-                      <MKBox>
-                        {item.name}
-                        <MKTypography
-                          display="block"
-                          variant="button"
-                          color="text"
-                          fontWeight="regular"
-                          sx={{ transition: "all 300ms linear" }}
-                        >
-                          {item.description}
-                        </MKTypography>
-                      </MKBox>
-                    ) : (
-                      item.name
-                    )}
-                    {item.collapse && (
-                      <Icon
-                        fontSize="small"
-                        sx={{ fontWeight: "normal", verticalAlign: "middle", mr: -0.5 }}
-                      >
-                        keyboard_arrow_right
-                      </Icon>
-                    )}
-                  </MKTypography>
-                );
-              });
-          }
-
-          return template;
-        })
-      : null
-  );
-
-  // Dropdown menu for the nested dropdowns
-  const nestedDropdownMenu = (
-    <Popper
-      anchorEl={nestedDropdown}
-      popperRef={null}
-      open={Boolean(nestedDropdown)}
-      placement="right-start"
-      transition
-      style={{ zIndex: 10 }}
-      onMouseEnter={() => {
-        setNestedDropdown(nestedDropdownEl);
-      }}
-      onMouseLeave={() => {
-        setNestedDropdown(null);
-        setNestedDropdownName("");
-        setDropdown(null);
-      }}
-    >
-      {({ TransitionProps }) => (
-        <Grow
-          {...TransitionProps}
-          sx={{
-            transformOrigin: "left top",
-            background: ({ palette: { white } }) => white.main,
-          }}
-        >
-          <MKBox ml={2.5} mt={-2.5} borderRadius="lg">
-            <MKBox shadow="lg" borderRadius="lg" py={1.5} px={1} mt={2}>
-              {renderNestedRoutes}
-            </MKBox>
-          </MKBox>
-        </Grow>
-      )}
-    </Popper>
-  );
-
-  return (
-    <Container sx={sticky ? { position: "sticky", top: 0, zIndex: 10 } : null}>
-      <MKBox
-        py={1}
-        px={{ xs: 4, sm: transparent ? 2 : 3, lg: transparent ? 0 : 2 }}
-        my={relative ? 0 : 2}
-        mx={relative ? 0 : 3}
-        width={relative ? "100%" : "calc(100% - 48px)"}
-        borderRadius="xl"
-        shadow={transparent ? "none" : "md"}
-        color={light ? "white" : "dark"}
-        position={relative ? "relative" : "absolute"}
-        left={0}
-        zIndex={3}
-        sx={({ palette: { transparent: transparentColor, white }, functions: { rgba } }) => ({
-          backgroundColor: transparent ? transparentColor.main : rgba(white.main, 0.8),
-          backdropFilter: transparent ? "none" : `saturate(200%) blur(30px)`,
-        })}
-      >
-        <MKBox display="flex" justifyContent="space-between" alignItems="center">
-          <MKBox
-            component={Link}
-            to="/"
-            lineHeight={1}
-            py={transparent ? 1.5 : 0.75}
-            pl={relative || transparent ? 0 : { xs: 0, lg: 1 }}
-            aria-label="Kembali ke beranda"
-          >
-            <MKTypography variant="button" fontWeight="bold" color={light ? "white" : "dark"}>
-              {brand}
-            </MKTypography>
-          </MKBox>
-          <MKBox
-            color="inherit"
-            display={{ xs: "none", lg: "flex" }}
-            ml="auto"
-            mr={center ? "auto" : 0}
-          >
-            {renderNavbarItems}
-          </MKBox>
-          <MKBox ml={{ xs: "auto", lg: 0 }}>
-            {action &&
-              (action.type === "internal" ? (
-                <MKButton
-                  component={Link}
-                  to={action.route}
-                  variant={
-                    action.color === "white" || action.color === "default"
-                      ? "contained"
-                      : "gradient"
-                  }
-                  color={action.color ? action.color : "info"}
-                  size="small"
-                >
-                  {action.label}
-                </MKButton>
-              ) : (
-                <MKButton
-                  component="a"
-                  href={action.route}
-                  target="_blank"
-                  rel="noreferrer"
-                  variant={
-                    action.color === "white" || action.color === "default"
-                      ? "contained"
-                      : "gradient"
-                  }
-                  color={action.color ? action.color : "info"}
-                  size="small"
-                >
-                  {action.label}
-                </MKButton>
-              ))}
-          </MKBox>
-          <MKBox
-            component="button"
-            type="button"
-            aria-label={mobileNavbar ? "Tutup menu navigasi" : "Buka menu navigasi"}
-            aria-expanded={mobileNavbar}
-            aria-controls="mobile-navigation"
-            display={{ xs: "inline-block", lg: "none" }}
-            lineHeight={0}
-            py={1.5}
-            pl={1.5}
-            color={transparent ? "white" : "inherit"}
-            sx={{ cursor: "pointer", border: 0, background: "transparent", minWidth: 44, minHeight: 44 }}
-            onKeyDown={(event) => { if (event.key === "Escape") setMobileNavbar(false); }}
-            onClick={openMobileNavbar}
-          >
-            <Icon fontSize="default">{mobileNavbar ? "close" : "menu"}</Icon>
-          </MKBox>
-        </MKBox>
-        <MKBox
-          display={{ xs: "block", lg: "none" }}
-          bgColor={transparent ? "white" : "transparent"}
-          shadow={transparent ? "lg" : "none"}
-          borderRadius="xl"
-          px={transparent ? 2 : 0}
-        >
-          <DefaultNavbarMobile routes={routes} open={mobileNavbar} onClose={() => setMobileNavbar(false)} />
+        {/* Mobile Drawer */}
+        <MKBox display={{ xs: "block", lg: "none" }}>
+          <DefaultNavbarMobile
+            routes={routes}
+            open={mobileNavbar}
+            onClose={() => setMobileNavbar(false)}
+          />
         </MKBox>
       </MKBox>
-      {dropdownMenu}
-      {nestedDropdownMenu}
-    </Container>
+    </MKBox>
   );
 }
 
-// Setting default values for the props of DefaultNavbar
 DefaultNavbar.defaultProps = {
   brand: "Indian Jaya Las",
   transparent: false,
@@ -557,10 +318,9 @@ DefaultNavbar.defaultProps = {
   action: false,
   sticky: false,
   relative: false,
-  center: false,
+  transparentOverHero: false,
 };
 
-// Typechecking props for the DefaultNavbar
 DefaultNavbar.propTypes = {
   brand: PropTypes.string,
   routes: PropTypes.arrayOf(PropTypes.shape).isRequired,
@@ -588,7 +348,7 @@ DefaultNavbar.propTypes = {
   ]),
   sticky: PropTypes.bool,
   relative: PropTypes.bool,
-  center: PropTypes.bool,
+  transparentOverHero: PropTypes.bool,
 };
 
 export default DefaultNavbar;
