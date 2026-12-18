@@ -11,9 +11,10 @@ import MKButton from "components/MKButton";
 import DefaultNavbar from "examples/Navbars/DefaultNavbar";
 import DefaultFooter from "examples/Footers/DefaultFooter";
 import Breadcrumb from "components/Breadcrumb";
+import CostCalculator from "components/CostCalculator";
 import footerRoutes from "footer.routes";
 import { trackWhatsAppClick } from "utils/analytics";
-import bgImage from "assets/images/bg-about-us.jpg";
+import bgImage from "assets/images/bg-about-us.webp";
 
 const priceFaqs = [
   {
@@ -204,8 +205,12 @@ function HargaJasaLasTerbaru2026() {
                 pengiriman, pembongkaran, serta finishing dijelaskan dalam penawaran tertulis.
               </MKTypography>
 
+              <MKTypography variant="h2" mb={2}>
+                Daftar Kisaran Biaya Las Besi per Meter (Kanopi &amp; Pagar)
+              </MKTypography>
+
               <MKTypography variant="h3" mb={2}>
-                Estimasi Kanopi per m²
+                Estimasi Kanopi per m² (Termasuk Alderon RS vs Twinwall)
               </MKTypography>
 
               <MKTypography variant="body1" color="text" mb={2}>
@@ -241,26 +246,10 @@ function HargaJasaLasTerbaru2026() {
                 <tbody>
                   <tr>
                     <td>
-                      <MKTypography variant="body2">Kanopi Baja Ringan + Alderon</MKTypography>
-                    </td>
-                    <td>
-                      <MKTypography variant="body2">Rp 350.000 - Rp 450.000</MKTypography>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <MKTypography variant="body2">Kanopi Hollow + Spandek</MKTypography>
+                      <MKTypography variant="body2">Kanopi Hollow + Spandek / Spandek Pasir</MKTypography>
                     </td>
                     <td>
                       <MKTypography variant="body2">Rp 280.000 - Rp 380.000</MKTypography>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <MKTypography variant="body2">Kanopi Polycarbonate</MKTypography>
-                    </td>
-                    <td>
-                      <MKTypography variant="body2">Rp 450.000 - Rp 600.000</MKTypography>
                     </td>
                   </tr>
                   <tr>
@@ -271,7 +260,68 @@ function HargaJasaLasTerbaru2026() {
                       <MKTypography variant="body2">Rp 300.000 - Rp 400.000</MKTypography>
                     </td>
                   </tr>
+                  <tr>
+                    <td>
+                      <MKTypography variant="body2">Kanopi Baja Ringan + Alderon RS (1 Lapis)</MKTypography>
+                    </td>
+                    <td>
+                      <MKTypography variant="body2">Rp 400.000 - Rp 520.000</MKTypography>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <MKTypography variant="body2">Kanopi Besi Hollow + Alderon Twinwall (2 Lapis Berongga)</MKTypography>
+                    </td>
+                    <td>
+                      <MKTypography variant="body2">Rp 480.000 - Rp 680.000</MKTypography>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <MKTypography variant="body2">Kanopi Polycarbonate / Solarflat</MKTypography>
+                    </td>
+                    <td>
+                      <MKTypography variant="body2">Rp 450.000 - Rp 600.000</MKTypography>
+                    </td>
+                  </tr>
                 </tbody>
+              </MKBox>
+
+              <CostCalculator defaultCategory="kanopi" source="blog_harga_2026" />
+
+              <MKTypography variant="h2" mt={4} mb={2}>
+                Sistem Pembayaran Jasa Las: Borongan, Harian, atau Per Titik
+              </MKTypography>
+              <MKTypography variant="body1" color="text" mb={2}>
+                Selain borongan terima beres (material + tenaga + pasang), biaya las besi di lapangan
+                umumnya menggunakan tiga skema alternatif sesuai jenis pekerjaan:
+              </MKTypography>
+              <MKBox component="ul" sx={{ pl: 3 }} mb={3}>
+                <li>
+                  <MKTypography variant="body1" color="text" mb={1}>
+                    <strong>Borongan Tenaga Saja (Material dari Pemilik):</strong> Kisaran Rp 120.000
+                    – Rp 250.000 per m² tergantung tingkat kerumitan model, jumlah sambungan, dan
+                    finishing cat.
+                  </MKTypography>
+                </li>
+                <li>
+                  <MKTypography variant="body1" color="text" mb={1}>
+                    <strong>Perbaikan Las Panggilan / Per Titik Las:</strong> Cocok untuk las engsel
+                    pagar patah, sambungan railing lepas, atau perbaikan ringan. Biaya dihitung per
+                    paket kunjungan atau jumlah titik las &amp; penggantian komponen. Baca{" "}
+                    <Link to="/blog/harga-las-panggilan-per-titik-dan-perbaikan-pagar">
+                      panduan biaya las panggilan per titik
+                    </Link>
+                    .
+                  </MKTypography>
+                </li>
+                <li>
+                  <MKTypography variant="body1" color="text" mb={1}>
+                    <strong>Borongan Volume Minimum:</strong> Untuk bidang sangat kecil (misalnya di
+                    bawah 6 m²), bengkel las biasanya menawarkan harga paket borongan total agar
+                    biaya material, transportasi, dan pemasangan tetap seimbang.
+                  </MKTypography>
+                </li>
               </MKBox>
 
               <MKTypography variant="h3" mb={2}>

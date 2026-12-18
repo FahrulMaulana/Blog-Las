@@ -251,6 +251,39 @@ function PanduanMemilihAtapKanopi() {
                 </MKBox>
               </MKBox>
 
+              <MKTypography variant="h2" mt={4} mb={2}>
+                Perbedaan Alderon RS (Single Layer) vs Alderon Twinwall (Double Layer)
+              </MKTypography>
+              <MKTypography variant="body1" color="text" mb={2}>
+                Banyak pemilik rumah bingung karena harga kanopi Alderon antar bengkel bisa terpaut
+                Rp 150.000–Rp 250.000/m². Penyebab utamanya adalah perbedaan dua seri Alderon:
+              </MKTypography>
+              <MKBox component="ul" sx={{ pl: 3, mb: 3 }}>
+                <li>
+                  <MKTypography variant="body1" color="text" mb={1}>
+                    <strong>Alderon RS (Single Layer / 1 Lapis, tebal ±1,2 mm):</strong> Lebih tipis
+                    dan ringan, tahan karat dibanding seng, dengan anggaran lebih hemat (kisaran
+                    terpasang Rp 400.000–Rp 520.000/m² tergantung rangka). Peredaman panas dan suara
+                    hujannya di bawah versi Twinwall.
+                  </MKTypography>
+                </li>
+                <li>
+                  <MKTypography variant="body1" color="text" mb={1}>
+                    <strong>Alderon Twinwall (Double Layer Berongga, tebal ±10 mm):</strong> Memiliki
+                    rongga udara di dalam lembaran uPVC sehingga jauh lebih adem saat siang terik dan
+                    senyap saat hujan deras (kisaran terpasang Rp 480.000–Rp 680.000/m² dengan rangka
+                    besi hollow).
+                  </MKTypography>
+                </li>
+              </MKBox>
+              <MKTypography variant="body1" color="text" mb={3}>
+                Ingin melihat hitungan total untuk ukuran carport rumah standar? Baca{" "}
+                <Link to="/blog/biaya-pasang-kanopi-carport-3x5-meter">
+                  simulasi biaya pasang kanopi carport 3×5 meter (15 m²)
+                </Link>
+                .
+              </MKTypography>
+
               <MKTypography variant="h3" mt={4} mb={2}>
                 Memilih Rangka: Besi Hollow Galvanis vs Baja Ringan
               </MKTypography>

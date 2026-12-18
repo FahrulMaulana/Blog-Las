@@ -35,6 +35,16 @@
         <priority>0.9</priority>
     </url>
     <url>
+        <loc>https://indianjayalas.com/las-railing-tangga</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://indianjayalas.com/kusen-aluminium</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
         <loc>https://indianjayalas.com/blog</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
@@ -56,6 +66,26 @@
     </url>
     <url>
         <loc>https://indianjayalas.com/blog/cara-menghitung-biaya-las-dan-persiapan-survei</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://indianjayalas.com/blog/biaya-pasang-kanopi-carport-3x5-meter</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://indianjayalas.com/blog/model-pagar-besi-minimalis-laser-cutting-woodplank</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://indianjayalas.com/blog/perbedaan-stainless-201-dan-304-untuk-pagar-railing</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://indianjayalas.com/blog/harga-las-panggilan-per-titik-dan-perbaikan-pagar</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>

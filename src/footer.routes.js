@@ -27,11 +27,11 @@ export default {
       items: [
         { name: "Kanopi", route: "/las-kanopi" },
         { name: "Pagar", route: "/las-pagar" },
-        { name: "Tangga", href: "/#portfolio" },
+        { name: "Tangga", route: "/las-railing-tangga" },
         { name: "Teralis", route: "/las-tralis" },
-        { name: "Kusen Alumunium", href: "/#kontak" },
-        // { name: "bits & snippets", href: "https://www.creative-tim.com/bits" },
-        // { name: "affiliate program", href: "https://www.creative-tim.com/affiliates/new" },
+        { name: "Kusen Alumunium", route: "/kusen-aluminium" },
+        { name: "Las Stainless", route: "/las-stainless" },
+        { name: "Las Panggilan", route: "/las-panggilan" },
       ],
     },
     {

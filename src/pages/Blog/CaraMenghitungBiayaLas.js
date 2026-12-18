@@ -11,6 +11,7 @@ import MKButton from "components/MKButton";
 import DefaultNavbar from "examples/Navbars/DefaultNavbar";
 import DefaultFooter from "examples/Footers/DefaultFooter";
 import Breadcrumb from "components/Breadcrumb";
+import CostCalculator from "components/CostCalculator";
 import footerRoutes from "footer.routes";
 import { trackWhatsAppClick } from "utils/analytics";
 import heroImg from "assets/images/las.webp";
@@ -232,6 +233,8 @@ function CaraMenghitungBiayaLas() {
                   </MKBox>
                 </Grid>
               </Grid>
+
+              <CostCalculator defaultCategory="kanopi" source="blog_cara_hitung" />
 
               <MKTypography variant="h3" mt={4} mb={2}>
                 Checklist 5 Data Sebelum Menghubungi Bengkel Las

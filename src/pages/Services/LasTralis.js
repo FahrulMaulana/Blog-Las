@@ -11,9 +11,36 @@ import MKButton from "components/MKButton";
 import DefaultNavbar from "examples/Navbars/DefaultNavbar";
 import DefaultFooter from "examples/Footers/DefaultFooter";
 import Breadcrumb from "components/Breadcrumb";
+import ProjectGallery from "components/ProjectGallery";
+import FaqSection from "components/FaqSection";
 import footerRoutes from "footer.routes";
 import { trackWhatsAppClick } from "utils/analytics";
-import bgImage from "assets/images/teralis/teralis4.jpg";
+import bgImage from "assets/images/teralis/teralis4.webp";
+import teralis1 from "assets/images/teralis/teralis.webp";
+import teralis2 from "assets/images/teralis/teralis2.webp";
+import teralis3 from "assets/images/teralis/teralis3.webp";
+
+const tralisGallery = [
+  { src: teralis1, alt: "Tralis jendela minimalis besi nako Depok", caption: "Tralis Jendela Minimalis" },
+  { src: teralis2, alt: "Pintu pengaman tralis kawat nyamuk Pamulang", caption: "Pintu Pengaman Tralis" },
+  { src: teralis3, alt: "Tralis jendela motif klasik modern BSD", caption: "Tralis Motif Custom" },
+  { src: bgImage, alt: "Pemasangan tralis jendela rumah Ciputat", caption: "Finishing Rapi & Presisi" },
+];
+
+const tralisFaqs = [
+  {
+    q: "Material besi apa yang umum dipakai untuk tralis jendela rumah?",
+    a: "Tralis jendela umumnya dibuat dari besi nako (kotak padat 10–12 mm), besi strip, atau besi hollow kecil yang disesuaikan dengan jenis kusen kayu maupun aluminium.",
+  },
+  {
+    q: "Apakah tralis bisa dipasang pada kusen aluminium tanpa merusak bingkai?",
+    a: "Bisa. Saat survei lokasi kami memeriksa profil kusen aluminium, arah bukaan jendela, dan titik dudukan sekrup atau tembok agar tralis terpasang kuat tanpa menghalangi handle jendela.",
+  },
+  {
+    q: "Apakah bisa memesan pintu pengaman tralis sekaligus kasa nyamuk?",
+    a: "Bisa. Pintu dobel pengaman dengan kasa nyamuk baja/aluminium dapat dibuat custom mengikuti ukuran pintu utama atau pintu samping rumah Anda.",
+  },
+];
 
 function LasTralis() {
   const handleWhatsApp = () => {
@@ -383,6 +410,13 @@ function LasTralis() {
                   </Grid>
                 ))}
               </Grid>
+              <ProjectGallery
+                title="Galeri Hasil Pembuatan Tralis"
+                subtitle="Contoh tralis jendela minimalis, motif custom, dan pintu pengaman rumah."
+                items={tralisGallery}
+              />
+
+              <FaqSection title="Pertanyaan Umum Jasa Las Tralis" items={tralisFaqs} />
             </Grid>
 
             <Grid item xs={12} lg={4}>

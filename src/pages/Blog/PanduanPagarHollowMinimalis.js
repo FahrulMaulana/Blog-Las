@@ -246,6 +246,58 @@ function PanduanPagarHollowMinimalis() {
                 </MKBox>
               </MKBox>
 
+              <MKTypography variant="h2" mt={4} mb={2}>
+                Besi Hollow &ldquo;Full&rdquo; vs &ldquo;Banci&rdquo; &amp; Cara Menghitung Kebutuhan Batang
+              </MKTypography>
+              <MKTypography variant="body1" color="text" mb={2}>
+                Saat membandingkan penawaran pagar besi hollow galvanis, istilah <strong>full</strong>{" "}
+                dan <strong>banci (toleransi)</strong> sangat menentukan kekokohan jangka panjang.
+                Besi hollow 40×60 berlabel 1,4 mm &ldquo;banci&rdquo; bisa saja memiliki ketebalan
+                aktual hanya 1,0–1,1 mm, sehingga mudah penyok saat dilas dan berisiko melendut pada
+                pintu sliding bentang lebar. Mintalah kejelasan ketebalan aktual (toleransi wajar ≤
+                0,1–0,2 mm) sebelum pengerjaan.
+              </MKTypography>
+
+              <MKTypography variant="h3" mt={3} mb={2}>
+                Cara Menghitung Kebutuhan Besi Hollow untuk Pagar (Simulasi 4 m × 1,5 m)
+              </MKTypography>
+              <MKTypography variant="body1" color="text" mb={2}>
+                Panjang standar 1 batang besi hollow di toko material Indonesia adalah{" "}
+                <strong>6 meter</strong>. Berikut contoh perkiraan kebutuhan untuk pagar minimalis
+                lebar 4 meter × tinggi 1,5 meter (jarak antar kisi 8–10 cm):
+              </MKTypography>
+              <MKBox component="ul" sx={{ pl: 3, mb: 3 }}>
+                <li>
+                  <MKTypography variant="body1" color="text" mb={1}>
+                    <strong>Rangka Utama (Hollow 40×60 atau 40×40):</strong> Keliling 2 daun pintu
+                    atau 1 bidang sliding = 2 × (4 m + 1,5 m) + tulangan tengah ≈ 14–16 meter →{" "}
+                    <strong>3 batang (6 m)</strong> termasuk cadangan potongan.
+                  </MKTypography>
+                </li>
+                <li>
+                  <MKTypography variant="body1" color="text" mb={1}>
+                    <strong>Kisi-Kisi / Jari-Jari Vertikal (Hollow 20×40):</strong> Lebar 400 cm
+                    dibagi jarak as 10 cm ≈ 38–40 bilah × tinggi 1,42 m ≈ 55–57 meter →{" "}
+                    <strong>10 batang (6 m)</strong> (sudah memperhitungkan sisa potongan / waste).
+                  </MKTypography>
+                </li>
+                <li>
+                  <MKTypography variant="body1" color="text" mb={1}>
+                    <strong>Komponen Pendukung:</strong> Rel besi siku + as bulat (untuk sliding),
+                    roda bearing, engsel bubut (untuk swing/lipat), grendel, rumah kunci, cat epoxy
+                    antikarat, dan cat finish.
+                  </MKTypography>
+                </li>
+              </MKBox>
+
+              <MKTypography variant="body1" color="text" mb={3}>
+                Tertarik kombinasi modern yang sedang tren? Lihat{" "}
+                <Link to="/blog/model-pagar-besi-minimalis-laser-cutting-woodplank">
+                  panduan model pagar laser cutting &amp; kombinasi woodplank GRC
+                </Link>
+                .
+              </MKTypography>
+
               <MKTypography variant="h3" mt={4} mb={2}>
                 Finishing Cat yang Menentukan Keawetan Pagar Outdoor
               </MKTypography>

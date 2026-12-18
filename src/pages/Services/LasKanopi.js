@@ -11,11 +11,39 @@ import MKButton from "components/MKButton";
 import DefaultNavbar from "examples/Navbars/DefaultNavbar";
 import DefaultFooter from "examples/Footers/DefaultFooter";
 import Breadcrumb from "components/Breadcrumb";
+import CostCalculator from "components/CostCalculator";
+import ProjectGallery from "components/ProjectGallery";
+import FaqSection from "components/FaqSection";
 import footerRoutes from "footer.routes";
 import { trackWhatsAppClick } from "utils/analytics";
 
-// Images
-import kanopiImage from "assets/images/kanopi11.jpg";
+// Images (WebP)
+import kanopiImage from "assets/images/kanopi11.webp";
+import kanopi2 from "assets/images/kanopi12.webp";
+import kanopi3 from "assets/images/kanopi13.webp";
+import kanopi4 from "assets/images/kanopi14.webp";
+
+const kanopiGallery = [
+  { src: kanopiImage, alt: "Pemasangan kanopi rangka besi hollow minimalis Depok", caption: "Kanopi Hollow Minimalis" },
+  { src: kanopi2, alt: "Kanopi carport rumah atap spandek dan alderon Tangsel", caption: "Kanopi Carport Rumah" },
+  { src: kanopi3, alt: "Rangka kanopi teras besi hollow galvanis Pamulang", caption: "Rangka Besi Galvanis" },
+  { src: kanopi4, alt: "Hasil akhir pemasangan kanopi modern BSD Ciputat", caption: "Finishing Rapi & Presisi" },
+];
+
+const kanopiFaqs = [
+  {
+    q: "Berapa kisaran biaya pasang kanopi per m² di Depok dan Tangerang Selatan?",
+    a: "Kisaran estimasi kanopi mulai Rp 280.000–Rp 380.000/m² untuk hollow + spandek, Rp 400.000–Rp 520.000/m² untuk Alderon RS, dan Rp 480.000–Rp 680.000/m² untuk Alderon Twinwall. Biaya final dikonfirmasi setelah survei pengukuran.",
+  },
+  {
+    q: "Apa bedanya atap Alderon RS dan Alderon Twinwall untuk kanopi carport?",
+    a: "Alderon RS adalah lembaran uPVC satu lapis yang lebih ekonomis, sedangkan Alderon Twinwall berlapis ganda berongga sehingga lebih efektif meredam panas matahari dan suara hujan deras.",
+  },
+  {
+    q: "Berapa lama estimasi proses fabrikasi dan pemasangan kanopi?",
+    a: "Waktu pengerjaan bergantung pada luas bidang, ketersediaan material, dan antrean workshop di Pondok Petir. Jadwal fabrikasi dan tanggal pemasangan disepakati secara tertulis setelah survei.",
+  },
+];
 
 function LasKanopi() {
   const handleWhatsApp = () => {
@@ -372,6 +400,16 @@ function LasKanopi() {
                 Konfirmasikan apakah pembongkaran, pengiriman, dan pemasangan termasuk.
               </MKTypography>
 
+              <CostCalculator defaultCategory="kanopi" source="service_las_kanopi" />
+
+              <ProjectGallery
+                title="Galeri Hasil Pemasangan Kanopi"
+                subtitle="Dokumentasi beberapa proyek kanopi carport dan teras dari workshop Pondok Petir, Bojongsari."
+                items={kanopiGallery}
+              />
+
+              <FaqSection title="Pertanyaan Umum Jasa Las Kanopi" items={kanopiFaqs} />
+
               <MKTypography variant="h3" mt={4} mb={2}>
                 Area Layanan Las Kanopi
               </MKTypography>
@@ -493,12 +531,14 @@ function LasKanopi() {
 
           {/* Layanan Lainnya - Internal Links */}
           <MKBox py={4} mt={4}>
-            <MKTypography variant="h3" mb={2}>Layanan Lainnya</MKTypography>
+            <MKTypography variant="h3" mb={2}>Layanan &amp; Panduan Lainnya</MKTypography>
             <Grid container spacing={2}>
-              <Grid item xs={6} md={3}><MKTypography component={Link} to="/las-pagar" color="info" variant="body2">Jasa Las Pagar</MKTypography></Grid>
-              <Grid item xs={6} md={3}><MKTypography component={Link} to="/las-tralis" color="info" variant="body2">Jasa Las Tralis</MKTypography></Grid>
-              <Grid item xs={6} md={3}><MKTypography component={Link} to="/las-stainless" color="info" variant="body2">Jasa Las Stainless</MKTypography></Grid>
-              <Grid item xs={6} md={3}><MKTypography component={Link} to="/las-panggilan" color="info" variant="body2">Jasa Las Panggilan</MKTypography></Grid>
+              <Grid item xs={6} md={4}><MKTypography component={Link} to="/las-pagar" color="info" variant="body2">Jasa Las Pagar</MKTypography></Grid>
+              <Grid item xs={6} md={4}><MKTypography component={Link} to="/las-tralis" color="info" variant="body2">Jasa Las Tralis</MKTypography></Grid>
+              <Grid item xs={6} md={4}><MKTypography component={Link} to="/las-stainless" color="info" variant="body2">Jasa Las Stainless</MKTypography></Grid>
+              <Grid item xs={6} md={4}><MKTypography component={Link} to="/las-railing-tangga" color="info" variant="body2">Jasa Tangga &amp; Railing</MKTypography></Grid>
+              <Grid item xs={6} md={4}><MKTypography component={Link} to="/kusen-aluminium" color="info" variant="body2">Kusen Aluminium</MKTypography></Grid>
+              <Grid item xs={6} md={4}><MKTypography component={Link} to="/blog/biaya-pasang-kanopi-carport-3x5-meter" color="info" variant="body2">Simulasi Biaya Carport 3×5 m</MKTypography></Grid>
             </Grid>
           </MKBox>
         </Container>

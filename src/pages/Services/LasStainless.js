@@ -11,9 +11,36 @@ import MKButton from "components/MKButton";
 import DefaultNavbar from "examples/Navbars/DefaultNavbar";
 import DefaultFooter from "examples/Footers/DefaultFooter";
 import Breadcrumb from "components/Breadcrumb";
+import ProjectGallery from "components/ProjectGallery";
+import FaqSection from "components/FaqSection";
 import footerRoutes from "footer.routes";
 import { trackWhatsAppClick } from "utils/analytics";
-import bgImage from "assets/images/kusen/kusen3.jpg";
+import bgImage from "assets/images/kusen/kusen3.webp";
+import tangga1 from "assets/images/tangga/tangga1.webp";
+import tangga2 from "assets/images/tangga/tangga2.webp";
+import tangga3 from "assets/images/tangga/tangga3.webp";
+
+const stainlessGallery = [
+  { src: tangga1, alt: "Railing tangga stainless steel minimalis Depok", caption: "Railing Tangga Minimalis" },
+  { src: tangga2, alt: "Pemasangan railing balkon dan pegangan tangga Tangsel", caption: "Railing Balkon & Tangga" },
+  { src: tangga3, alt: "Konstruksi tangga besi dan stainless BSD Ciputat", caption: "Konstruksi Presisi" },
+  { src: bgImage, alt: "Finishing konstruksi logam dan kusen Indian Jaya Las", caption: "Finishing Bersih & Rapi" },
+];
+
+const stainlessFaqs = [
+  {
+    q: "Apa perbedaan stainless steel grade 201 dan grade 304?",
+    a: "Grade 201 cocok untuk penggunaan indoor atau area terlindung dengan anggaran lebih hemat, sedangkan grade 304 memiliki kandungan nikel lebih tinggi sehingga lebih tahan terhadap kelembapan dan paparan luar ruangan.",
+  },
+  {
+    q: "Apakah Indian Jaya Las mengerjakan railing tangga dan balkon stainless?",
+    a: "Ya, kami melayani pembuatan pagar stainless, railing tangga, railing balkon, serta kanopi rangka stainless dengan pilihan finishing kilap (mirror) maupun doff (hairline). Lihat juga halaman khusus Tangga & Railing.",
+  },
+  {
+    q: "Bagaimana cara perawatan permukaan stainless agar tetap bersih?",
+    a: "Bersihkan secara berkala dari debu dan cipratan air hujan memakai kain lembut, lalu keringkan. Untuk panduan lengkap memilih grade, baca artikel perbedaan stainless 201 dan 304 di blog kami.",
+  },
+];
 
 function LasStainless() {
   const handleWhatsApp = () => {
@@ -383,6 +410,13 @@ function LasStainless() {
                   </Grid>
                 ))}
               </Grid>
+              <ProjectGallery
+                title="Galeri Railing &amp; Konstruksi Stainless"
+                subtitle="Contoh pengerjaan railing tangga, balkon, dan konstruksi logam dari workshop Pondok Petir."
+                items={stainlessGallery}
+              />
+
+              <FaqSection title="Pertanyaan Umum Jasa Las Stainless" items={stainlessFaqs} />
             </Grid>
 
             <Grid item xs={12} lg={4}>

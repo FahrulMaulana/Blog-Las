@@ -11,9 +11,36 @@ import MKButton from "components/MKButton";
 import DefaultNavbar from "examples/Navbars/DefaultNavbar";
 import DefaultFooter from "examples/Footers/DefaultFooter";
 import Breadcrumb from "components/Breadcrumb";
+import ProjectGallery from "components/ProjectGallery";
+import FaqSection from "components/FaqSection";
 import footerRoutes from "footer.routes";
 import { trackWhatsAppClick } from "utils/analytics";
-import lasImage from "assets/images/las.jpg";
+import lasImage from "assets/images/las.webp";
+import lasElektroda from "assets/images/Las-Elektroda.webp";
+import pagar2 from "assets/images/pagar/paga2.webp";
+import kanopi1 from "assets/images/kanopi11.webp";
+
+const panggilanGallery = [
+  { src: lasImage, alt: "Tukang las panggilan perbaikan besi di Depok dan Pamulang", caption: "Pengelasan di Lokasi" },
+  { src: lasElektroda, alt: "Proses las sambungan engsel pagar dan rangka kanopi", caption: "Perbaikan Sambungan Las" },
+  { src: pagar2, alt: "Servis engsel pagar turun dan ganti roda sliding", caption: "Servis Pagar & Roda" },
+  { src: kanopi1, alt: "Perbaikan kebocoran atap dan rangka kanopi rumah", caption: "Perbaikan Rangka Kanopi" },
+];
+
+const panggilanFaqs = [
+  {
+    q: "Jenis perbaikan apa saja yang bisa ditangani tukang las panggilan?",
+    a: "Kami melayani perbaikan engsel pagar patah atau turun, ganti roda dan rel pagar sliding macet, las sambungan tralis lepas, perkuatan rangka kanopi, hingga penggantian lembaran atap bocor.",
+  },
+  {
+    q: "Bagaimana cara menghitung biaya las panggilan ke rumah?",
+    a: "Biaya perbaikan disesuaikan dengan jenis kerusakan, jumlah titik las, kebutuhan material/komponen pengganti (engsel, roda, besi tambahan), serta jarak lokasi dari workshop Pondok Petir. Kirim foto kerusakan ke WhatsApp untuk kisaran awal.",
+  },
+  {
+    q: "Apakah perlu menyediakan listrik sendiri di lokasi saat las panggilan?",
+    a: "Ya, informasikan daya listrik rumah yang tersedia (minimal 900–1300 VA untuk trafo las inverter portable) agar tim membawa perlengkapan yang sesuai saat kunjungan.",
+  },
+];
 
 function LasPanggilan() {
   const handleWhatsApp = () => {
@@ -375,6 +402,13 @@ function LasPanggilan() {
                   </MKTypography>
                 </li>
               </MKBox>
+              <ProjectGallery
+                title="Dokumentasi Pekerjaan Las Panggilan"
+                subtitle="Perbaikan pagar, engsel, roda sliding, tralis, dan rangka kanopi langsung di lokasi."
+                items={panggilanGallery}
+              />
+
+              <FaqSection title="Pertanyaan Umum Jasa Las Panggilan" items={panggilanFaqs} />
             </Grid>
 
             <Grid item xs={12} lg={4}>

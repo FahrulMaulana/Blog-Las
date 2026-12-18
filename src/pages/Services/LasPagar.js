@@ -11,11 +11,39 @@ import MKButton from "components/MKButton";
 import DefaultNavbar from "examples/Navbars/DefaultNavbar";
 import DefaultFooter from "examples/Footers/DefaultFooter";
 import Breadcrumb from "components/Breadcrumb";
+import CostCalculator from "components/CostCalculator";
+import ProjectGallery from "components/ProjectGallery";
+import FaqSection from "components/FaqSection";
 import footerRoutes from "footer.routes";
 import { trackWhatsAppClick } from "utils/analytics";
 
-// Images
+// Images (WebP)
 import pagarImage from "assets/images/pagar/pagar1.webp";
+import pagar4 from "assets/images/pagar/pagar4.webp";
+import pagar5 from "assets/images/pagar/pagar5.webp";
+import pagar7 from "assets/images/pagar/pagar7.webp";
+
+const pagarGallery = [
+  { src: pagarImage, alt: "Pagar besi hollow minimalis modern Depok", caption: "Pagar Minimalis Hollow" },
+  { src: pagar4, alt: "Pagar sliding geser rumah cluster Pamulang BSD", caption: "Pagar Sliding Besi" },
+  { src: pagar5, alt: "Pagar besi kombinasi garis vertikal Ciputat", caption: "Motif Garis Vertikal" },
+  { src: pagar7, alt: "Pembuatan pagar rumah custom workshop Pondok Petir", caption: "Finishing Cat Semprot" },
+];
+
+const pagarFaqs = [
+  {
+    q: "Berapa ketebalan besi hollow yang disarankan untuk pagar rumah?",
+    a: "Untuk rangka luar (frame) disarankan ketebalan 1,4 mm hingga 1,8 mm agar pintu stabil, sementara kisi-kisi atau jari-jari umumnya menggunakan ketebalan 1,2 mm hingga 1,4 mm.",
+  },
+  {
+    q: "Apakah bisa memesan pagar kombinasi woodplank, GRC, atau laser cutting?",
+    a: "Bisa. Kirim contoh referensi desain beserta lebar bukaan dan tinggi pagar ke WhatsApp untuk membahas pilihan rangka, motif plat, sistem rel atau engsel, serta estimasi biaya setelah survei.",
+  },
+  {
+    q: "Bagaimana cara membandingkan penawaran pagar antar bengkel las?",
+    a: "Pastikan satuan ukur sama (m² bidang vs meter lari), ukuran profil hollow (misal 40×60 vs 20×40), jenis besi (galvanis vs hitam), ketebalan aktual, serta kelengkapan rel, roda, kunci, dan cat dasar antikarat.",
+  },
+];
 
 function LasPagar() {
   const handleWhatsApp = () => {
@@ -376,6 +404,15 @@ function LasPagar() {
                   </Grid>
                 ))}
               </Grid>
+              <CostCalculator defaultCategory="pagar" source="service_las_pagar" />
+
+              <ProjectGallery
+                title="Galeri Hasil Pembuatan Pagar"
+                subtitle="Contoh pagar besi hollow minimalis, sliding, dan custom yang dikerjakan tim Indian Jaya Las."
+                items={pagarGallery}
+              />
+
+              <FaqSection title="Pertanyaan Umum Jasa Las Pagar" items={pagarFaqs} />
             </Grid>
 
             <Grid item xs={12} lg={4}>

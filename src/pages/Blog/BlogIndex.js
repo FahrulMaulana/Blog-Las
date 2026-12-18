@@ -13,44 +13,84 @@ import Breadcrumb from "components/Breadcrumb";
 import footerRoutes from "footer.routes";
 import bgImage from "assets/images/bg-about-us.webp";
 import kanopiImg from "assets/images/kanopi11.webp";
+import kanopi2Img from "assets/images/kanopi12.webp";
 import pagarImg from "assets/images/pagar/pagar1.webp";
+import pagar4Img from "assets/images/pagar/pagar4.webp";
+import tanggaImg from "assets/images/tangga/tangga1.webp";
+import lasElektrodaImg from "assets/images/Las-Elektroda.webp";
 import lasImg from "assets/images/las.webp";
 
 const articles = [
   {
     slug: "harga-jasa-las-terbaru-2026",
     category: "Estimasi Biaya",
-    title: "Estimasi Biaya Jasa Las: Satuan dan Spesifikasi",
+    title: "Biaya Las Besi & Harga Kanopi, Pagar per Meter 2026",
     excerpt:
-      "Kisaran anggaran kanopi dan pagar, perbedaan m dengan m², serta informasi yang perlu disiapkan untuk meminta penawaran.",
-    date: "9 Januari 2026",
+      "Kisaran biaya las besi 2026: kanopi mulai Rp 280rb/m², pagar hollow Rp 250rb/m², borongan tenaga, dan kalkulator simulasi.",
+    date: "18 Desember 2026",
     image: bgImage,
+  },
+  {
+    slug: "biaya-pasang-kanopi-carport-3x5-meter",
+    category: "Simulasi Carport",
+    title: "Biaya Pasang Kanopi Carport 3×5 Meter (15 m²): Simulasi Lengkap",
+    excerpt:
+      "Rincian total anggaran carport standar 1 mobil untuk atap spandek, Alderon RS, Alderon Twinwall, dan polycarbonate.",
+    date: "18 Desember 2026",
+    image: kanopi2Img,
   },
   {
     slug: "panduan-memilih-atap-kanopi-alderon-spandek-polycarbonate",
     category: "Panduan Kanopi",
-    title: "Panduan Memilih Atap Kanopi: Alderon, Spandek, atau Polycarbonate?",
+    title: "Atap Kanopi Alderon vs Spandek vs Polycarbonate: Mana Lebih Awet?",
     excerpt:
-      "Bandingkan peredam panas, suara hujan, kebutuhan cahaya, dan kecocokan rangka hollow galvanis vs baja ringan.",
-    date: "4 Desember 2026",
+      "Bandingkan Alderon RS vs Twinwall, spandek pasir & polycarbonate: redam panas, suara hujan, dan rangka hollow vs baja ringan.",
+    date: "18 Desember 2026",
     image: kanopiImg,
   },
   {
     slug: "panduan-memilih-pagar-besi-hollow-galvanis-minimalis",
     category: "Panduan Pagar",
-    title: "Panduan Memilih Pagar Besi Minimalis: Ukuran Hollow & Finishing",
+    title: "Ukuran & Jenis Besi Hollow Galvanis untuk Pagar Minimalis (Tabel mm)",
     excerpt:
-      "Ketahui ukuran profil 40×60 vs 20×40, ketebalan ideal dalam milimeter, keunggulan galvanis, serta cat dasar anti karat.",
-    date: "4 Desember 2026",
+      "Ketahui ukuran profil 40×60 vs 20×40, besi full vs banci, cara hitung jumlah batang, dan tips cat dasar antikarat.",
+    date: "18 Desember 2026",
     image: pagarImg,
+  },
+  {
+    slug: "model-pagar-besi-minimalis-laser-cutting-woodplank",
+    category: "Inspirasi Pagar",
+    title: "Model Pagar Besi Minimalis 2026: Laser Cutting, Woodplank & Industrial",
+    excerpt:
+      "Perbandingan 4 tren pagar modern 2026: plat laser cutting CNC, kombinasi woodplank GRC, expanded metal, dan kisi hollow.",
+    date: "18 Desember 2026",
+    image: pagar4Img,
+  },
+  {
+    slug: "perbedaan-stainless-201-dan-304-untuk-pagar-railing",
+    category: "Panduan Stainless",
+    title: "Perbedaan Stainless 201 dan 304 untuk Pagar & Railing",
+    excerpt:
+      "Pahami ketahanan korosi, harga, finishing mirror vs hairline, dan rekomendasi pemakaian indoor vs outdoor.",
+    date: "18 Desember 2026",
+    image: tanggaImg,
+  },
+  {
+    slug: "harga-las-panggilan-per-titik-dan-perbaikan-pagar",
+    category: "Las Panggilan",
+    title: "Harga Las Panggilan per Titik & Biaya Perbaikan Pagar / Kanopi",
+    excerpt:
+      "Kisaran biaya servis engsel pagar turun, ganti roda sliding macet, dan kapan sebaiknya servis vs ganti baru.",
+    date: "18 Desember 2026",
+    image: lasElektrodaImg,
   },
   {
     slug: "cara-menghitung-biaya-las-dan-persiapan-survei",
     category: "Tips Survei",
-    title: "Cara Menghitung Luas Kanopi & Pagar serta Checklist Survei Las",
+    title: "Cara Hitung Biaya Las & Luas Kanopi/Pagar (m² vs Meter Lari)",
     excerpt:
-      "Simulasi rumus m² vs meter lari serta 5 data penting yang sebaiknya disiapkan sebelum menghubungi bengkel las.",
-    date: "4 Desember 2026",
+      "Rumus praktis m² vs meter lari, kalkulator estimasi cepat, dan 5 checklist wajib sebelum survei bengkel las.",
+    date: "18 Desember 2026",
     image: lasImg,
   },
 ];

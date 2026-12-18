@@ -37,11 +37,17 @@ const LasPagar = lazy(() => import("pages/Services/LasPagar"));
 const LasTralis = lazy(() => import("pages/Services/LasTralis"));
 const LasStainless = lazy(() => import("pages/Services/LasStainless"));
 const LasPanggilan = lazy(() => import("pages/Services/LasPanggilan"));
+const LasRailingTangga = lazy(() => import("pages/Services/LasRailingTangga"));
+const KusenAluminium = lazy(() => import("pages/Services/KusenAluminium"));
 const BlogIndex = lazy(() => import("pages/Blog/BlogIndex"));
 const HargaJasaLasTerbaru2026 = lazy(() => import("pages/Blog/HargaJasaLasTerbaru2026"));
 const PanduanMemilihAtapKanopi = lazy(() => import("pages/Blog/PanduanMemilihAtapKanopi"));
 const PanduanPagarHollowMinimalis = lazy(() => import("pages/Blog/PanduanPagarHollowMinimalis"));
 const CaraMenghitungBiayaLas = lazy(() => import("pages/Blog/CaraMenghitungBiayaLas"));
+const BiayaKanopiCarport3x5 = lazy(() => import("pages/Blog/BiayaKanopiCarport3x5"));
+const ModelPagarLaserCuttingWoodplank = lazy(() => import("pages/Blog/ModelPagarLaserCuttingWoodplank"));
+const PerbedaanStainless201Vs304 = lazy(() => import("pages/Blog/PerbedaanStainless201Vs304"));
+const HargaLasPanggilanPerTitik = lazy(() => import("pages/Blog/HargaLasPanggilanPerTitik"));
 const LocationPage = lazy(() => import("pages/Locations/LocationPage"));
 
 // Material Kit 2 React routes
@@ -99,6 +105,8 @@ export default function App() {
               <Route path="/las-tralis" element={<LasTralis />} />
               <Route path="/las-stainless" element={<LasStainless />} />
               <Route path="/las-panggilan" element={<LasPanggilan />} />
+              <Route path="/las-railing-tangga" element={<LasRailingTangga />} />
+              <Route path="/kusen-aluminium" element={<KusenAluminium />} />
               <Route path="/blog" element={<BlogIndex />} />
               <Route
                 path="/blog/harga-jasa-las-terbaru-2026"
@@ -115,6 +123,22 @@ export default function App() {
               <Route
                 path="/blog/cara-menghitung-biaya-las-dan-persiapan-survei"
                 element={<CaraMenghitungBiayaLas />}
+              />
+              <Route
+                path="/blog/biaya-pasang-kanopi-carport-3x5-meter"
+                element={<BiayaKanopiCarport3x5 />}
+              />
+              <Route
+                path="/blog/model-pagar-besi-minimalis-laser-cutting-woodplank"
+                element={<ModelPagarLaserCuttingWoodplank />}
+              />
+              <Route
+                path="/blog/perbedaan-stainless-201-dan-304-untuk-pagar-railing"
+                element={<PerbedaanStainless201Vs304 />}
+              />
+              <Route
+                path="/blog/harga-las-panggilan-per-titik-dan-perbaikan-pagar"
+                element={<HargaLasPanggilanPerTitik />}
               />
               <Route
                 path="/:locationSlug"
