@@ -12,6 +12,7 @@ import DefaultNavbar from "examples/Navbars/DefaultNavbar";
 import DefaultFooter from "examples/Footers/DefaultFooter";
 import Breadcrumb from "components/Breadcrumb";
 import footerRoutes from "footer.routes";
+import { trackWhatsAppClick } from "utils/analytics";
 
 const locationData = {
   depok: {
@@ -101,15 +102,15 @@ function LocationPage() {
   if (!data) return <Navigate to="/" />;
 
   const handleWhatsApp = () => {
-    if (typeof window.gtag === "function") window.gtag("event", "whatsapp_click", { event_category: "conversion" });
+    trackWhatsAppClick(`location_${data.slug}`);
     window.open(
       `https://wa.me/6281212154019?text=Halo, saya dari ${data.name} ingin konsultasi jasa las`,
       "_blank"
     );
   };
 
-  const title = `Jasa Las ${data.name} - Kanopi, Pagar, Tralis | Indian Jaya`;
-  const metaDesc = `Jasa las untuk area ${data.name} dari workshop Pondok Petir, Bojongsari. Bahas kanopi, pagar, tralis, biaya, dan jadwal survei melalui WhatsApp.`;
+  const title = `Bengkel & Jasa Las ${data.name} — Kanopi, Pagar, Tralis | Indian Jaya`;
+  const metaDesc = `Bengkel las melayani ${data.name} untuk kanopi, pagar minimalis, tralis & stainless dari workshop Pondok Petir. Cek estimasi & jadwal survei via WA 0812-1215-4019.`;
 
   return (
     <>

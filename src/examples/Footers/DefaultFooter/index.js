@@ -5,6 +5,7 @@ import Grid from "@mui/material/Grid";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import MKBox from "components/MKBox";
 import MKTypography from "components/MKTypography";
+import { trackWhatsAppClick, trackMapsClick } from "utils/analytics";
 
 const serviceHubs = [
   { name: "DEPOK", route: "/jasa-las-depok" },
@@ -127,6 +128,7 @@ function DefaultFooter({ content }) {
             href="https://wa.me/6281212154019?text=Halo,%20saya%20ingin%20konsultasi%20jasa%20las"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick("footer_cta_wa")}
             sx={{
               display: "inline-flex",
               alignItems: "center",
@@ -182,6 +184,10 @@ function DefaultFooter({ content }) {
                         href={href}
                         target={href.startsWith("/") ? undefined : "_blank"}
                         rel={href.startsWith("/") ? undefined : "noopener noreferrer"}
+                        onClick={() => {
+                          if (href.includes("wa.me")) trackWhatsAppClick("footer_menu_wa");
+                          else if (href.includes("google.com/maps")) trackMapsClick("footer_menu_maps");
+                        }}
                         sx={{
                           fontFamily: '"Plus Jakarta Sans", sans-serif',
                           fontSize: "0.9rem",

@@ -32,6 +32,7 @@ const BuiltByDevelopers = lazy(() => import("./components/BuiltByDevelopers"));
 
 // Routes
 import footerRoutes from "footer.routes";
+import { trackWhatsAppClick, trackPhoneClick, trackMapsClick } from "utils/analytics";
 
 // Images
 import bgImage from "assets/images/las.webp";
@@ -632,7 +633,9 @@ function Presentation() {
                       target={currentSlide.external ? "_blank" : undefined}
                       rel={currentSlide.external ? "noopener noreferrer" : undefined}
                       onClick={(e) => {
-                        if (!currentSlide.external && currentSlide.ctaHref === "#portfolio") {
+                        if (currentSlide.external) {
+                          trackWhatsAppClick("homepage_hero_cta");
+                        } else if (currentSlide.ctaHref === "#portfolio") {
                           e.preventDefault();
                           handleScroll(produkRef);
                         }
@@ -668,6 +671,7 @@ function Presentation() {
                   <MKBox
                     component="a"
                     href="tel:081212154019"
+                    onClick={() => trackPhoneClick("homepage_hero_phone")}
                     sx={{
                       display: "inline-flex",
                       alignItems: "center",
@@ -1621,6 +1625,7 @@ function Presentation() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Buka alamat bengkel di Google Maps"
+                    onClick={() => trackMapsClick("homepage_workshop_maps")}
                     sx={{
                       display: "flex",
                       flexDirection: "column",
@@ -1672,6 +1677,7 @@ function Presentation() {
                         <strong>Telepon:</strong>{" "}
                         <a
                           href="tel:081212154019"
+                          onClick={() => trackPhoneClick("homepage_workshop_phone")}
                           style={{ color: "#A41D39", fontWeight: 700, textDecoration: "none" }}
                         >
                           081212154019
@@ -1718,6 +1724,7 @@ function Presentation() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat WhatsApp Indian Jaya"
+          onClick={() => trackWhatsAppClick("homepage_floating_wa")}
           display="block"
           position="fixed"
           bottom={{ xs: "24px", lg: "32px" }}

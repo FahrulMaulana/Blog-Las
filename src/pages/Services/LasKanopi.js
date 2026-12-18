@@ -12,13 +12,14 @@ import DefaultNavbar from "examples/Navbars/DefaultNavbar";
 import DefaultFooter from "examples/Footers/DefaultFooter";
 import Breadcrumb from "components/Breadcrumb";
 import footerRoutes from "footer.routes";
+import { trackWhatsAppClick } from "utils/analytics";
 
 // Images
 import kanopiImage from "assets/images/kanopi11.jpg";
 
 function LasKanopi() {
   const handleWhatsApp = () => {
-    if (typeof window.gtag === "function") window.gtag("event", "whatsapp_click", { event_category: "conversion" });
+    trackWhatsAppClick("service_las_kanopi");
     window.open(
       "https://wa.me/6281212154019?text=Halo, saya ingin konsultasi tentang jasa las kanopi",
       "_blank"
@@ -28,10 +29,10 @@ function LasKanopi() {
   return (
     <>
       <Helmet>
-        <title>Jasa Las Kanopi Depok & Tangsel - Indian Jaya Las</title>
+        <title>Jasa Pasang &amp; Las Kanopi Depok, Tangsel — Mulai Rp 280rb/m² | Indian Jaya</title>
         <meta
           name="description"
-          content="Jasa las kanopi profesional di Depok, Pamulang, BSD, Ciputat. Survei dan pemasangan sesuai kesepakatan. Kanopi baja ringan, hollow, atap alderon. Hubungi 081212154019"
+          content="Jasa pasang kanopi baja ringan, besi hollow, atap Alderon, spandek & polycarbonate di Depok, Pamulang, BSD & Ciputat. Cek estimasi m² & jadwal survei WA 081212154019."
         />
         <meta
           name="keywords"

@@ -100,3 +100,26 @@ test("hero video switches cleanly between monitor (16:9) and mobile (9:16) sourc
     window.matchMedia = originalMatchMedia;
   }
 });
+
+test("homepage contact links fire GA4 conversion events when clicked", () => {
+  const originalGtag = window.gtag;
+  window.gtag = jest.fn();
+  try {
+    renderSite(<HelmetProvider><Presentation /></HelmetProvider>);
+    fireEvent.click(screen.getByRole("link", { name: "Chat WhatsApp Indian Jaya" }));
+    expect(window.gtag).toHaveBeenCalledWith(
+      "event",
+      "whatsapp_click",
+      expect.objectContaining({ event_category: "conversion", event_label: "homepage_floating_wa" })
+    );
+
+    fireEvent.click(screen.getByRole("link", { name: "Buka alamat bengkel di Google Maps" }));
+    expect(window.gtag).toHaveBeenCalledWith(
+      "event",
+      "maps_click",
+      expect.objectContaining({ event_category: "engagement", event_label: "homepage_workshop_maps" })
+    );
+  } finally {
+    window.gtag = originalGtag;
+  }
+});

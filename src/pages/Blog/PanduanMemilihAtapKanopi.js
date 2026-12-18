@@ -12,6 +12,7 @@ import DefaultNavbar from "examples/Navbars/DefaultNavbar";
 import DefaultFooter from "examples/Footers/DefaultFooter";
 import Breadcrumb from "components/Breadcrumb";
 import footerRoutes from "footer.routes";
+import { trackWhatsAppClick } from "utils/analytics";
 import heroImg from "assets/images/kanopi11.webp";
 
 const faqs = [
@@ -38,9 +39,7 @@ function PanduanMemilihAtapKanopi() {
     "https://indianjayalas.com/blog/panduan-memilih-atap-kanopi-alderon-spandek-polycarbonate";
 
   const handleWhatsApp = () => {
-    if (typeof window.gtag === "function") {
-      window.gtag("event", "whatsapp_click", { event_category: "conversion" });
-    }
+    trackWhatsAppClick("blog_atap_kanopi");
     window.open(
       "https://wa.me/6281212154019?text=Halo,%20saya%20ingin%20konsultasi%20pilihan%20atap%20kanopi%20Alderon%20atau%20Spandek",
       "_blank"
@@ -50,12 +49,10 @@ function PanduanMemilihAtapKanopi() {
   return (
     <>
       <Helmet>
-        <title>
-          Panduan Memilih Atap Kanopi: Alderon, Spandek, atau Polycarbonate? | Indian Jaya Las
-        </title>
+        <title>Atap Kanopi Alderon vs Spandek vs Polycarbonate: Mana Lebih Awet?</title>
         <meta
           name="description"
-          content="Perbandingan lengkap atap kanopi Alderon, spandek pasir, polycarbonate, dan galvalum beserta pilihan rangka hollow vs baja ringan untuk rumah di Depok & Tangsel."
+          content="Bandingkan atap kanopi Alderon twinwall, spandek pasir & polycarbonate: redam panas, suara hujan, cahaya, serta rangka besi hollow vs baja ringan."
         />
         <meta
           name="keywords"

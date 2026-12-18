@@ -3,6 +3,7 @@ import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import MKBox from "components/MKBox";
 import MKTypography from "components/MKTypography";
+import { trackWhatsAppClick, trackPhoneClick } from "utils/analytics";
 
 function Download() {
   return (
@@ -86,6 +87,7 @@ function Download() {
                 href="https://wa.me/6281212154019?text=Halo,%20saya%20ingin%20konsultasi%20tentang%20jasa%20las"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("homepage_cta_band_wa")}
                 sx={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -116,6 +118,7 @@ function Download() {
               <MKBox
                 component="a"
                 href="tel:081212154019"
+                onClick={() => trackPhoneClick("homepage_cta_band_phone")}
                 sx={{
                   display: "inline-flex",
                   alignItems: "center",

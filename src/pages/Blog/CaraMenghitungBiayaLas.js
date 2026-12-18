@@ -12,6 +12,7 @@ import DefaultNavbar from "examples/Navbars/DefaultNavbar";
 import DefaultFooter from "examples/Footers/DefaultFooter";
 import Breadcrumb from "components/Breadcrumb";
 import footerRoutes from "footer.routes";
+import { trackWhatsAppClick } from "utils/analytics";
 import heroImg from "assets/images/las.webp";
 
 const faqs = [
@@ -38,9 +39,7 @@ function CaraMenghitungBiayaLas() {
     "https://indianjayalas.com/blog/cara-menghitung-biaya-las-dan-persiapan-survei";
 
   const handleWhatsApp = () => {
-    if (typeof window.gtag === "function") {
-      window.gtag("event", "whatsapp_click", { event_category: "conversion" });
-    }
+    trackWhatsAppClick("blog_cara_hitung");
     window.open(
       "https://wa.me/6281212154019?text=Halo,%20saya%20ingin%20kirim%20ukuran%20awal%20dan%20jadwalkan%20survei%20jasa%20las",
       "_blank"
@@ -50,12 +49,10 @@ function CaraMenghitungBiayaLas() {
   return (
     <>
       <Helmet>
-        <title>
-          Cara Menghitung Luas Kanopi &amp; Pagar serta Checklist Survei Las | Indian Jaya Las
-        </title>
+        <title>Cara Hitung Biaya Las &amp; Luas Kanopi/Pagar (m² vs Meter Lari)</title>
         <meta
           name="description"
-          content="Pelajari cara menghitung luas kanopi (m²), perbedaan meter lari dan meter persegi pagar/railing, faktor penentu biaya, serta checklist sebelum survei bengkel las."
+          content="Rumus praktis menghitung luas kanopi (P×L), pagar besi (m² vs m¹), contoh estimasi carport 3×5 m, dan 5 checklist wajib sebelum survei bengkel las."
         />
         <meta
           name="keywords"

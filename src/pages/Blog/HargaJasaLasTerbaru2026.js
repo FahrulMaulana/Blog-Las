@@ -10,13 +10,31 @@ import MKTypography from "components/MKTypography";
 import MKButton from "components/MKButton";
 import DefaultNavbar from "examples/Navbars/DefaultNavbar";
 import DefaultFooter from "examples/Footers/DefaultFooter";
+import Breadcrumb from "components/Breadcrumb";
 import footerRoutes from "footer.routes";
+import { trackWhatsAppClick } from "utils/analytics";
 import bgImage from "assets/images/bg-about-us.jpg";
+
+const priceFaqs = [
+  {
+    q: "Berapa biaya las besi dan pasang kanopi per meter di tahun 2026?",
+    a: "Kisaran estimasi kanopi mulai Rp 280.000–Rp 380.000/m² untuk rangka hollow + spandek, Rp 350.000–Rp 450.000/m² untuk baja ringan + Alderon, dan Rp 450.000–Rp 600.000/m² untuk polycarbonate. Pagar hollow minimalis berkisar Rp 250.000–Rp 350.000 tergantung satuan dan ketebalan material.",
+  },
+  {
+    q: "Apa bedanya hitungan biaya las per meter (m) dan per meter persegi (m²)?",
+    a: "Untuk kanopi, biaya dihitung per m² (panjang × lebar). Untuk pagar, pastikan apakah penawaran dihitung per m² bidang (panjang × tinggi) atau per meter lari (m) dengan tinggi standar tertentu.",
+  },
+  {
+    q: "Faktor apa saja yang memengaruhi harga akhir jasa las?",
+    a: "Harga final ditentukan oleh jenis dan ketebalan material (hollow galvanis, baja ringan, stainless), model/motif, sistem bukaan atau rel, finishing cat antikarat, akses lokasi, serta hasil pengukuran survei.",
+  },
+];
 
 function HargaJasaLasTerbaru2026() {
   const handleWhatsApp = () => {
+    trackWhatsAppClick("blog_harga_2026");
     window.open(
-      "https://wa.me/6281212154019?text=Halo, saya ingin konsultasi tentang harga jasa las",
+      "https://wa.me/6281212154019?text=Halo,%20saya%20ingin%20konsultasi%20biaya%20las%20besi%20dan%20estimasi%20per%20meter",
       "_blank"
     );
   };
@@ -24,32 +42,38 @@ function HargaJasaLasTerbaru2026() {
   return (
     <>
       <Helmet>
-        <title>Estimasi Biaya Jasa Las & Satuan Harga | Indian Jaya Las</title>
+        <title>Biaya Las Besi &amp; Harga Kanopi, Pagar per Meter 2026 | Indian Jaya</title>
         <meta
           name="description"
-          content="Panduan estimasi anggaran kanopi dan pagar: pahami satuan m dan m², spesifikasi material, finishing, serta data untuk penawaran setelah survei."
+          content="Kisaran biaya las besi 2026: kanopi mulai Rp 280rb/m², pagar hollow Rp 250rb/m², beda satuan m vs m², faktor harga & cara konsultasi survei via WA."
         />
         <meta
           name="keywords"
-          content="harga jasa las 2026, harga kanopi per meter, harga pagar besi, harga tralis, biaya las stainless"
+          content="biaya las besi, harga jasa las besi, berapa jasa las besi, harga jasa las 2026, harga kanopi per meter, harga pagar besi, harga tralis, biaya las stainless"
         />
         <link rel="canonical" href="https://indianjayalas.com/blog/harga-jasa-las-terbaru-2026" />
 
         <meta property="og:type" content="article" />
-        <meta property="og:title" content="Estimasi Biaya Jasa Las: Satuan dan Spesifikasi" />
+        <meta
+          property="og:title"
+          content="Biaya Las Besi & Harga Kanopi, Pagar per Meter 2026 | Indian Jaya"
+        />
         <meta
           property="og:description"
-          content="Kisaran anggaran awal, satuan pengukuran, serta faktor penawaran jasa las."
+          content="Kisaran biaya las besi 2026: kanopi mulai Rp 280rb/m², pagar hollow Rp 250rb/m², satuan ukur m vs m², dan tips survei."
         />
         <meta property="og:url" content="https://indianjayalas.com/blog/harga-jasa-las-terbaru-2026" />
         <meta property="og:image" content="https://indianjayalas.com/og-image.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:title" content="Estimasi Biaya Jasa Las: Satuan dan Spesifikasi" />
+        <meta
+          property="twitter:title"
+          content="Biaya Las Besi & Harga Kanopi, Pagar per Meter 2026 | Indian Jaya"
+        />
         <meta
           property="twitter:description"
-          content="Panduan estimasi anggaran kanopi dan pagar: satuan m dan m², spesifikasi material, dan faktor survei."
+          content="Kisaran biaya las besi 2026 untuk kanopi, pagar hollow, tralis & stainless beserta panduan satuan m dan m²."
         />
         <meta property="twitter:image" content="https://indianjayalas.com/og-image.jpg" />
 
@@ -57,9 +81,9 @@ function HargaJasaLasTerbaru2026() {
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "BlogPosting",
-            headline: "Estimasi Biaya Jasa Las: Satuan dan Spesifikasi",
+            headline: "Biaya Las Besi & Estimasi Harga Jasa Las per Meter 2026",
             description:
-              "Panduan estimasi anggaran kanopi dan pagar: pahami satuan m dan m², spesifikasi material, finishing, serta data untuk penawaran setelah survei.",
+              "Kisaran biaya las besi 2026: kanopi mulai Rp 280rb/m², pagar hollow Rp 250rb/m², beda satuan m vs m², faktor harga & cara konsultasi survei via WA.",
             image: "https://indianjayalas.com/og-image.jpg",
             inLanguage: "id-ID",
             mainEntityOfPage: {
@@ -72,7 +96,7 @@ function HargaJasaLasTerbaru2026() {
               url: "https://indianjayalas.com",
             },
             datePublished: "2026-01-09",
-            dateModified: "2026-12-04",
+            dateModified: "2026-12-18",
             publisher: {
               "@type": "Organization",
               name: "Indian Jaya Las",
@@ -84,24 +108,48 @@ function HargaJasaLasTerbaru2026() {
             },
           })}
         </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: priceFaqs.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: { "@type": "Answer", text: item.a },
+            })),
+          })}
+        </script>
       </Helmet>
 
       <DefaultNavbar
         brand="Indian Jaya Las"
         routes={[
           { name: "Beranda", route: "/" },
+          { name: "Las Kanopi", route: "/las-kanopi" },
+          { name: "Las Pagar", route: "/las-pagar" },
           { name: "Blog", route: "/blog" },
         ]}
         action={{
           type: "external",
           route: "https://wa.me/6281212154019",
           label: "Hubungi Kami",
-          color: "info",
+          color: "primary",
         }}
         sticky
       />
 
       <MKBox component="main" id="main-content">
+      <Breadcrumb
+        items={[
+          { name: "Beranda", path: "/", url: "https://indianjayalas.com/" },
+          { name: "Blog", path: "/blog", url: "https://indianjayalas.com/blog" },
+          {
+            name: "Biaya Las Besi 2026",
+            path: "/blog/harga-jasa-las-terbaru-2026",
+            url: "https://indianjayalas.com/blog/harga-jasa-las-terbaru-2026",
+          },
+        ]}
+      />
 
       <MKBox
         minHeight="42vh"
@@ -126,7 +174,7 @@ function HargaJasaLasTerbaru2026() {
                 [breakpoints.down("md")]: { fontSize: size["3xl"] },
               })}
             >
-              Estimasi Biaya Jasa Las: Satuan dan Spesifikasi
+              Biaya Las Besi &amp; Estimasi Harga Jasa Las per Meter 2026
             </MKTypography>
             <MKTypography
               variant="body1"
@@ -365,7 +413,7 @@ function HargaJasaLasTerbaru2026() {
               <MKBox
                 mt={4}
                 p={3}
-                sx={{ backgroundColor: "#f8f9fa", borderLeft: "4px solid #1976d2" }}
+                sx={{ backgroundColor: "#f8f9fa", borderLeft: "4px solid #A41D39" }}
               >
                 <MKTypography variant="body2" color="text">
                   <strong>Catatan:</strong> Kisaran bukan penawaran mengikat. Untuk pagar, konfirmasikan apakah biaya per
@@ -374,6 +422,30 @@ function HargaJasaLasTerbaru2026() {
                   lingkup kerja setelah survei.
                 </MKTypography>
               </MKBox>
+
+              <MKTypography variant="h3" mt={4} mb={2}>
+                Pertanyaan Umum Seputar Biaya Las Besi
+              </MKTypography>
+              <MKBox display="flex" flexDirection="column" gap={2} mb={2}>
+                {priceFaqs.map((item) => (
+                  <MKBox
+                    key={item.q}
+                    p={2.5}
+                    sx={{
+                      backgroundColor: "#F7F8F9",
+                      borderLeft: "3px solid #A41D39",
+                      borderRadius: "2.5px",
+                    }}
+                  >
+                    <MKTypography variant="h6" mb={0.75} sx={{ color: "#141516" }}>
+                      {item.q}
+                    </MKTypography>
+                    <MKTypography variant="body2" color="text">
+                      {item.a}
+                    </MKTypography>
+                  </MKBox>
+                ))}
+              </MKBox>
             </Grid>
 
             <Grid item xs={12} lg={4}>
@@ -381,32 +453,39 @@ function HargaJasaLasTerbaru2026() {
                 bgColor="white"
                 borderRadius="lg"
                 p={3}
-                sx={{ border: "2px solid #e0e0e0", position: "sticky", top: 100 }}
+                sx={{ border: "1px solid #D6D9DE", borderTop: "3px solid #A41D39", position: "sticky", top: 100 }}
               >
                 <MKTypography variant="h6" mb={2}>
-                  Artikel Terkait
+                  Panduan &amp; Layanan Terkait
                 </MKTypography>
-                <MKBox
-                  component={Link}
-                  to="/las-pagar"
-                  sx={{ textDecoration: "none" }}
-                >
-                  <MKTypography variant="body2" color="info" mb={2}>
+                <MKBox component={Link} to="/blog/cara-menghitung-biaya-las-dan-persiapan-survei" sx={{ textDecoration: "none", display: "block" }}>
+                  <MKTypography variant="body2" color="info" mb={1.5}>
+                    → Cara Hitung Luas Kanopi &amp; Pagar (m² vs m¹)
+                  </MKTypography>
+                </MKBox>
+                <MKBox component={Link} to="/blog/panduan-memilih-atap-kanopi-alderon-spandek-polycarbonate" sx={{ textDecoration: "none", display: "block" }}>
+                  <MKTypography variant="body2" color="info" mb={1.5}>
+                    → Perbandingan Atap Alderon vs Spandek vs Polycarbonate
+                  </MKTypography>
+                </MKBox>
+                <MKBox component={Link} to="/blog/panduan-memilih-pagar-besi-hollow-galvanis-minimalis" sx={{ textDecoration: "none", display: "block" }}>
+                  <MKTypography variant="body2" color="info" mb={1.5}>
+                    → Tabel Ukuran Besi Hollow Galvanis untuk Pagar
+                  </MKTypography>
+                </MKBox>
+                <MKBox component={Link} to="/las-kanopi" sx={{ textDecoration: "none", display: "block" }}>
+                  <MKTypography variant="body2" color="info" mb={1.5}>
+                    → Layanan Jasa Pasang &amp; Las Kanopi
+                  </MKTypography>
+                </MKBox>
+                <MKBox component={Link} to="/las-pagar" sx={{ textDecoration: "none", display: "block" }}>
+                  <MKTypography variant="body2" color="info" mb={1.5}>
                     → Spesifikasi Pagar dan Persiapan Penawaran
                   </MKTypography>
                 </MKBox>
-                <MKBox
-                  component={Link}
-                  to="/las-panggilan"
-                  sx={{ textDecoration: "none" }}
-                >
-                  <MKTypography variant="body2" color="info" mb={2}>
-                    → Penilaian Kebutuhan Perbaikan Las
-                  </MKTypography>
-                </MKBox>
-                <MKBox component={Link} to="/las-kanopi" sx={{ textDecoration: "none" }}>
+                <MKBox component={Link} to="/las-panggilan" sx={{ textDecoration: "none", display: "block" }}>
                   <MKTypography variant="body2" color="info">
-                    → Lihat Layanan Las Kanopi Kami
+                    → Penilaian Kebutuhan Perbaikan Las Panggilan
                   </MKTypography>
                 </MKBox>
               </MKBox>

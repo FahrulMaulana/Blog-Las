@@ -10,6 +10,7 @@ import MKTypography from "components/MKTypography";
 import DefaultNavbarDropdown from "examples/Navbars/DefaultNavbar/DefaultNavbarDropdown";
 import DefaultNavbarMobile from "examples/Navbars/DefaultNavbar/DefaultNavbarMobile";
 import breakpoints from "assets/theme/base/breakpoints";
+import { trackWhatsAppClick } from "utils/analytics";
 
 function DefaultNavbar({
   brand,
@@ -93,6 +94,7 @@ function DefaultNavbar({
           href="https://wa.me/6281212154019?text=Halo,%20saya%20ingin%20konsultasi%20dan%20jadwalkan%20survei%20jasa%20las"
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackWhatsAppClick("navbar_announcement_wa")}
           sx={{
             color: "#ffffff",
             textDecoration: "none",
@@ -235,7 +237,16 @@ function DefaultNavbar({
                   component={action.type === "internal" ? Link : "a"}
                   {...(action.type === "internal"
                     ? { to: action.route }
-                    : { href: action.route, target: "_blank", rel: "noopener noreferrer" })}
+                    : {
+                        href: action.route,
+                        target: "_blank",
+                        rel: "noopener noreferrer",
+                        onClick: () => {
+                          if (action.route && action.route.includes("wa.me")) {
+                            trackWhatsAppClick("navbar_cta_wa");
+                          }
+                        },
+                      })}
                   sx={{
                     display: { xs: "none", sm: "inline-flex" },
                     alignItems: "center",

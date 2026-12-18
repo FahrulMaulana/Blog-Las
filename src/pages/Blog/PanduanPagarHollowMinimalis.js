@@ -12,6 +12,7 @@ import DefaultNavbar from "examples/Navbars/DefaultNavbar";
 import DefaultFooter from "examples/Footers/DefaultFooter";
 import Breadcrumb from "components/Breadcrumb";
 import footerRoutes from "footer.routes";
+import { trackWhatsAppClick } from "utils/analytics";
 import heroImg from "assets/images/pagar/pagar1.webp";
 
 const faqs = [
@@ -38,9 +39,7 @@ function PanduanPagarHollowMinimalis() {
     "https://indianjayalas.com/blog/panduan-memilih-pagar-besi-hollow-galvanis-minimalis";
 
   const handleWhatsApp = () => {
-    if (typeof window.gtag === "function") {
-      window.gtag("event", "whatsapp_click", { event_category: "conversion" });
-    }
+    trackWhatsAppClick("blog_pagar_hollow");
     window.open(
       "https://wa.me/6281212154019?text=Halo,%20saya%20ingin%20konsultasi%20pembuatan%20pagar%20besi%20hollow%20minimalis",
       "_blank"
@@ -50,13 +49,10 @@ function PanduanPagarHollowMinimalis() {
   return (
     <>
       <Helmet>
-        <title>
-          Panduan Memilih Pagar Besi Minimalis: Ukuran Hollow, Ketebalan &amp; Finishing | Indian
-          Jaya Las
-        </title>
+        <title>Ukuran &amp; Jenis Besi Hollow Galvanis untuk Pagar Minimalis (Tabel mm)</title>
         <meta
           name="description"
-          content="Pelajari ukuran profil besi hollow (40x60, 40x40, 20x40), ketebalan ideal, keunggulan hollow galvanis, serta tips memilih pagar sliding atau lipat."
+          content="Tabel ukuran besi hollow untuk pagar (40x60, 40x40, 20x40), ketebalan ideal 1,2–1,8 mm, bedanya hollow galvanis vs besi hitam & tips cat anti karat."
         />
         <meta
           name="keywords"

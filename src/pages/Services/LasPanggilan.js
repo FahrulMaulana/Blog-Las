@@ -12,11 +12,12 @@ import DefaultNavbar from "examples/Navbars/DefaultNavbar";
 import DefaultFooter from "examples/Footers/DefaultFooter";
 import Breadcrumb from "components/Breadcrumb";
 import footerRoutes from "footer.routes";
+import { trackWhatsAppClick } from "utils/analytics";
 import lasImage from "assets/images/las.jpg";
 
 function LasPanggilan() {
   const handleWhatsApp = () => {
-    if (typeof window.gtag === "function") window.gtag("event", "whatsapp_click", { event_category: "conversion" });
+    trackWhatsAppClick("service_las_panggilan");
     window.open(
       "https://wa.me/6281212154019?text=Halo, saya ingin panggil tukang las ke lokasi",
       "_blank"
@@ -26,10 +27,10 @@ function LasPanggilan() {
   return (
     <>
       <Helmet>
-        <title>Jasa Las Panggilan Depok & Pamulang | Indian Jaya Las</title>
+        <title>Jasa Las Panggilan Terdekat Depok, Pamulang &amp; Tangsel | Indian Jaya</title>
         <meta
           name="description"
-          content="Jasa las panggilan untuk perbaikan pagar, kanopi, dan tralis di Depok dan Pamulang. Kirim foto kerusakan dan alamat untuk konfirmasi biaya serta jadwal."
+          content="Tukang las panggilan ke lokasi untuk perbaikan pagar, engsel turun, kanopi bocor & tralis di Depok, Pamulang, BSD, Ciputat. Kirim foto kerusakan ke WA 081212154019."
         />
         <meta
           name="keywords"

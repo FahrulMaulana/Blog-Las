@@ -12,11 +12,12 @@ import DefaultNavbar from "examples/Navbars/DefaultNavbar";
 import DefaultFooter from "examples/Footers/DefaultFooter";
 import Breadcrumb from "components/Breadcrumb";
 import footerRoutes from "footer.routes";
+import { trackWhatsAppClick } from "utils/analytics";
 import bgImage from "assets/images/teralis/teralis4.jpg";
 
 function LasTralis() {
   const handleWhatsApp = () => {
-    if (typeof window.gtag === "function") window.gtag("event", "whatsapp_click", { event_category: "conversion" });
+    trackWhatsAppClick("service_las_tralis");
     window.open(
       "https://wa.me/6281212154019?text=Halo, saya ingin konsultasi tentang jasa las tralis",
       "_blank"

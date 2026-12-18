@@ -7,6 +7,7 @@ import MuiLink from "@mui/material/Link";
 import MKBox from "components/MKBox";
 import MKTypography from "components/MKTypography";
 import DefaultNavbarDropdown from "examples/Navbars/DefaultNavbar/DefaultNavbarDropdown";
+import { trackWhatsAppClick, trackPhoneClick } from "utils/analytics";
 
 function DefaultNavbarMobile({ routes, open, onClose }) {
   const [collapse, setCollapse] = useState("");
@@ -142,7 +143,10 @@ function DefaultNavbarMobile({ routes, open, onClose }) {
             href="https://wa.me/6281212154019?text=Halo,%20saya%20ingin%20konsultasi%20jasa%20las"
             target="_blank"
             rel="noopener noreferrer"
-            onClick={onClose}
+            onClick={() => {
+              trackWhatsAppClick("mobile_drawer_wa");
+              if (onClose) onClose();
+            }}
             sx={{
               flex: 1,
               textAlign: "center",
@@ -164,7 +168,10 @@ function DefaultNavbarMobile({ routes, open, onClose }) {
           <MKBox
             component="a"
             href="tel:081212154019"
-            onClick={onClose}
+            onClick={() => {
+              trackPhoneClick("mobile_drawer_phone");
+              if (onClose) onClose();
+            }}
             sx={{
               flex: 1,
               textAlign: "center",
